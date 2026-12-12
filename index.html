@@ -91,6 +91,11 @@ textarea{width:100%;min-height:140px;padding:12px 14px;border-radius:10px;border
 .slot{border:1px dashed var(--line);border-radius:10px;padding:12px;margin:8px 0}
 progress{width:100%;height:8px}
 .warn{color:var(--gold)}
+.rev{border-left:3px solid var(--gold);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0;margin:14px 0;max-width:760px}
+.aib{max-width:760px;margin:16px 0}
+.aians{white-space:pre-wrap;margin-top:10px}
+.ailbl{font-size:12px;color:var(--gold);margin-top:8px}
+@media print{header,footer,.tabs,.noprint,.label,#hiName,#roleLine{display:none!important} body{background:#fff;color:#000} .card{border:0} a{color:#000}}
 footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:13px}
 </style>
 </head>
@@ -186,7 +191,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-s
         <select id="uRole" style="flex:0;min-width:130px"><option value="">All roles</option><option>student</option><option>trainer</option><option>admin</option></select>
         <button class="btn sm" id="uGo" style="flex:0" data-t="searchBtn">Search</button>
       </div>
-      <div class="tw"><table><thead><tr><th data-t="name">Name</th><th data-t="email">Email</th><th data-t="role">Role</th><th data-t="status">Status</th><th data-t="lastLogin">Last login</th></tr></thead><tbody id="uBody"></tbody></table></div>
+      <div class="tw"><table><thead><tr><th data-t="name">Name</th><th data-t="email">Email</th><th data-t="role">Role</th><th data-t="status">Status</th><th data-t="aiCol">AI / day</th><th data-t="lastLogin">Last login</th></tr></thead><tbody id="uBody"></tbody></table></div>
       <button class="btn ghost sm hide" id="uMore" data-t="more" style="margin-top:10px">More</button>
       <h2 data-t="addUser">Add a user</h2>
       <form id="fAdd" class="row">
@@ -228,9 +233,28 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-s
           <div><label for="s_storage_warn_gb" data-t="setWarn">Storage warning (GB)</label><input id="s_storage_warn_gb" type="number"></div>
           <div><label for="s_whatsapp" data-t="setWa">WhatsApp number (with country code)</label><input id="s_whatsapp" maxlength="16"></div>
         </div>
+        <div class="row">
+          <div><label for="s_import_on" data-t="setImport">Import from folder / zip</label><select id="s_import_on"><option value="on">On</option><option value="off">Off</option></select></div>
+          <div><label for="s_notes_on" data-t="setNotes">Student notes</label><select id="s_notes_on"><option value="on">On</option><option value="off">Off</option></select></div>
+          <div><label for="s_ai_on" data-t="setAi">AI features</label><select id="s_ai_on"><option value="on">On</option><option value="off">Off</option></select></div>
+          <div><label for="s_ai_provider" data-t="setAiProv">AI provider</label><select id="s_ai_provider"><option value="gemini">Google Gemini</option><option value="cloudflare">Cloudflare AI</option></select></div>
+        </div>
+        <div class="row">
+          <div><label for="s_ai_model" data-t="setAiModel">Gemini model</label><input id="s_ai_model" maxlength="80"></div>
+          <div><label for="s_ai_cf_model" data-t="setAiCf">Cloudflare AI model</label><input id="s_ai_cf_model" maxlength="80"></div>
+          <div><label for="s_ai_fallback" data-t="setAiFb">If Gemini fails, try Cloudflare AI</label><select id="s_ai_fallback"><option value="on">On</option><option value="off">Off</option></select></div>
+        </div>
+        <div class="row">
+          <div><label for="s_ai_daily_total" data-t="setAiTotal">AI uses per day</label><input id="s_ai_daily_total" type="number"></div>
+          <div><label for="s_ai_student_on" data-t="setAiStu">Students can use AI</label><select id="s_ai_student_on"><option value="on">On</option><option value="off">Off</option></select></div>
+          <div><label for="s_ai_student_daily" data-t="setAiStuN">AI per student per day</label><input id="s_ai_student_daily" type="number"></div>
+          <div><label for="s_ai_trainer_daily" data-t="setAiTrN">AI per trainer per day</label><input id="s_ai_trainer_daily" type="number"></div>
+        </div>
         <button class="btn full" data-t="save">Save</button>
         <div class="msg" id="setMsg" role="status"></div>
       </form>
+      <h2 data-t="aiBox">AI usage today</h2>
+      <div class="card" id="aiBox"></div>
     </div>
   </section>
 
@@ -246,11 +270,15 @@ var $ = function(id){ return document.getElementById(id); };
 var ls = { get:function(k){ try{return localStorage.getItem(k);}catch(e){return null;} },
            set:function(k,v){ try{ v==null?localStorage.removeItem(k):localStorage.setItem(k,v);}catch(e){} } };
 var T = {
- en:{allCourses:"Courses",manageCourses:"Manage courses",newCourseName:"New course name",setTrainer:"Trainers can edit lessons",setMaxFile:"Max file size (MB)",setWarn:"Storage warning (GB)",setWa:"WhatsApp number (with country code)",tManage:"Manage",
+ en:{lPdfMl:"Notes PDF (Malayalam)",pdfMlBtn:"Download notes (Malayalam PDF)",impLesson:"Import lesson files",impModule:"Import lessons into",impHelp:"Pick the lesson folder (or a .zip). Files used: lesson-en.txt, lesson-ml.txt, revision-en.txt, revision-ml.txt, notes-en.pdf, notes-ml.pdf, video .mp4, lab .pkt. Other files are skipped.",impFolder:"Choose folder",impZip:"Choose .zip",impGo:"Import now",impTitle:"Title: ",impTitleMl:"Malayalam title: ",impSkip:"Skipped: ",impText:"Text saved",impDone:"Import finished ✓",impDoneErr:"Import finished with errors (see above).",impNone:"No lesson files found in this folder.",impNoL:"No L01, L02… folders found. Pick the module folder (for example M1).",impNoTitle:"(title from folder name)",impReplace:"Text and files found here will replace the current ones. Status (Draft/Published) does not change.",impNew:"A new Draft lesson is made for each folder.",setImport:"Import from folder / zip",e_bad_zip:"Could not read this .zip file.",
+revTitle:"Quick revision",myNotes:"My notes",notePh:"Write your own notes for this lesson…",noteSaved:"Note saved ✓",allNotes:"All my notes",printBtn:"Print / save as PDF",noNotes:"No notes yet. Write notes under each lesson.",aiTitle:"Ask AI about this lesson",aiPh:"Your question (optional)",aiBtn:"Explain",aiLabel:"AI generated. Check with the lesson notes. Ask your trainer if unsure.",aiLeft:"AI uses today: ",aiDraftEn:"AI draft (English)",aiDraftMl:"AI draft (Malayalam)",aiDrafting:"AI is writing…",aiReview:"AI draft added below. Read and correct it, then press Save.",lRev:"Quick revision notes (English) — students see this",lRevMl:"Quick revision notes (Malayalam)",aiCol:"AI / day",aiDefault:"default",
+  aiBox:"AI usage today",aiTest:"Test AI",aiKeyOk:"Gemini key: added ✓",aiKeyNo:"Gemini key: missing (add GEMINI_API_KEY secret)",aiCfOk:"Cloudflare AI: added ✓",aiCfNo:"Cloudflare AI: not added (optional)",setNotes:"Student notes",setAi:"AI features",setAiProv:"AI provider",setAiModel:"Gemini model",setAiCf:"Cloudflare AI model",setAiFb:"If Gemini fails, try Cloudflare AI",setAiTotal:"AI uses per day (all users, admin not counted)",setAiStu:"Students can use AI",setAiStuN:"AI per student per day",setAiTrN:"AI per trainer per day",
+  e_ai_off:"AI is not available for your account.",e_ai_limit_user:"You have used today's AI limit. Try again tomorrow.",e_ai_limit_total:"Today's AI limit for everyone is used up. Try again tomorrow.",e_ai_failed:"AI did not answer. Try again later.",e_ai_need_text:"Add lesson text first, AI uses it.",e_notes_off:"Notes are turned off.",
+allCourses:"Courses",manageCourses:"Manage courses",newCourseName:"New course name",setTrainer:"Trainers can edit lessons",setMaxFile:"Max file size (MB)",setWarn:"Storage warning (GB)",setWa:"WhatsApp number (with country code)",tManage:"Manage",
   lessons:"lessons",free:"Free",start:"Start course",cont:"Continue",enrolledL:"Enrolled",back:"← Back",backCourse:"← Back to course",preview:"Free preview",locked:"Locked",doneL:"Done",markDone:"Mark as done ✓",markUndo:"Done ✓ (undo)",prev:"← Previous",next:"Next →",pdfBtn:"Download notes (PDF)",labBtn:"Download lab",joinPaid:"To join this course, message us on WhatsApp. We confirm your payment and unlock it for your email.",waBtn:"Message on WhatsApp",progressL:"done",noCourses:"No courses yet.",
   draft:"Draft",published:"Published",modules:"Modules",addModule:"Add module",moduleName:"Module name",addLesson:"Add lesson",lessonName:"Lesson name",edit:"Edit",del:"Delete",up:"↑",down:"↓",confirmDel:"Delete this? This cannot be undone.",
   cTitle:"Title (English)",cTitleMl:"Title (Malayalam, optional)",cSummary:"Short description (English)",cSummaryMl:"Short description (Malayalam, optional)",cSlug:"Link name (slug)",cAccess:"Access",cPrice:"Price (₹)",cStatus:"Status",accFree:"Free (anyone logged in)",accPaid:"Paid (admin unlocks)",
-  lMinutes:"Minutes",lPreview:"Free preview (anyone logged in can open)",lBody:"Lesson text (English). Use **bold**, - bullets, links.",lBodyMl:"Lesson text (Malayalam, optional)",lYt:"YouTube link (optional)",lVideo:"Video file (MP4, from your reel)",lPdf:"Notes (PDF)",lLab:"Lab file (.pkt / .zip)",upload:"Upload",remove:"Remove",uploading:"Uploading…",current:"Current: ",noneFile:"None",
+  lMinutes:"Minutes",lPreview:"Free preview (anyone logged in can open)",lBody:"Lesson text (English). Use **bold**, - bullets, links.",lBodyMl:"Lesson text (Malayalam, optional)",lYt:"YouTube link (optional)",lVideo:"Video file (MP4, from your reel)",lPdf:"Notes PDF (English)",lLab:"Lab file (.pkt / .zip)",upload:"Upload",remove:"Remove",uploading:"Uploading…",current:"Current: ",noneFile:"None",
   students2:"Students in this course",enrollEmail:"Student email",enrollNote:"Note (e.g. Razorpay payment ID)",unlock:"Unlock",storageL:"Storage used",storageWarn:"Storage is close to the free 10 GB.",viewAs:"Open as student",
   e_slug_taken:"This link name is already used.",e_title_required:"Please enter a title.",e_admin_only:"Only the admin can change this.",e_bad_youtube:"That YouTube link does not look right.",e_bad_file_type:"This file type is not allowed here.",e_file_too_big:"File is too big. Max ",e_empty_file:"File is empty.",e_module_not_empty:"Delete or move the lessons first.",e_course_not_empty:"Remove modules and students first.",e_locked:"This lesson is locked.",e_paid_course:"This is a paid course.",e_not_found:"Not found.",e_forbidden:"You do not have access.",
 welcome:"Welcome",loginTitle:"Log in or sign up",loginHelp:"No password. We send a 6-digit code to your email.",email:"Email",sendCode:"Send code",code:"6-digit code",yourName:"Your name",login:"Log in",changeEmail:"Use a different email",logout:"Log out",dashboard:"Dashboard",hi:"Hi",myCourses:"My courses",bnDesc:"IP, subnetting, switching, routing, with Packet Tracer labs.",ccnaDesc:"Full CCNA path, Malayalam + English.",soon:"Coming soon",notify:"We will email you when the first lessons open.",profile:"Profile",save:"Save",logoutAll:"Log out on all devices",students:"Students",search:"Search by name or email",searchBtn:"Search",name:"Name",joined:"Joined",lastLogin:"Last login",users:"Users",role:"Role",status:"Status",more:"More",addUser:"Add a user",add:"Add",audit:"Audit log",auditHelp:"Every login, role change and settings change is recorded here.",time:"Time",who:"Who",action:"Action",target:"Target",detail:"Detail",settings:"Settings",setName:"App name",setSignup:"New sign-ups",setCode:"Code valid (minutes)",setSession:"Stay logged in (days)",setCph:"Codes per email per hour",setIph:"Code requests per IP per hour",setAudit:"Keep audit log (days)",setLogo:"Logo image link (https)",e_bad_logo:"Logo link must start with https://",
@@ -258,11 +286,15 @@ welcome:"Welcome",loginTitle:"Log in or sign up",loginHelp:"No password. We send
   sent:"We sent a code to ",newUser:" Looks like you are new, add your name too.",saved:"Saved ✓",added:"User added ✓",
   rStudent:"Student",rTrainer:"Trainer",rAdmin:"Admin",total:"Total users",act:"Active (24h)",active:"active",blocked:"blocked",block:"Block",unblock:"Unblock",never:"Never",none:"Nothing here yet.",
   e_bad_email:"Please enter a valid email.",e_too_many:"Too many tries. Please wait an hour and try again.",e_blocked:"This account is blocked. Contact support@cyberkalari.com.",e_signup_closed:"New sign-ups are closed right now.",e_email_failed:"We could not send the email. Please try again.",e_email_not_configured:"Email is not set up yet (admin: add RESEND_API_KEY).",e_bad_code:"Wrong code. Check the latest email.",e_code_expired:"This code has expired. Ask for a new one.",e_too_many_tries:"Too many wrong codes. Ask for a new one.",e_name_required:"Please enter your name.",e_last_admin:"You need at least one admin.",e_main_admin:"The main admin (ADMIN_EMAIL) always stays admin.",e_cannot_block_self:"You cannot block yourself.",e_exists:"This email already has an account.",e_bad_value:"Value out of range",e_daily_limit:"Server daily limit reached. Please try again later.",e_network:"Network problem. Check your internet and try again.",e_generic:"Something went wrong. Please try again."},
- ml:{allCourses:"Courses",manageCourses:"Courses നിയന്ത്രിക്കുക",newCourseName:"പുതിയ course-ന്റെ പേര്",setTrainer:"Trainers-ന് lessons edit ചെയ്യാം",setMaxFile:"പരമാവധി file size (MB)",setWarn:"Storage warning (GB)",setWa:"WhatsApp നമ്പർ (country code-ഓടെ)",tManage:"Manage",
+ ml:{lPdfMl:"Notes PDF (മലയാളം)",pdfMlBtn:"Notes download (മലയാളം PDF)",impLesson:"Lesson files import ചെയ്യൂ",impModule:"Lessons import ചെയ്യൂ:",impHelp:"Lesson folder (അല്ലെങ്കിൽ .zip) തിരഞ്ഞെടുക്കൂ. ഉപയോഗിക്കുന്ന files: lesson-en.txt, lesson-ml.txt, revision-en.txt, revision-ml.txt, notes-en.pdf, notes-ml.pdf, video .mp4, lab .pkt. ബാക്കി files ഒഴിവാക്കും.",impFolder:"Folder തിരഞ്ഞെടുക്കൂ",impZip:".zip തിരഞ്ഞെടുക്കൂ",impGo:"ഇപ്പോൾ import ചെയ്യൂ",impTitle:"പേര്: ",impTitleMl:"മലയാളം പേര്: ",impSkip:"ഒഴിവാക്കിയത്: ",impText:"Text save ആയി",impDone:"Import കഴിഞ്ഞു ✓",impDoneErr:"Import കഴിഞ്ഞു, ചില errors ഉണ്ട് (മുകളിൽ നോക്കൂ).",impNone:"ഈ folder-ൽ lesson files ഇല്ല.",impNoL:"L01, L02… folders കണ്ടില്ല. Module folder (ഉദാ: M1) തിരഞ്ഞെടുക്കൂ.",impNoTitle:"(folder പേര് title ആകും)",impReplace:"ഇവിടെ കണ്ട text-ും files-ും ഇപ്പോഴുള്ളതിന് പകരം വരും. Status (Draft/Published) മാറില്ല.",impNew:"ഓരോ folder-നും ഒരു പുതിയ Draft lesson ഉണ്ടാകും.",setImport:"Folder / zip import",e_bad_zip:"ഈ .zip file വായിക്കാൻ പറ്റിയില്ല.",
+revTitle:"Quick revision",myNotes:"എന്റെ notes",notePh:"ഈ lesson-ന് നിങ്ങളുടെ notes ഇവിടെ എഴുതൂ…",noteSaved:"Note save ആയി ✓",allNotes:"എന്റെ എല്ലാ notes",printBtn:"Print / PDF ആയി save",noNotes:"ഇതുവരെ notes ഇല്ല. ഓരോ lesson-ന്റെയും താഴെ എഴുതാം.",aiTitle:"ഈ lesson-നെ കുറിച്ച് AI-യോട് ചോദിക്കൂ",aiPh:"നിങ്ങളുടെ ചോദ്യം (optional)",aiBtn:"Explain",aiLabel:"AI ഉണ്ടാക്കിയത്. Lesson notes-മായി ഒത്തുനോക്കുക. സംശയമുണ്ടെങ്കിൽ trainer-നോട് ചോദിക്കൂ.",aiLeft:"ഇന്ന് AI ഉപയോഗം: ",aiDraftEn:"AI draft (English)",aiDraftMl:"AI draft (മലയാളം)",aiDrafting:"AI എഴുതുന്നു…",aiReview:"AI draft താഴെ ചേർത്തു. വായിച്ച് തിരുത്തി Save അമർത്തൂ.",lRev:"Quick revision notes (English) — students-ന് കാണാം",lRevMl:"Quick revision notes (മലയാളം)",aiCol:"AI / ദിവസം",aiDefault:"default",
+  aiBox:"ഇന്നത്തെ AI ഉപയോഗം",aiTest:"AI test ചെയ്യൂ",aiKeyOk:"Gemini key: ഉണ്ട് ✓",aiKeyNo:"Gemini key: ഇല്ല (GEMINI_API_KEY secret ചേർക്കൂ)",aiCfOk:"Cloudflare AI: ഉണ്ട് ✓",aiCfNo:"Cloudflare AI: ഇല്ല (optional)",setNotes:"Student notes",setAi:"AI features",setAiProv:"AI provider",setAiModel:"Gemini model",setAiCf:"Cloudflare AI model",setAiFb:"Gemini fail ആയാൽ Cloudflare AI ശ്രമിക്കൂ",setAiTotal:"ദിവസം ആകെ AI uses (admin ഒഴികെ)",setAiStu:"Students-ന് AI ഉപയോഗിക്കാം",setAiStuN:"ഒരു student-ന് ദിവസം AI",setAiTrN:"ഒരു trainer-ന് ദിവസം AI",
+  e_ai_off:"നിങ്ങളുടെ account-ന് AI ലഭ്യമല്ല.",e_ai_limit_user:"ഇന്നത്തെ AI limit തീർന്നു. നാളെ ശ്രമിക്കൂ.",e_ai_limit_total:"ഇന്ന് എല്ലാവർക്കുമുള്ള AI limit തീർന്നു. നാളെ ശ്രമിക്കൂ.",e_ai_failed:"AI ഉത്തരം തന്നില്ല. പിന്നീട് ശ്രമിക്കൂ.",e_ai_need_text:"ആദ്യം lesson text ചേർക്കൂ, AI അത് ഉപയോഗിക്കും.",e_notes_off:"Notes off ആണ്.",
+allCourses:"Courses",manageCourses:"Courses നിയന്ത്രിക്കുക",newCourseName:"പുതിയ course-ന്റെ പേര്",setTrainer:"Trainers-ന് lessons edit ചെയ്യാം",setMaxFile:"പരമാവധി file size (MB)",setWarn:"Storage warning (GB)",setWa:"WhatsApp നമ്പർ (country code-ഓടെ)",tManage:"Manage",
   lessons:"lessons",free:"Free",start:"Course തുടങ്ങൂ",cont:"തുടരൂ",enrolledL:"ചേർന്നു",back:"← തിരികെ",backCourse:"← Course-ലേക്ക്",preview:"Free preview",locked:"Locked",doneL:"കഴിഞ്ഞു",markDone:"കഴിഞ്ഞു എന്ന് mark ചെയ്യൂ ✓",markUndo:"കഴിഞ്ഞു ✓ (മാറ്റാം)",prev:"← മുമ്പത്തേത്",next:"അടുത്തത് →",pdfBtn:"Notes download (PDF)",labBtn:"Lab download",joinPaid:"ഈ course-ൽ ചേരാൻ WhatsApp-ൽ message ചെയ്യൂ. Payment ഉറപ്പാക്കിയ ശേഷം നിങ്ങളുടെ email-ന് course unlock ചെയ്യും.",waBtn:"WhatsApp-ൽ message",progressL:"കഴിഞ്ഞു",noCourses:"ഇതുവരെ courses ഇല്ല.",
   draft:"Draft",published:"Published",modules:"Modules",addModule:"Module ചേർക്കൂ",moduleName:"Module-ന്റെ പേര്",addLesson:"Lesson ചേർക്കൂ",lessonName:"Lesson-ന്റെ പേര്",edit:"Edit",del:"Delete",up:"↑",down:"↓",confirmDel:"Delete ചെയ്യട്ടേ? തിരിച്ചെടുക്കാൻ പറ്റില്ല.",
   cTitle:"പേര് (English)",cTitleMl:"പേര് (മലയാളം, optional)",cSummary:"ചെറിയ വിവരണം (English)",cSummaryMl:"ചെറിയ വിവരണം (മലയാളം, optional)",cSlug:"Link പേര് (slug)",cAccess:"Access",cPrice:"വില (₹)",cStatus:"Status",accFree:"Free (login ചെയ്ത എല്ലാവർക്കും)",accPaid:"Paid (admin unlock ചെയ്യും)",
-  lMinutes:"മിനിറ്റ്",lPreview:"Free preview (login ചെയ്ത ആർക്കും തുറക്കാം)",lBody:"Lesson text (English). **bold**, - bullets, links ഉപയോഗിക്കാം.",lBodyMl:"Lesson text (മലയാളം, optional)",lYt:"YouTube link (optional)",lVideo:"Video file (MP4, reel)",lPdf:"Notes (PDF)",lLab:"Lab file (.pkt / .zip)",upload:"Upload",remove:"നീക്കം ചെയ്യൂ",uploading:"Upload ആകുന്നു…",current:"ഇപ്പോൾ: ",noneFile:"ഒന്നുമില്ല",
+  lMinutes:"മിനിറ്റ്",lPreview:"Free preview (login ചെയ്ത ആർക്കും തുറക്കാം)",lBody:"Lesson text (English). **bold**, - bullets, links ഉപയോഗിക്കാം.",lBodyMl:"Lesson text (മലയാളം, optional)",lYt:"YouTube link (optional)",lVideo:"Video file (MP4, reel)",lPdf:"Notes PDF (English)",lLab:"Lab file (.pkt / .zip)",upload:"Upload",remove:"നീക്കം ചെയ്യൂ",uploading:"Upload ആകുന്നു…",current:"ഇപ്പോൾ: ",noneFile:"ഒന്നുമില്ല",
   students2:"ഈ course-ലെ students",enrollEmail:"Student email",enrollNote:"Note (ഉദാ: Razorpay payment ID)",unlock:"Unlock",storageL:"Storage ഉപയോഗം",storageWarn:"Storage free 10 GB-ന് അടുത്തെത്തി.",viewAs:"Student ആയി തുറക്കൂ",
   e_slug_taken:"ഈ link പേര് ഇതിനകം ഉണ്ട്.",e_title_required:"പേര് കൊടുക്കൂ.",e_admin_only:"ഇത് admin-ന് മാത്രമേ മാറ്റാൻ പറ്റൂ.",e_bad_youtube:"YouTube link ശരിയല്ല.",e_bad_file_type:"ഈ file type ഇവിടെ പറ്റില്ല.",e_file_too_big:"File വലുതാണ്. പരമാവധി ",e_empty_file:"File കാലിയാണ്.",e_module_not_empty:"ആദ്യം lessons delete ചെയ്യൂ.",e_course_not_empty:"ആദ്യം modules-ും students-ും നീക്കൂ.",e_locked:"ഈ lesson locked ആണ്.",e_paid_course:"ഇത് paid course ആണ്.",e_not_found:"കണ്ടെത്തിയില്ല.",e_forbidden:"Access ഇല്ല.",
 welcome:"സ്വാഗതം",loginTitle:"Log in / Sign up",loginHelp:"Password വേണ്ട. നിങ്ങളുടെ email-ലേക്ക് 6 അക്ക code അയക്കും.",email:"Email",sendCode:"Code അയക്കൂ",code:"6 അക്ക code",yourName:"നിങ്ങളുടെ പേര്",login:"Log in",changeEmail:"വേറെ email ഉപയോഗിക്കാം",logout:"Log out",dashboard:"Dashboard",hi:"നമസ്കാരം",myCourses:"എന്റെ courses",bnDesc:"IP, subnetting, switching, routing. Packet Tracer labs-ഓടെ.",ccnaDesc:"മുഴുവൻ CCNA path, മലയാളം + English.",soon:"ഉടൻ വരുന്നു",notify:"ആദ്യ lessons തുറക്കുമ്പോൾ email അയക്കും.",profile:"Profile",save:"Save",logoutAll:"എല്ലാ devices-ലും log out",students:"Students",search:"പേര് / email വെച്ച് തിരയുക",searchBtn:"തിരയുക",name:"പേര്",joined:"ചേർന്നത്",lastLogin:"അവസാന login",users:"Users",role:"Role",status:"Status",more:"കൂടുതൽ",addUser:"User-നെ ചേർക്കുക",add:"ചേർക്കുക",audit:"Audit log",auditHelp:"എല്ലാ login-ും role മാറ്റവും settings മാറ്റവും ഇവിടെ രേഖപ്പെടുത്തും.",time:"സമയം",who:"ആര്",action:"എന്ത്",target:"ആരെ",detail:"വിവരം",settings:"Settings",setName:"App-ന്റെ പേര്",setSignup:"പുതിയ sign-ups",setCode:"Code സമയം (മിനിറ്റ്)",setSession:"Login നിലനിൽക്കുന്നത് (ദിവസം)",setCph:"ഒരു email-ന് മണിക്കൂറിൽ codes",setIph:"ഒരു IP-ക്ക് മണിക്കൂറിൽ requests",setAudit:"Audit log സൂക്ഷിക്കുന്നത് (ദിവസം)",setLogo:"Logo image link (https)",e_bad_logo:"Logo link https:// എന്ന് തുടങ്ങണം",
@@ -330,12 +362,12 @@ $("logoutBtn").onclick = function(){ api("/api/auth/logout", {}).then(function()
 function resetLogin(){ $("fCode").classList.add("hide"); $("fEmail").classList.remove("hide"); msg("loginMsg",""); }
 
 // ---- home ----
-var canEdit = false, wa = "";
+var canEdit = false, canImport = false, wa = "";
 function tabsFor(){ if (me.role==="admin") return ["Courses","Manage","Admin","Audit","Settings","Profile"];
   if (me.role==="trainer") return canEdit ? ["Courses","Manage","Students","Profile"] : ["Courses","Students","Profile"];
   return ["Courses","Profile"]; }
 var current = "Courses";
-function startHome(){ api("/api/me").then(function(j){ if(!j._ok) return; me=j.user; canEdit=!!j.can_edit; wa=j.whatsapp||""; show("vHome"); current="Courses"; renderHome(); }); }
+function startHome(){ api("/api/me").then(function(j){ if(!j._ok) return; me=j.user; canEdit=!!j.can_edit; canImport=!!j.can_import; wa=j.whatsapp||""; show("vHome"); current="Courses"; renderHome(); }); }
 function renderHome(){
   $("hiName").textContent = me.name || me.email;
   $("roleLine").textContent = t("r" + me.role[0].toUpperCase() + me.role.slice(1)) + " · " + me.email;
@@ -354,7 +386,7 @@ function openTab(k, quiet){
   if (k==="Students") loadStudents();
   if (k==="Admin"){ loadStats(); loadUsers(true); }
   if (k==="Audit") loadAudit(true);
-  if (k==="Settings") loadSettings();
+  if (k==="Settings"){ loadSettings(); loadAiBox(); }
   if (k==="Courses" && !quiet) routeCourses(); else if (k==="Courses") routeCourses();
   if (k==="Manage") manageHome();
 }
@@ -383,7 +415,7 @@ function loadUsers(reset){
   if (reset) { uPage = 0; $("uBody").textContent = ""; }
   api("/api/admin/users?page="+uPage+"&q="+encodeURIComponent($("uQ").value)+"&role="+$("uRole").value).then(function(j){
     var tb=$("uBody"); if(!j._ok) return msg("uMsg", errText(j));
-    if(!j.items.length && uPage===0) emptyRow(tb,5);
+    if(!j.items.length && uPage===0) emptyRow(tb,6);
     j.items.forEach(function(u){
       var tr=document.createElement("tr");
       var sel=document.createElement("select"); ["student","trainer","admin"].forEach(function(r){ var o=document.createElement("option"); o.value=r; o.textContent=t("r"+r[0].toUpperCase()+r.slice(1)); if(r===u.role) o.selected=true; sel.appendChild(o); });
@@ -393,7 +425,10 @@ function loadUsers(reset){
       var bb=document.createElement("button"); bb.type="button"; bb.className="btn ghost sm"; bb.style.marginLeft="6px"; bb.textContent = u.status==="blocked"?t("unblock"):t("block");
       bb.onclick=function(){ upd(u.id,{status:u.status==="blocked"?"active":"blocked"}); };
       sc.appendChild(pill); if (u.id !== me.id) sc.appendChild(bb);
-      tr.append(td(u.name), td(u.email), rc, sc, td(fmt(u.last_login))); tb.appendChild(tr);
+      var ac=document.createElement("td"); var ai=document.createElement("input"); ai.type="number"; ai.min=0; ai.max=1000; ai.style.width="90px"; ai.style.padding="6px 8px";
+      ai.placeholder = u.role==="admin" ? "∞" : t("aiDefault"); ai.value = u.ai_limit==null ? "" : u.ai_limit; if(u.role==="admin") ai.disabled=true;
+      ai.onchange=function(){ upd(u.id,{ai_limit: ai.value==="" ? null : Number(ai.value)}); }; ac.appendChild(ai);
+      tr.append(td(u.name), td(u.email), rc, sc, ac, td(fmt(u.last_login))); tb.appendChild(tr);
     });
     $("uMore").classList.toggle("hide", !j.more);
   });
@@ -416,7 +451,7 @@ function loadAudit(reset){
 }
 $("aMore").onclick = function(){ aPage++; loadAudit(false); };
 
-var SKEYS = ["app_name","logo_url","trainer_edit","max_file_mb","storage_warn_gb","whatsapp","signup","code_minutes","session_days","codes_per_hour","ip_per_hour","audit_days"];
+var SKEYS = ["app_name","logo_url","trainer_edit","max_file_mb","storage_warn_gb","whatsapp","import_on","notes_on","ai_on","ai_provider","ai_model","ai_cf_model","ai_fallback","ai_daily_total","ai_student_on","ai_student_daily","ai_trainer_daily","signup","code_minutes","session_days","codes_per_hour","ip_per_hour","audit_days"];
 function loadSettings(){
   api("/api/admin/settings").then(function(j){ if(!j._ok) return msg("setMsg", errText(j));
     SKEYS.forEach(function(k){ var el=$("s_"+k); el.value=j.settings[k]; if(j.limits[k]){ el.min=j.limits[k][0]; el.max=j.limits[k][1]; } }); });
@@ -425,6 +460,18 @@ $("fSet").onsubmit = function(e){ e.preventDefault(); var f=this, d={}; SKEYS.fo
   api("/api/admin/settings", d).then(function(j){ busy(f,false); if(!j._ok) return msg("setMsg", errText(j));
     msg("setMsg", t("saved"), true); setName(j.settings.app_name); setLogo(j.settings.logo_url); }); };
 
+function loadAiBox(){
+  api("/api/admin/ai").then(function(j){ var b=$("aiBox"); b.textContent=""; if(!j._ok) return;
+    b.appendChild(el("b",null,j.used+" / "+j.total));
+    b.appendChild(el("div","muted",(j.gemini_key?t("aiKeyOk"):t("aiKeyNo"))+" · "+(j.cf_binding?t("aiCfOk"):t("aiCfNo"))));
+    var out=el("div","aians"); var tb=btn(t("aiTest"),"btn ghost sm",function(){ tb.disabled=true; out.textContent="…";
+      api("/api/admin/ai/test",{}).then(function(r){ tb.disabled=false; out.textContent = r._ok ? "✓ "+r.provider+" ("+r.model+"):\n"+r.text : "✗ "+(r.detail||errText(r)); }); });
+    tb.style.marginTop="8px"; b.append(tb, out);
+    if (j.top.length){ var tbl=el("table"); var hd=el("tr"); [t("email"),t("role"),t("aiCol"),"Today"].forEach(function(x){ hd.appendChild(el("th",null,x)); }); tbl.appendChild(hd);
+      j.top.forEach(function(r){ var tr=el("tr"); tr.append(td(r.email),td(r.role),td(r.role==="admin"?"∞":(r.ai_limit==null?t("aiDefault"):String(r.ai_limit))),td(String(r.n))); tbl.appendChild(tr); });
+      var w=el("div","tw"); w.style.marginTop="10px"; w.appendChild(tbl); b.appendChild(w); }
+  });
+}
 function setLogo(u){ if (u) document.querySelector(".brand img").src = u; }
 function setName(n){ $("appName").textContent = n; document.title = n + " · Cyber Kalari"; }
 
@@ -449,10 +496,11 @@ function waLink(text){ return "https://wa.me/"+(wa||"918304880336")+"?text="+enc
 function routeCourses(){
   var h = location.hash.replace(/^#/,""), m;
   if ((m=h.match(/^l\/(\d+)$/))) return openLesson(Number(m[1]));
+  if ((m=h.match(/^n\/([a-z0-9-]+)$/))) return openNotes(m[1]);
   if ((m=h.match(/^c\/([a-z0-9-]+)$/))) return openCourse(m[1]);
   listCourses();
 }
-window.addEventListener("hashchange", function(){ if (me && current==="Courses") routeCourses(); else if (me && /^#[cl]\//.test(location.hash)) openTab("Courses"); });
+window.addEventListener("hashchange", function(){ if (me && current==="Courses") routeCourses(); else if (me && /^#[cln]\//.test(location.hash)) openTab("Courses"); });
 function cshow(id){ ["cList","cView","lView"].forEach(function(x){ $(x).classList.toggle("hide", x!==id); }); window.scrollTo(0,0); }
 function listCourses(){
   cshow("cList");
@@ -482,7 +530,8 @@ function openCourse(slug){
     v.appendChild(el("h1",null,pick(c,"title")));
     v.appendChild(el("p","muted",pick(c,"summary")));
     if (j.enrolled){ var pct=j.total?Math.round(100*j.done/j.total):0, bar=el("div","bar"), i=el("i"); i.style.width=pct+"%"; bar.appendChild(i);
-      v.appendChild(bar); v.appendChild(el("div","muted",j.done+" / "+j.total+" "+t("progressL"))); }
+      v.appendChild(bar); v.appendChild(el("div","muted",j.done+" / "+j.total+" "+t("progressL")));
+      var nl=btn("📝 "+t("allNotes"),"btn ghost sm",function(){ location.hash="n/"+slug; }); nl.style.marginTop="8px"; v.appendChild(nl); }
     else if (c.access==="free"){ v.appendChild(btn(t("start"),"btn",function(){ api("/api/courses/"+slug+"/enroll",{}).then(function(r){ if(r._ok) openCourse(slug); else alertMsg(v,r); }); })); }
     else { var box=el("div","card"); box.appendChild(el("div","price",rupees(c.price))); box.appendChild(el("p","muted",t("joinPaid")));
       var a=el("a","btn",t("waBtn")); a.href=waLink("Hi Cyber Kalari, I want to join "+c.title+". My login email: "+me.email); a.target="_blank"; a.rel="noopener"; box.appendChild(a); v.appendChild(box); }
@@ -504,6 +553,31 @@ function openCourse(slug){
     if (j.enrolled && firstOpen){ var cb=btn(t("cont"),"btn",function(){ location.hash="l/"+firstOpen; }); cb.style.marginTop="16px"; v.appendChild(cb); }
   });
 }
+function aiPanel(v, l){
+  api("/api/ai/status").then(function(st){ if(!st._ok || !st.on) return;
+    var box=el("div","card aib noprint"); box.appendChild(el("b",null,"✨ "+t("aiTitle")));
+    var q=document.createElement("input"); q.placeholder=t("aiPh"); q.maxLength=400; q.style.marginTop="8px";
+    var info=el("div","muted"); info.style.fontSize="13px"; var showLeft=function(u,lim){ info.textContent = lim==null ? "" : t("aiLeft")+u+" / "+lim; }; showLeft(st.used, st.limit);
+    var ans=el("div","aians"), lbl=el("div","ailbl"), m=el("div","msg");
+    var b=btn(t("aiBtn"),"btn sm",function(){ b.disabled=true; m.className="msg"; m.textContent=t("aiDrafting");
+      api("/api/lessons/"+l.id+"/explain",{question:q.value,lang:lang}).then(function(r){ b.disabled=false; m.textContent="";
+        if(!r._ok){ m.className="msg err"; m.textContent=errText(r); return; }
+        ans.innerHTML=renderBody(r.text); lbl.textContent=t("aiLabel"); showLeft(r.used, r.limit); }); });
+    b.style.marginTop="8px"; box.append(q, b, info, m, ans, lbl); v.appendChild(box);
+  });
+}
+function openNotes(slug){
+  cshow("cView"); var v=$("cView"); v.textContent="";
+  api("/api/courses/"+slug+"/notes").then(function(j){
+    v.appendChild(btn(t("backCourse"),"back noprint",function(){ location.hash="c/"+slug; }));
+    if(!j._ok) return v.appendChild(el("p","msg err",errText(j)));
+    v.appendChild(el("h1",null,t("myNotes")+": "+pick(j.course,"title")));
+    var pb=btn(t("printBtn"),"btn ghost sm noprint",function(){ window.print(); }); v.appendChild(pb);
+    if(!j.items.length) return v.appendChild(el("p","muted",t("noNotes")));
+    var lastM=""; j.items.forEach(function(n){ if(n.module!==lastM){ v.appendChild(el("div","mod",n.module)); lastM=n.module; }
+      var c=el("div","card"); c.style.margin="8px 0"; c.appendChild(el("b",null,pick(n,"title"))); var p=el("div","aians",n.text); c.appendChild(p); v.appendChild(c); });
+  });
+}
 function alertMsg(v,r){ v.appendChild(el("p","msg err",errText(r))); }
 function openLesson(id){
   cshow("lView"); var v=$("lView"); v.textContent="";
@@ -522,8 +596,16 @@ function openLesson(id){
     var b=el("div","lbody"); b.innerHTML=renderBody(pick(l,"body")); v.appendChild(b);
     var fs=el("div","files");
     if (l.pdf){ var a=el("a","btn ghost","📄 "+t("pdfBtn")); a.href=l.pdf.url; fs.appendChild(a); }
+    if (l.pdf_ml){ var a3=el("a","btn ghost","📄 "+t("pdfMlBtn")); a3.href=l.pdf_ml.url; fs.appendChild(a3); }
     if (l.lab){ var a2=el("a","btn ghost","🧪 "+t("labBtn")); a2.href=l.lab.url; fs.appendChild(a2); }
     if (fs.children.length) v.appendChild(fs);
+    var rv = pick(l,"revision"); if (rv){ var rb=el("div","rev"); rb.appendChild(el("b",null,t("revTitle"))); var rc2=el("div","lbody"); rc2.innerHTML=renderBody(rv); rb.appendChild(rc2); v.appendChild(rb); }
+    aiPanel(v, l);
+    if (l.note !== null){ var nb=el("div","aib noprint"); nb.appendChild(el("h2",null,t("myNotes")));
+      var ta=document.createElement("textarea"); ta.placeholder=t("notePh"); ta.value=l.note; ta.maxLength=10000; nb.appendChild(ta);
+      var nm=el("div","msg"); var last=l.note;
+      var saveN=function(){ if(ta.value===last) return; api("/api/lessons/"+l.id+"/note",{text:ta.value}).then(function(r){ nm.className="msg "+(r._ok?"ok":"err"); nm.textContent=r._ok?t("noteSaved"):errText(r); if(r._ok) last=ta.value; }); };
+      ta.onblur=saveN; var sb=btn(t("save"),"btn sm",saveN); sb.style.marginTop="8px"; nb.append(sb, nm); v.appendChild(nb); }
     var done=l.done, db=btn(done?t("markUndo"):t("markDone"), done?"btn ghost":"btn", function(){
       db.disabled=true; api("/api/lessons/"+l.id+"/done",{done:!done}).then(function(r){ db.disabled=false; if(!r._ok) return alertMsg(v,r);
         done=!done; db.textContent=done?t("markUndo"):t("markDone"); db.className=done?"btn ghost":"btn"; if(done && l.next) location.hash="l/"+l.next; }); });
@@ -594,7 +676,7 @@ function editCourse(id){
       v.appendChild(mr);
       var lw=el("div"); lw.style.marginLeft="22px";
       md.lessons.forEach(function(l){ var lr=el("div","erow"); var lt=el("div","tt"); lt.appendChild(el("span",null,l.title));
-        var info=[]; if(l.video_kind!=="none") info.push(l.video_kind==="r2"?"▶ video":"▶ YouTube"); if(l.has_pdf) info.push("📄"); if(l.has_lab) info.push("🧪"); if(l.preview) info.push(t("preview")); if(l.minutes) info.push(l.minutes+" min");
+        var info=[]; if(l.video_kind!=="none") info.push(l.video_kind==="r2"?"▶ video":"▶ YouTube"); if(l.has_pdf) info.push("📄 EN"); if(l.has_pdf_ml) info.push("📄 ML"); if(l.has_lab) info.push("🧪"); if(l.preview) info.push(t("preview")); if(l.minutes) info.push(l.minutes+" min");
         lt.appendChild(el("div","muted",info.join(" · "))); lr.appendChild(lt);
         lr.appendChild(el("span","tag"+(l.status==="published"?" pub":""),t(l.status)));
         lr.appendChild(btn(t("up"),"ib",function(){ api("/api/staff/lessons/"+l.id+"/move",{dir:-1}).then(function(){ editCourse(id); }); }));
@@ -604,7 +686,7 @@ function editCourse(id){
       var af=el("form","row"); af.style.margin="6px 0 14px"; var ai=document.createElement("input"); ai.placeholder=t("lessonName"); ai.required=true; ai.maxLength=160;
       var ab=el("button","btn sm",t("addLesson")); ab.style.flex="0"; af.append(ai,ab);
       af.onsubmit=function(e){ e.preventDefault(); api("/api/staff/lessons",{module_id:md.id,title:ai.value}).then(function(r){ if(!r._ok) return alert(errText(r)); editLesson(r.id); }); };
-      lw.appendChild(af); v.appendChild(lw);
+      lw.appendChild(af); moduleImport(lw, md, id); v.appendChild(lw);
     });
     var mf=el("form","row"); var mi2=document.createElement("input"); mi2.placeholder=t("moduleName"); mi2.required=true; mi2.maxLength=120;
     var mb2=el("button","btn sm",t("addModule")); mb2.style.flex="0"; mf.append(mi2,mb2);
@@ -645,15 +727,24 @@ function editLesson(id){
     var pl=el("label","chk"); var iPv=document.createElement("input"); iPv.type="checkbox"; iPv.checked=!!l.preview; pl.append(iPv, document.createTextNode(t("lPreview"))); f.appendChild(pl);
     var iY=field(f,t("lYt"),"elY",l.video_kind==="youtube"?"https://youtu.be/"+l.video_ref:"",{max:200});
     var iB=field(f,t("lBody"),"elB",l.body,{area:1}), iBm=field(f,t("lBodyMl"),"elBm",l.body_ml,{area:1});
+    var iR=field(f,t("lRev"),"elR",l.revision,{area:1}), iRm=field(f,t("lRevMl"),"elRm",l.revision_ml,{area:1});
+    var am=el("div","msg"), ar=el("div","row"); ar.style.marginTop="8px";
+    var draft=function(lg, target, bt){ bt.disabled=true; am.className="msg"; am.textContent=t("aiDrafting");
+      api("/api/staff/lessons/"+id+"/ai-notes",{lang:lg}).then(function(r){ bt.disabled=false;
+        if(!r._ok){ am.className="msg err"; am.textContent=errText(r)+(r.detail?" ("+r.detail+")":""); return; }
+        target.value = (target.value ? target.value+"\n\n" : "") + r.text; am.className="msg ok"; am.textContent=t("aiReview"); target.focus(); }); };
+    var bEn=btn("✨ "+t("aiDraftEn"),"btn ghost sm",function(){ draft("en", iR, bEn); }), bMl=btn("✨ "+t("aiDraftMl"),"btn ghost sm",function(){ draft("ml", iRm, bMl); });
+    bEn.style.flex="0"; bMl.style.flex="0"; ar.append(bEn,bMl); f.append(ar, am);
     var sv=el("button","btn full",t("save")); f.appendChild(sv); var fm=el("div","msg"); f.appendChild(fm);
     f.onsubmit=function(e){ e.preventDefault(); busy(f,true);
-      api("/api/staff/lessons/"+id,{title:iT.value,title_ml:iTm.value,minutes:Number(iM.value||0),status:iSt.value,preview:iPv.checked,youtube:iY.value.trim(),body:iB.value,body_ml:iBm.value})
+      api("/api/staff/lessons/"+id,{title:iT.value,title_ml:iTm.value,minutes:Number(iM.value||0),status:iSt.value,preview:iPv.checked,youtube:iY.value.trim(),body:iB.value,body_ml:iBm.value,revision:iR.value,revision_ml:iRm.value})
       .then(function(r){ busy(f,false); fm.className="msg "+(r._ok?"ok":"err"); fm.textContent=r._ok?t("saved"):errText(r); }); };
     v.appendChild(f);
 
     var sizes={}; (j.files||[]).forEach(function(x){ sizes[x.key]=x.size; });
     [["video",t("lVideo"),".mp4,.webm,.mov", l.video_kind==="r2"?l.video_ref:"", l.video_kind==="r2"?"video":""],
      ["pdf",t("lPdf"),".pdf", l.pdf_key, l.pdf_name],
+     ["pdf_ml",t("lPdfMl"),".pdf", l.pdf_ml_key, l.pdf_ml_name],
      ["lab",t("lLab"),".pkt,.pka,.zip,.txt,.cfg", l.lab_key, l.lab_name]].forEach(function(s){
       var box=el("div","slot"); box.appendChild(el("b",null,s[1]));
       box.appendChild(el("div","muted",t("current")+(s[3] ? (s[4]||s[3].split("/").pop())+(sizes[s[3]]?" ("+mb(sizes[s[3]])+")":"") : t("noneFile"))));
@@ -673,9 +764,166 @@ function editLesson(id){
       if (s[3]) { var rm=btn(t("remove"),"ib",function(){ if(!confirm(t("confirmDel"))) return; api("/api/staff/lessons/"+id+"/file/"+s[0],{}).then(function(){ editLesson(id); }); }); rm.style.marginLeft="8px"; box.appendChild(rm); }
       box.append(pr, m2); v.appendChild(box);
     });
+    lessonImport(v, id);
     var dl=btn(t("del")+" lesson","btn ghost sm",function(){ if(!confirm(t("confirmDel"))) return; api("/api/staff/lessons/"+id+"/delete",{}).then(function(){ editCourse(l.course_id); }); });
     dl.style.marginTop="18px"; v.appendChild(dl);
   });
+}
+
+// ---- import lesson files from a folder or .zip (no upload of the zip itself; the browser reads it) ----
+function readZip(file){
+  return file.arrayBuffer().then(function(buf){
+    var dv=new DataView(buf), u8=new Uint8Array(buf), eocd=-1;
+    for (var i=buf.byteLength-22; i>=Math.max(0,buf.byteLength-66000); i--){ if (dv.getUint32(i,true)===0x06054b50){ eocd=i; break; } }
+    if (eocd<0) throw new Error("zip");
+    var n=dv.getUint16(eocd+10,true), off=dv.getUint32(eocd+16,true), out=[];
+    var dec=new TextDecoder();
+    for (var k=0;k<n;k++){
+      if (dv.getUint32(off,true)!==0x02014b50) break;
+      var method=dv.getUint16(off+10,true), csize=dv.getUint32(off+20,true), nlen=dv.getUint16(off+28,true),
+          xlen=dv.getUint16(off+30,true), clen=dv.getUint16(off+32,true), loc=dv.getUint32(off+42,true);
+      var name=dec.decode(u8.subarray(off+46,off+46+nlen));
+      off += 46+nlen+xlen+clen;
+      if (/\/$/.test(name) || /(^|\/)(__MACOSX|\.)/.test(name)) continue;
+      var start=loc+30+dv.getUint16(loc+26,true)+dv.getUint16(loc+28,true);
+      out.push({ path:name, method:method, data:buf.slice(start,start+csize) });
+    }
+    return Promise.all(out.map(function(e){
+      var type = /\.pdf$/i.test(e.path) ? "application/pdf" : /\.mp4$/i.test(e.path) ? "video/mp4" : /\.txt$/i.test(e.path) ? "text/plain" : "application/octet-stream";
+      var nm=e.path.split("/").pop();
+      if (e.method===0) return new File([e.data], nm, {type:type});
+      if (e.method!==8 || typeof DecompressionStream==="undefined") return null;
+      return new Response(new Blob([e.data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).blob()
+        .then(function(b){ return new File([b], nm, {type:type}); });
+    })).then(function(files){ return files.map(function(f,i){ return f ? { path: out[i].path, file: f } : null; }).filter(Boolean); });
+  });
+}
+function pickFiles(cb, folder){
+  var inp=document.createElement("input"); inp.type="file";
+  if (folder){ inp.webkitdirectory=true; inp.multiple=true; } else inp.accept=".zip";
+  inp.onchange=function(){
+    var fs=[].slice.call(inp.files||[]); if(!fs.length) return;
+    if (!folder) readZip(fs[0]).then(cb, function(){ alert(t("e_bad_zip")); });
+    else cb(fs.map(function(f){ return { path: f.webkitRelativePath || f.name, file: f }; }));
+  };
+  inp.click();
+}
+// one lesson's files -> plan
+function planLesson(entries){
+  var p={ en:null, ml:null, rev:null, revMl:null, files:{}, skipped:[] };
+  entries.forEach(function(e){
+    var n=e.path.split("/").pop(), low=n.toLowerCase();
+    if (low==="lesson-en.txt") p.en=e.file; else if (low==="lesson-ml.txt") p.ml=e.file;
+    else if (low==="revision-en.txt") p.rev=e.file; else if (low==="revision-ml.txt") p.revMl=e.file;
+    else if (low==="notes-en.pdf" || (low==="notes.pdf" && !p.files.pdf)) p.files.pdf=e.file;
+    else if (low==="notes-ml.pdf") p.files.pdf_ml=e.file;
+    else if (/\.(mp4|webm|mov)$/.test(low) && !p.files.video) p.files.video=e.file;
+    else if (/\.(pkt|pka)$/.test(low) || (/^lab.*\.(zip|txt|cfg)$/.test(low))) { if(!p.files.lab) p.files.lab=e.file; else p.skipped.push(n); }
+    else p.skipped.push(n);
+  });
+  return p;
+}
+// "# Title" on the first line and an optional "Minutes: 5" line at the top
+function splitText(txt){
+  var lines=String(txt||"").replace(/^﻿/,"").replace(/\r/g,"").split("\n"), title="", minutes=null, i=0;
+  while (i<lines.length && !lines[i].trim()) i++;
+  if (i<lines.length && /^#\s+/.test(lines[i])){ title=lines[i].replace(/^#+\s+/,"").trim(); i++; }
+  for (var j=i; j<Math.min(lines.length,i+4); j++){ var m=lines[j].match(/^\s*(minutes|മിനിറ്റ്)\s*:\s*(\d{1,3})\s*$/i); if(m){ minutes=Number(m[2]); lines.splice(j,1); break; } }
+  return { title:title, minutes:minutes, body: lines.slice(i).join("\n").trim() };
+}
+function readText(f){ return f ? f.text() : Promise.resolve(null); }
+function planToFields(p){
+  return Promise.all([readText(p.en),readText(p.ml),readText(p.rev),readText(p.revMl)]).then(function(r){
+    var d={}, en=r[0]!=null?splitText(r[0]):null, ml=r[1]!=null?splitText(r[1]):null;
+    if (en){ if(en.title) d.title=en.title; if(en.minutes!=null) d.minutes=en.minutes; d.body=en.body; }
+    if (ml){ if(ml.title) d.title_ml=ml.title; if(ml.minutes!=null && d.minutes==null) d.minutes=ml.minutes; d.body_ml=ml.body; }
+    if (r[2]!=null) d.revision=r[2].trim(); if (r[3]!=null) d.revision_ml=r[3].trim();
+    return d;
+  });
+}
+var SLOT_LABEL = { video:"lVideo", pdf:"lPdf", pdf_ml:"lPdfMl", lab:"lLab" };
+function describePlan(p, d){
+  var L=[];
+  if (d.title) L.push(t("impTitle")+d.title); if (d.title_ml) L.push(t("impTitleMl")+d.title_ml);
+  if (d.minutes!=null) L.push(t("lMinutes")+": "+d.minutes);
+  if (d.body!=null) L.push("✓ "+t("lBody").split(".")[0]); if (d.body_ml!=null) L.push("✓ "+t("lBodyMl"));
+  if (d.revision!=null) L.push("✓ "+t("lRev").split("—")[0]); if (d.revision_ml!=null) L.push("✓ "+t("lRevMl"));
+  Object.keys(p.files).forEach(function(k){ L.push("✓ "+t(SLOT_LABEL[k])+": "+p.files[k].name+" ("+mb(p.files[k].size)+")"); });
+  if (p.skipped.length) L.push(t("impSkip")+p.skipped.join(", "));
+  return L;
+}
+function putFile(lessonId, slot, file, onprog){
+  return new Promise(function(res){
+    var x=new XMLHttpRequest(); x.open("PUT", API+"/api/staff/lessons/"+lessonId+"/file/"+slot+"?name="+encodeURIComponent(file.name));
+    x.setRequestHeader("Authorization","Bearer "+token);
+    x.upload.onprogress=function(ev){ if(ev.lengthComputable && onprog) onprog(ev.loaded/ev.total); };
+    x.onload=function(){ var r={}; try{ r=JSON.parse(x.responseText); }catch(e){} r._ok = x.status>=200 && x.status<300; res(r); };
+    x.onerror=function(){ res({ _ok:false, error:"network" }); };
+    x.send(file);
+  });
+}
+function applyPlan(lessonId, p, d, log){
+  var steps=Promise.resolve(), fails=0;
+  if (Object.keys(d).length) steps=steps.then(function(){ return api("/api/staff/lessons/"+lessonId, d).then(function(r){ if(!r._ok){ fails++; log("✗ "+errText(r)); } else log("✓ "+t("impText")); }); });
+  Object.keys(p.files).forEach(function(slot){
+    steps=steps.then(function(){ var f=p.files[slot]; log("⏳ "+f.name+"…");
+      return putFile(lessonId, slot, f, function(x){ log("⏳ "+f.name+" "+Math.round(x*100)+"%", true); }).then(function(r){
+        if(!r._ok){ fails++; log("✗ "+f.name+": "+errText(r), true); } else log("✓ "+f.name, true); }); });
+  });
+  return steps.then(function(){ return fails; });
+}
+function importBox(title, onFiles){
+  var box=el("div","slot"); box.appendChild(el("b",null,"📦 "+title));
+  box.appendChild(el("div","muted",t("impHelp")));
+  var r=el("div","row"); r.style.marginTop="8px";
+  var b1=btn(t("impFolder"),"btn ghost sm",function(){ pickFiles(onFiles, true); }), b2=btn(t("impZip"),"btn ghost sm",function(){ pickFiles(onFiles, false); });
+  b1.style.flex="0"; b2.style.flex="0"; r.append(b1,b2); box.appendChild(r);
+  var out=el("div"); box.appendChild(out); return { box:box, out:out };
+}
+function logger(out){ var pre=el("div","aians"); pre.style.fontSize="14px"; out.appendChild(pre); var lines=[];
+  return function(s, replace){ if(replace && lines.length) lines[lines.length-1]=s; else lines.push(s); pre.textContent=lines.join("\n"); }; }
+
+// in the lesson editor: fill this lesson
+function lessonImport(v, lessonId){
+  if (!canImport) return;
+  var ib=importBox(t("impLesson"), function(entries){
+    var p=planLesson(entries); ib.out.textContent="";
+    planToFields(p).then(function(d){
+      var L=describePlan(p,d);
+      if (!Object.keys(d).length && !Object.keys(p.files).length){ ib.out.appendChild(el("p","msg err",t("impNone"))); return; }
+      var ul=el("ul"); L.forEach(function(s){ ul.appendChild(el("li",null,s)); }); ib.out.appendChild(ul);
+      ib.out.appendChild(el("div","muted",t("impReplace")));
+      var go=btn(t("impGo"),"btn sm",function(){ go.disabled=true; var log=logger(ib.out);
+        applyPlan(lessonId,p,d,log).then(function(f){ log(f? t("impDoneErr") : t("impDone")); setTimeout(function(){ editLesson(lessonId); }, f?4000:1200); }); });
+      go.style.marginTop="8px"; ib.out.appendChild(go);
+    });
+  });
+  v.appendChild(ib.box);
+}
+// in the course editor: one new lesson per L01, L02… folder
+function moduleImport(container, md, courseId){
+  if (!canImport) return;
+  var ib=importBox(t("impModule")+" "+md.title, function(entries){
+    var groups={};
+    entries.forEach(function(e){ var parts=e.path.split("/"); var dir=parts.length>1?parts[parts.length-2]:"";
+      if (!/^L\d+/i.test(dir)) return; (groups[dir]=groups[dir]||[]).push(e); });
+    var names=Object.keys(groups).sort(function(a,b){ return a.localeCompare(b,undefined,{numeric:true}); });
+    ib.out.textContent="";
+    if (!names.length){ ib.out.appendChild(el("p","msg err",t("impNoL"))); return; }
+    var plans=names.map(function(n){ return planLesson(groups[n]); });
+    Promise.all(plans.map(planToFields)).then(function(ds){
+      var ul=el("ul"); names.forEach(function(n,i){ ul.appendChild(el("li",null,n+": "+(ds[i].title||t("impNoTitle"))+" · "+Object.keys(plans[i].files).length+" files")); });
+      ib.out.appendChild(ul); ib.out.appendChild(el("div","muted",t("impNew")));
+      var go=btn(t("impGo"),"btn sm",function(){ go.disabled=true; var log=logger(ib.out), seq=Promise.resolve(), fails=0;
+        names.forEach(function(n,i){ seq=seq.then(function(){ log("— "+n);
+          return api("/api/staff/lessons",{module_id:md.id,title:ds[i].title||n}).then(function(r){
+            if(!r._ok){ fails++; log("✗ "+errText(r)); return; }
+            return applyPlan(r.id, plans[i], ds[i], log).then(function(f){ fails+=f; }); }); }); });
+        seq.then(function(){ log(fails? t("impDoneErr") : t("impDone")); setTimeout(function(){ editCourse(courseId); }, fails?4000:1500); }); });
+      go.style.marginTop="8px"; ib.out.appendChild(go);
+    });
+  });
+  container.appendChild(ib.box);
 }
 
 // ---- start ----
