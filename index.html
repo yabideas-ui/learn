@@ -206,6 +206,11 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-s
       <div class="msg" id="uMsg" role="status"></div>
     </div>
 
+    <div id="pOrders" class="tabp hide">
+      <h2 data-t="orders">Orders</h2>
+      <div class="card" id="ordBox"></div>
+    </div>
+
     <div id="pAudit" class="tabp hide">
       <h2 data-t="audit">Audit log</h2>
       <p class="muted" data-t="auditHelp">Every login, role change and settings change is recorded here.</p>
@@ -237,6 +242,8 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-s
           <div><label for="s_whatsapp" data-t="setWa">WhatsApp number (with country code)</label><input id="s_whatsapp" maxlength="16"></div>
         </div>
         <div class="row">
+          <div><label for="s_pay_on" data-t="setPay">Razorpay Buy button</label><select id="s_pay_on"><option value="on">On</option><option value="off">Off</option></select></div>
+          <div><label for="s_whatsapp_on" data-t="setWaJoin">Show WhatsApp option</label><select id="s_whatsapp_on"><option value="on">On</option><option value="off">Off</option></select></div>
           <div><label for="s_import_on" data-t="setImport">Import from folder / zip</label><select id="s_import_on"><option value="on">On</option><option value="off">Off</option></select></div>
           <div><label for="s_notes_on" data-t="setNotes">Student notes</label><select id="s_notes_on"><option value="on">On</option><option value="off">Off</option></select></div>
           <div><label for="s_ai_name" data-t="setAiName">AI helper name</label><input id="s_ai_name" maxlength="30"></div>
@@ -274,7 +281,8 @@ var $ = function(id){ return document.getElementById(id); };
 var ls = { get:function(k){ try{return localStorage.getItem(k);}catch(e){return null;} },
            set:function(k,v){ try{ v==null?localStorage.removeItem(k):localStorage.setItem(k,v);}catch(e){} } };
 var T = {
- en:{setAiName:"AI helper name (shown to students)",pubConfirm:"Publish this course? Logged-in students will see it and its published lessons.",publish:"Publish",unpublish:"Unpublish",impHelpM:"Pick the module folder (for example M1) that has L01, L02… folders inside, or a .zip of it. A new Draft lesson is made for each L folder.",staffView:"Staff view: you can open every lesson",lPdfMl:"Notes PDF (Malayalam)",pdfMlBtn:"Download notes (Malayalam PDF)",impLesson:"Import lesson files",impModule:"Import lessons into",impHelp:"Pick the lesson folder (or a .zip). Files used: lesson-en.txt, lesson-ml.txt, revision-en.txt, revision-ml.txt, notes-en.pdf, notes-ml.pdf, video .mp4, lab .pkt. Other files are skipped.",impFolder:"Choose folder",impZip:"Choose .zip",impGo:"Import now",impTitle:"Title: ",impTitleMl:"Malayalam title: ",impSkip:"Skipped: ",impText:"Text saved",impDone:"Import finished ✓",impDoneErr:"Import finished with errors (see above).",impNone:"No lesson files found in this folder.",impNoL:"No L01, L02… folders found. Pick the module folder (for example M1).",impNoTitle:"(title from folder name)",impReplace:"Text and files found here will replace the current ones. Status (Draft/Published) does not change.",impNew:"A new Draft lesson is made for each folder.",setImport:"Import from folder / zip",e_bad_zip:"Could not read this .zip file.",
+ en:{buy:"Buy now",payNote:"Secure payment by Razorpay (UPI, cards, net banking). The course unlocks right after payment.",payOr:"Problem paying? Message us on WhatsApp",paying:"Opening payment…",payDone:"Payment received ✓ Course unlocked. A receipt is on its way to your email.",payCancel:"Payment not completed. You can try again.",payCheck:"Payment done but not confirmed yet. Wait a minute and refresh. If it stays locked, message us with your payment ID.",soonJoin:"Enrolment opens soon.",tOrders:"Orders",orders:"Orders",paidTotal:"Paid orders",amount:"Amount",payId:"Payment ID",course:"Course",setPay:"Razorpay Buy button",setWaJoin:"Show WhatsApp option on paid courses",keysOk:"Razorpay keys: added ✓",keysNo:"Razorpay keys: missing (add RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET)",hookOk:"Webhook secret: added ✓",hookNo:"Webhook secret: missing (add RAZORPAY_WEBHOOK_SECRET)",st_created:"started",st_paid:"paid",st_failed:"failed",e_pay_off:"Online payment is not available right now.",e_pay_failed:"Could not start the payment. Try again.",e_already_enrolled:"You already have this course.",e_bad_payment:"Payment could not be verified.",e_order_not_found:"Order not found.",
+setAiName:"AI helper name (shown to students)",pubConfirm:"Publish this course? Logged-in students will see it and its published lessons.",publish:"Publish",unpublish:"Unpublish",impHelpM:"Pick the module folder (for example M1) that has L01, L02… folders inside, or a .zip of it. A new Draft lesson is made for each L folder.",staffView:"Staff view: you can open every lesson",lPdfMl:"Notes PDF (Malayalam)",pdfMlBtn:"Download notes (Malayalam PDF)",impLesson:"Import lesson files",impModule:"Import lessons into",impHelp:"Pick the lesson folder (or a .zip). Files used: lesson-en.txt, lesson-ml.txt, revision-en.txt, revision-ml.txt, notes-en.pdf, notes-ml.pdf, video .mp4, lab .pkt. Other files are skipped.",impFolder:"Choose folder",impZip:"Choose .zip",impGo:"Import now",impTitle:"Title: ",impTitleMl:"Malayalam title: ",impSkip:"Skipped: ",impText:"Text saved",impDone:"Import finished ✓",impDoneErr:"Import finished with errors (see above).",impNone:"No lesson files found in this folder.",impNoL:"No L01, L02… folders found. Pick the module folder (for example M1).",impNoTitle:"(title from folder name)",impReplace:"Text and files found here will replace the current ones. Status (Draft/Published) does not change.",impNew:"A new Draft lesson is made for each folder.",setImport:"Import from folder / zip",e_bad_zip:"Could not read this .zip file.",
 revTitle:"Quick revision",myNotes:"My notes",notePh:"Write your own notes for this lesson…",noteSaved:"Note saved ✓",allNotes:"All my notes",printBtn:"Print / save as PDF",noNotes:"No notes yet. Write notes under each lesson.",aiTitle:"Ask {n} about this lesson",aiPh:"Your question (optional)",aiBtn:"Explain",aiLabel:"{n} is an AI helper. Check with the lesson notes, and ask your trainer if unsure.",aiLeft:"{n} questions today: ",aiDraftEn:"{n} draft (English)",aiDraftMl:"{n} draft (Malayalam)",aiDrafting:"{n} is writing…",aiReview:"{n} draft added below. Read and correct it, then press Save.",lRev:"Quick revision notes (English) — students see this",lRevMl:"Quick revision notes (Malayalam)",aiCol:"{n} / day",aiDefault:"default",
   aiBox:"{n} usage today",aiTest:"Test {n}",aiKeyOk:"Gemini key: added ✓",aiKeyNo:"Gemini key: missing (add GEMINI_API_KEY secret)",aiCfOk:"Cloudflare AI: added ✓",aiCfNo:"Cloudflare AI: not added (optional)",setNotes:"Student notes",setAi:"{n} (AI helper)",setAiProv:"AI provider",setAiModel:"Gemini model",setAiCf:"Cloudflare AI model",setAiFb:"If Gemini fails, try Cloudflare AI",setAiTotal:"{n} uses per day (all users, admin not counted)",setAiStu:"Students can use {n}",setAiStuN:"{n} per student per day",setAiTrN:"{n} per trainer per day",
   e_ai_off:"{n} is not available for your account.",e_ai_limit_user:"You have used today's {n} limit. Try again tomorrow.",e_ai_limit_total:"Today's {n} limit for everyone is used up. Try again tomorrow.",e_ai_failed:"{n} did not answer. Try again later.",e_ai_need_text:"Add lesson text first, {n} uses it.",e_notes_off:"Notes are turned off.",
@@ -290,7 +298,8 @@ welcome:"Welcome",loginTitle:"Log in or sign up",loginHelp:"No password. We send
   sent:"We sent a code to ",newUser:" Looks like you are new, add your name too.",saved:"Saved ✓",added:"User added ✓",
   rStudent:"Student",rTrainer:"Trainer",rAdmin:"Admin",total:"Total users",act:"Active (24h)",active:"active",blocked:"blocked",block:"Block",unblock:"Unblock",never:"Never",none:"Nothing here yet.",
   e_bad_email:"Please enter a valid email.",e_too_many:"Too many tries. Please wait an hour and try again.",e_blocked:"This account is blocked. Contact support@cyberkalari.com.",e_signup_closed:"New sign-ups are closed right now.",e_email_failed:"We could not send the email. Please try again.",e_email_not_configured:"Email is not set up yet (admin: add RESEND_API_KEY).",e_bad_code:"Wrong code. Check the latest email.",e_code_expired:"This code has expired. Ask for a new one.",e_too_many_tries:"Too many wrong codes. Ask for a new one.",e_name_required:"Please enter your name.",e_last_admin:"You need at least one admin.",e_main_admin:"The main admin (ADMIN_EMAIL) always stays admin.",e_cannot_block_self:"You cannot block yourself.",e_exists:"This email already has an account.",e_bad_value:"Value out of range",e_daily_limit:"Server daily limit reached. Please try again later.",e_network:"Network problem. Check your internet and try again.",e_generic:"Something went wrong. Please try again."},
- ml:{setAiName:"AI helper-ന്റെ പേര് (students-ന് കാണാം)",pubConfirm:"ഈ course publish ചെയ്യട്ടേ? Login ചെയ്ത students-ന് ഇതും published lessons-ും കാണാം.",publish:"Publish",unpublish:"Unpublish",impHelpM:"L01, L02… folders ഉള്ള module folder (ഉദാ: M1) അല്ലെങ്കിൽ അതിന്റെ .zip തിരഞ്ഞെടുക്കൂ. ഓരോ L folder-നും ഒരു പുതിയ Draft lesson ഉണ്ടാകും.",staffView:"Staff view: എല്ലാ lessons-ും തുറക്കാം",lPdfMl:"Notes PDF (മലയാളം)",pdfMlBtn:"Notes download (മലയാളം PDF)",impLesson:"Lesson files import ചെയ്യൂ",impModule:"Lessons import ചെയ്യൂ:",impHelp:"Lesson folder (അല്ലെങ്കിൽ .zip) തിരഞ്ഞെടുക്കൂ. ഉപയോഗിക്കുന്ന files: lesson-en.txt, lesson-ml.txt, revision-en.txt, revision-ml.txt, notes-en.pdf, notes-ml.pdf, video .mp4, lab .pkt. ബാക്കി files ഒഴിവാക്കും.",impFolder:"Folder തിരഞ്ഞെടുക്കൂ",impZip:".zip തിരഞ്ഞെടുക്കൂ",impGo:"ഇപ്പോൾ import ചെയ്യൂ",impTitle:"പേര്: ",impTitleMl:"മലയാളം പേര്: ",impSkip:"ഒഴിവാക്കിയത്: ",impText:"Text save ആയി",impDone:"Import കഴിഞ്ഞു ✓",impDoneErr:"Import കഴിഞ്ഞു, ചില errors ഉണ്ട് (മുകളിൽ നോക്കൂ).",impNone:"ഈ folder-ൽ lesson files ഇല്ല.",impNoL:"L01, L02… folders കണ്ടില്ല. Module folder (ഉദാ: M1) തിരഞ്ഞെടുക്കൂ.",impNoTitle:"(folder പേര് title ആകും)",impReplace:"ഇവിടെ കണ്ട text-ും files-ും ഇപ്പോഴുള്ളതിന് പകരം വരും. Status (Draft/Published) മാറില്ല.",impNew:"ഓരോ folder-നും ഒരു പുതിയ Draft lesson ഉണ്ടാകും.",setImport:"Folder / zip import",e_bad_zip:"ഈ .zip file വായിക്കാൻ പറ്റിയില്ല.",
+ ml:{buy:"ഇപ്പോൾ വാങ്ങൂ",payNote:"Razorpay വഴി സുരക്ഷിതമായ payment (UPI, cards, net banking). Payment കഴിഞ്ഞ ഉടനെ course unlock ആകും.",payOr:"Payment-ൽ പ്രശ്നമുണ്ടോ? WhatsApp-ൽ message ചെയ്യൂ",paying:"Payment തുറക്കുന്നു…",payDone:"Payment ലഭിച്ചു ✓ Course unlock ആയി. Receipt email-ൽ വരും.",payCancel:"Payment പൂർത്തിയായില്ല. വീണ്ടും ശ്രമിക്കാം.",payCheck:"Payment ചെയ്തു, പക്ഷേ ഇതുവരെ ഉറപ്പായില്ല. ഒരു മിനിറ്റ് കഴിഞ്ഞ് refresh ചെയ്യൂ. ഇപ്പോഴും locked ആണെങ്കിൽ payment ID-യോടൊപ്പം message ചെയ്യൂ.",soonJoin:"Enrolment ഉടൻ തുറക്കും.",tOrders:"Orders",orders:"Orders",paidTotal:"Paid orders",amount:"തുക",payId:"Payment ID",course:"Course",setPay:"Razorpay Buy button",setWaJoin:"Paid courses-ൽ WhatsApp option കാണിക്കൂ",keysOk:"Razorpay keys: ഉണ്ട് ✓",keysNo:"Razorpay keys: ഇല്ല (RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET ചേർക്കൂ)",hookOk:"Webhook secret: ഉണ്ട് ✓",hookNo:"Webhook secret: ഇല്ല (RAZORPAY_WEBHOOK_SECRET ചേർക്കൂ)",st_created:"തുടങ്ങി",st_paid:"paid",st_failed:"failed",e_pay_off:"ഇപ്പോൾ online payment ലഭ്യമല്ല.",e_pay_failed:"Payment തുടങ്ങാൻ പറ്റിയില്ല. വീണ്ടും ശ്രമിക്കൂ.",e_already_enrolled:"ഈ course ഇതിനകം നിങ്ങൾക്കുണ്ട്.",e_bad_payment:"Payment ഉറപ്പാക്കാൻ പറ്റിയില്ല.",e_order_not_found:"Order കണ്ടെത്തിയില്ല.",
+setAiName:"AI helper-ന്റെ പേര് (students-ന് കാണാം)",pubConfirm:"ഈ course publish ചെയ്യട്ടേ? Login ചെയ്ത students-ന് ഇതും published lessons-ും കാണാം.",publish:"Publish",unpublish:"Unpublish",impHelpM:"L01, L02… folders ഉള്ള module folder (ഉദാ: M1) അല്ലെങ്കിൽ അതിന്റെ .zip തിരഞ്ഞെടുക്കൂ. ഓരോ L folder-നും ഒരു പുതിയ Draft lesson ഉണ്ടാകും.",staffView:"Staff view: എല്ലാ lessons-ും തുറക്കാം",lPdfMl:"Notes PDF (മലയാളം)",pdfMlBtn:"Notes download (മലയാളം PDF)",impLesson:"Lesson files import ചെയ്യൂ",impModule:"Lessons import ചെയ്യൂ:",impHelp:"Lesson folder (അല്ലെങ്കിൽ .zip) തിരഞ്ഞെടുക്കൂ. ഉപയോഗിക്കുന്ന files: lesson-en.txt, lesson-ml.txt, revision-en.txt, revision-ml.txt, notes-en.pdf, notes-ml.pdf, video .mp4, lab .pkt. ബാക്കി files ഒഴിവാക്കും.",impFolder:"Folder തിരഞ്ഞെടുക്കൂ",impZip:".zip തിരഞ്ഞെടുക്കൂ",impGo:"ഇപ്പോൾ import ചെയ്യൂ",impTitle:"പേര്: ",impTitleMl:"മലയാളം പേര്: ",impSkip:"ഒഴിവാക്കിയത്: ",impText:"Text save ആയി",impDone:"Import കഴിഞ്ഞു ✓",impDoneErr:"Import കഴിഞ്ഞു, ചില errors ഉണ്ട് (മുകളിൽ നോക്കൂ).",impNone:"ഈ folder-ൽ lesson files ഇല്ല.",impNoL:"L01, L02… folders കണ്ടില്ല. Module folder (ഉദാ: M1) തിരഞ്ഞെടുക്കൂ.",impNoTitle:"(folder പേര് title ആകും)",impReplace:"ഇവിടെ കണ്ട text-ും files-ും ഇപ്പോഴുള്ളതിന് പകരം വരും. Status (Draft/Published) മാറില്ല.",impNew:"ഓരോ folder-നും ഒരു പുതിയ Draft lesson ഉണ്ടാകും.",setImport:"Folder / zip import",e_bad_zip:"ഈ .zip file വായിക്കാൻ പറ്റിയില്ല.",
 revTitle:"Quick revision",myNotes:"എന്റെ notes",notePh:"ഈ lesson-ന് നിങ്ങളുടെ notes ഇവിടെ എഴുതൂ…",noteSaved:"Note save ആയി ✓",allNotes:"എന്റെ എല്ലാ notes",printBtn:"Print / PDF ആയി save",noNotes:"ഇതുവരെ notes ഇല്ല. ഓരോ lesson-ന്റെയും താഴെ എഴുതാം.",aiTitle:"ഈ lesson-നെ കുറിച്ച് {n}-നോട് ചോദിക്കൂ",aiPh:"നിങ്ങളുടെ ചോദ്യം (optional)",aiBtn:"Explain",aiLabel:"{n} ഒരു AI helper ആണ്. Lesson notes-മായി ഒത്തുനോക്കുക, സംശയമുണ്ടെങ്കിൽ trainer-നോട് ചോദിക്കൂ.",aiLeft:"ഇന്ന് {n} ചോദ്യങ്ങൾ: ",aiDraftEn:"{n} draft (English)",aiDraftMl:"{n} draft (മലയാളം)",aiDrafting:"{n} എഴുതുന്നു…",aiReview:"{n} draft താഴെ ചേർത്തു. വായിച്ച് തിരുത്തി Save അമർത്തൂ.",lRev:"Quick revision notes (English) — students-ന് കാണാം",lRevMl:"Quick revision notes (മലയാളം)",aiCol:"{n} / ദിവസം",aiDefault:"default",
   aiBox:"ഇന്നത്തെ {n} ഉപയോഗം",aiTest:"{n} test ചെയ്യൂ",aiKeyOk:"Gemini key: ഉണ്ട് ✓",aiKeyNo:"Gemini key: ഇല്ല (GEMINI_API_KEY secret ചേർക്കൂ)",aiCfOk:"Cloudflare AI: ഉണ്ട് ✓",aiCfNo:"Cloudflare AI: ഇല്ല (optional)",setNotes:"Student notes",setAi:"{n} (AI helper)",setAiProv:"AI provider",setAiModel:"Gemini model",setAiCf:"Cloudflare AI model",setAiFb:"Gemini fail ആയാൽ Cloudflare AI ശ്രമിക്കൂ",setAiTotal:"ദിവസം ആകെ {n} uses (admin ഒഴികെ)",setAiStu:"Students-ന് {n} ഉപയോഗിക്കാം",setAiStuN:"ഒരു student-ന് ദിവസം {n}",setAiTrN:"ഒരു trainer-ന് ദിവസം {n}",
   e_ai_off:"നിങ്ങളുടെ account-ന് {n} ലഭ്യമല്ല.",e_ai_limit_user:"ഇന്നത്തെ {n} limit തീർന്നു. നാളെ ശ്രമിക്കൂ.",e_ai_limit_total:"ഇന്ന് എല്ലാവർക്കുമുള്ള {n} limit തീർന്നു. നാളെ ശ്രമിക്കൂ.",e_ai_failed:"{n} ഉത്തരം തന്നില്ല. പിന്നീട് ശ്രമിക്കൂ.",e_ai_need_text:"ആദ്യം lesson text ചേർക്കൂ, {n} അത് ഉപയോഗിക്കും.",e_notes_off:"Notes off ആണ്.",
@@ -368,7 +377,7 @@ function resetLogin(){ $("fCode").classList.add("hide"); $("fEmail").classList.r
 
 // ---- home ----
 var canEdit = false, canImport = false, wa = "";
-function tabsFor(){ if (me.role==="admin") return ["Courses","Manage","Admin","Audit","Settings","Profile"];
+function tabsFor(){ if (me.role==="admin") return ["Courses","Manage","Admin","Orders","Audit","Settings","Profile"];
   if (me.role==="trainer") return canEdit ? ["Courses","Manage","Students","Profile"] : ["Courses","Students","Profile"];
   return ["Courses","Profile"]; }
 var current = "Courses";
@@ -392,6 +401,7 @@ function openTab(k, quiet){
   if (k==="Students") loadStudents();
   if (k==="Admin"){ loadStats(); loadUsers(true); }
   if (k==="Audit") loadAudit(true);
+  if (k==="Orders") loadOrders();
   if (k==="Settings"){ loadSettings(); loadAiBox(); }
   if (k==="Courses" && !quiet) routeCourses(); else if (k==="Courses") routeCourses();
   if (k==="Manage") manageHome();
@@ -457,7 +467,7 @@ function loadAudit(reset){
 }
 $("aMore").onclick = function(){ aPage++; loadAudit(false); };
 
-var SKEYS = ["app_name","logo_url","trainer_edit","max_file_mb","storage_warn_gb","whatsapp","import_on","notes_on","ai_name","ai_on","ai_provider","ai_model","ai_cf_model","ai_fallback","ai_daily_total","ai_student_on","ai_student_daily","ai_trainer_daily","signup","code_minutes","session_days","codes_per_hour","ip_per_hour","audit_days"];
+var SKEYS = ["app_name","logo_url","trainer_edit","max_file_mb","storage_warn_gb","whatsapp","pay_on","whatsapp_on","import_on","notes_on","ai_name","ai_on","ai_provider","ai_model","ai_cf_model","ai_fallback","ai_daily_total","ai_student_on","ai_student_daily","ai_trainer_daily","signup","code_minutes","session_days","codes_per_hour","ip_per_hour","audit_days"];
 function loadSettings(){
   api("/api/admin/settings").then(function(j){ if(!j._ok) return msg("setMsg", errText(j));
     SKEYS.forEach(function(k){ var el=$("s_"+k); el.value=j.settings[k]; if(j.limits[k]){ el.min=j.limits[k][0]; el.max=j.limits[k][1]; } }); });
@@ -541,8 +551,15 @@ function openCourse(slug){
       var nl=btn("📝 "+t("allNotes"),"btn ghost sm",function(){ location.hash="n/"+slug; }); nl.style.marginTop="8px"; v.appendChild(nl); }
     else if (c.access==="free"){ v.appendChild(btn(t("start"),"btn",function(){ api("/api/courses/"+slug+"/enroll",{}).then(function(r){ if(r._ok) openCourse(slug); else alertMsg(v,r); }); })); }
     else if (me.role==="admin" || me.role==="trainer"){ v.appendChild(el("p","muted",t("staffView")+" · "+(c.access==="free"?t("free"):rupees(c.price))+" · "+t(c.status))); }
-    else { var box=el("div","card"); box.appendChild(el("div","price",rupees(c.price))); box.appendChild(el("p","muted",t("joinPaid")));
-      var a=el("a","btn",t("waBtn")); a.href=waLink("Hi Cyber Kalari, I want to join "+c.title+". My login email: "+me.email); a.target="_blank"; a.rel="noopener"; box.appendChild(a); v.appendChild(box); }
+    else { var box=el("div","card"); box.appendChild(el("div","price",rupees(c.price)));
+      var pm=el("div","msg");
+      if (j.pay_on){ box.appendChild(el("p","muted",t("payNote")));
+        var bb=btn(t("buy")+" · "+rupees(c.price),"btn",function(){ buyCourse(slug, bb, pm); }); box.appendChild(bb); box.appendChild(pm);
+        if (j.whatsapp_on){ var wa2=el("a",null,t("payOr")); wa2.href=waLink("Hi Cyber Kalari, I want to join "+c.title+". My login email: "+me.email); wa2.target="_blank"; wa2.rel="noopener"; var wp=el("p","muted"); wp.style.marginTop="12px"; wp.appendChild(wa2); box.appendChild(wp); } }
+      else if (j.whatsapp_on){ box.appendChild(el("p","muted",t("joinPaid")));
+        var a=el("a","btn",t("waBtn")); a.href=waLink("Hi Cyber Kalari, I want to join "+c.title+". My login email: "+me.email); a.target="_blank"; a.rel="noopener"; box.appendChild(a); }
+      else box.appendChild(el("p","muted",t("soonJoin")));
+      v.appendChild(box); }
     var firstOpen=null;
     j.modules.forEach(function(md){
       if(!md.lessons.length) return;
@@ -586,6 +603,35 @@ function openNotes(slug){
       var c=el("div","card"); c.style.margin="8px 0"; c.appendChild(el("b",null,pick(n,"title"))); var p=el("div","aians",n.text); c.appendChild(p); v.appendChild(c); });
   });
 }
+function loadRzp(){ return new Promise(function(res, rej){ if (window.Razorpay) return res();
+  var s=document.createElement("script"); s.src="https://checkout.razorpay.com/v1/checkout.js"; s.onload=function(){ res(); }; s.onerror=function(){ rej(); }; document.head.appendChild(s); }); }
+function buyCourse(slug, b, m){
+  b.disabled=true; m.className="msg"; m.textContent=t("paying");
+  api("/api/courses/"+slug+"/order",{}).then(function(o){
+    if(!o._ok){ b.disabled=false; m.className="msg err"; m.textContent=errText(o); return; }
+    loadRzp().then(function(){
+      var rz=new window.Razorpay({ key:o.key_id, order_id:o.order_id, amount:o.amount, currency:o.currency, name:"Cyber Kalari", description:o.course,
+        image:"https://cyberkalari.com/assets/icon-192.png", prefill:{ email:o.email, name:o.name }, theme:{ color:"#0B7F85" },
+        handler:function(resp){ m.className="msg"; m.textContent="…";
+          api("/api/pay/verify", resp).then(function(r){ b.disabled=false;
+            if(r._ok){ m.className="msg ok"; m.textContent=t("payDone"); setTimeout(function(){ openCourse(slug); }, 1500); }
+            else { m.className="msg err"; m.textContent=t("payCheck")+" ("+(resp.razorpay_payment_id||"")+")"; } }); },
+        modal:{ ondismiss:function(){ b.disabled=false; m.className="msg"; m.textContent=t("payCancel"); } } });
+      rz.on("payment.failed", function(){ m.className="msg err"; m.textContent=t("payCancel"); });
+      rz.open(); m.textContent="";
+    }, function(){ b.disabled=false; m.className="msg err"; m.textContent=t("e_network"); });
+  });
+}
+function loadOrders(){
+  api("/api/admin/orders").then(function(j){ var b=$("ordBox"); b.textContent=""; if(!j._ok) return b.appendChild(el("p","msg err",errText(j)));
+    b.appendChild(el("b",null,t("paidTotal")+": "+j.paid_count+" · "+rupees(j.paid_total/100)));
+    b.appendChild(el("div","muted",(j.keys?t("keysOk"):t("keysNo"))+" · "+(j.webhook?t("hookOk"):t("hookNo"))));
+    var tb=el("table"); var hd=el("tr"); [t("time"),t("email"),t("course"),t("amount"),t("status"),t("payId")].forEach(function(x){ hd.appendChild(el("th",null,x)); }); tb.appendChild(hd);
+    if(!j.items.length){ var tr0=el("tr"), c0=td(t("none")); c0.colSpan=6; c0.className="muted"; tr0.appendChild(c0); tb.appendChild(tr0); }
+    j.items.forEach(function(o){ var tr=el("tr"); var sc=el("td"); var pl=el("span","pill"+(o.status==="paid"?"":" blocked"),t("st_"+o.status)); sc.appendChild(pl);
+      tr.append(td(fmt(o.created_at)),td(o.email),td(o.course),td(rupees(o.amount/100)),sc,td(o.payment_id||"—")); tb.appendChild(tr); });
+    var w=el("div","tw"); w.style.marginTop="12px"; w.appendChild(tb); b.appendChild(w); });
+}
 function alertMsg(v,r){ v.appendChild(el("p","msg err",errText(r))); }
 function openLesson(id){
   stopMedia(); cshow("lView"); var v=$("lView"); v.textContent="";
@@ -620,6 +666,7 @@ function openLesson(id){
     v.appendChild(db);
     var nv=el("div","nav2");
     nv.appendChild(l.prev ? btn(t("prev"),"btn ghost sm",function(){ location.hash="l/"+l.prev; }) : el("span"));
+    nv.appendChild(btn(t("backCourse"),"btn ghost sm",function(){ location.hash="c/"+l.slug; }));
     nv.appendChild(l.next ? btn(t("next"),"btn ghost sm",function(){ location.hash="l/"+l.next; }) : el("span"));
     v.appendChild(nv);
   });
