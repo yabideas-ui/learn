@@ -73,6 +73,8 @@ td select{padding:6px 8px;width:auto}
 .vid.yt{aspect-ratio:16/9}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vid video{display:block;width:100%;max-height:78vh;background:#000}
+.vid:not(.yt){width:fit-content;max-width:100%;background:transparent}
+.vid:not(.yt) video{width:auto;max-width:100%;height:auto;max-height:78vh}
 .lbody{max-width:760px}
 .lbody p{margin:0 0 12px}
 .lbody code{background:#0d2257;padding:1px 6px;border-radius:6px}
@@ -271,7 +273,7 @@ var $ = function(id){ return document.getElementById(id); };
 var ls = { get:function(k){ try{return localStorage.getItem(k);}catch(e){return null;} },
            set:function(k,v){ try{ v==null?localStorage.removeItem(k):localStorage.setItem(k,v);}catch(e){} } };
 var T = {
- en:{staffView:"Staff view: you can open every lesson",lPdfMl:"Notes PDF (Malayalam)",pdfMlBtn:"Download notes (Malayalam PDF)",impLesson:"Import lesson files",impModule:"Import lessons into",impHelp:"Pick the lesson folder (or a .zip). Files used: lesson-en.txt, lesson-ml.txt, revision-en.txt, revision-ml.txt, notes-en.pdf, notes-ml.pdf, video .mp4, lab .pkt. Other files are skipped.",impFolder:"Choose folder",impZip:"Choose .zip",impGo:"Import now",impTitle:"Title: ",impTitleMl:"Malayalam title: ",impSkip:"Skipped: ",impText:"Text saved",impDone:"Import finished ✓",impDoneErr:"Import finished with errors (see above).",impNone:"No lesson files found in this folder.",impNoL:"No L01, L02… folders found. Pick the module folder (for example M1).",impNoTitle:"(title from folder name)",impReplace:"Text and files found here will replace the current ones. Status (Draft/Published) does not change.",impNew:"A new Draft lesson is made for each folder.",setImport:"Import from folder / zip",e_bad_zip:"Could not read this .zip file.",
+ en:{impHelpM:"Pick the module folder (for example M1) that has L01, L02… folders inside, or a .zip of it. A new Draft lesson is made for each L folder.",staffView:"Staff view: you can open every lesson",lPdfMl:"Notes PDF (Malayalam)",pdfMlBtn:"Download notes (Malayalam PDF)",impLesson:"Import lesson files",impModule:"Import lessons into",impHelp:"Pick the lesson folder (or a .zip). Files used: lesson-en.txt, lesson-ml.txt, revision-en.txt, revision-ml.txt, notes-en.pdf, notes-ml.pdf, video .mp4, lab .pkt. Other files are skipped.",impFolder:"Choose folder",impZip:"Choose .zip",impGo:"Import now",impTitle:"Title: ",impTitleMl:"Malayalam title: ",impSkip:"Skipped: ",impText:"Text saved",impDone:"Import finished ✓",impDoneErr:"Import finished with errors (see above).",impNone:"No lesson files found in this folder.",impNoL:"No L01, L02… folders found. Pick the module folder (for example M1).",impNoTitle:"(title from folder name)",impReplace:"Text and files found here will replace the current ones. Status (Draft/Published) does not change.",impNew:"A new Draft lesson is made for each folder.",setImport:"Import from folder / zip",e_bad_zip:"Could not read this .zip file.",
 revTitle:"Quick revision",myNotes:"My notes",notePh:"Write your own notes for this lesson…",noteSaved:"Note saved ✓",allNotes:"All my notes",printBtn:"Print / save as PDF",noNotes:"No notes yet. Write notes under each lesson.",aiTitle:"Ask AI about this lesson",aiPh:"Your question (optional)",aiBtn:"Explain",aiLabel:"AI generated. Check with the lesson notes. Ask your trainer if unsure.",aiLeft:"AI uses today: ",aiDraftEn:"AI draft (English)",aiDraftMl:"AI draft (Malayalam)",aiDrafting:"AI is writing…",aiReview:"AI draft added below. Read and correct it, then press Save.",lRev:"Quick revision notes (English) — students see this",lRevMl:"Quick revision notes (Malayalam)",aiCol:"AI / day",aiDefault:"default",
   aiBox:"AI usage today",aiTest:"Test AI",aiKeyOk:"Gemini key: added ✓",aiKeyNo:"Gemini key: missing (add GEMINI_API_KEY secret)",aiCfOk:"Cloudflare AI: added ✓",aiCfNo:"Cloudflare AI: not added (optional)",setNotes:"Student notes",setAi:"AI features",setAiProv:"AI provider",setAiModel:"Gemini model",setAiCf:"Cloudflare AI model",setAiFb:"If Gemini fails, try Cloudflare AI",setAiTotal:"AI uses per day (all users, admin not counted)",setAiStu:"Students can use AI",setAiStuN:"AI per student per day",setAiTrN:"AI per trainer per day",
   e_ai_off:"AI is not available for your account.",e_ai_limit_user:"You have used today's AI limit. Try again tomorrow.",e_ai_limit_total:"Today's AI limit for everyone is used up. Try again tomorrow.",e_ai_failed:"AI did not answer. Try again later.",e_ai_need_text:"Add lesson text first, AI uses it.",e_notes_off:"Notes are turned off.",
@@ -287,7 +289,7 @@ welcome:"Welcome",loginTitle:"Log in or sign up",loginHelp:"No password. We send
   sent:"We sent a code to ",newUser:" Looks like you are new, add your name too.",saved:"Saved ✓",added:"User added ✓",
   rStudent:"Student",rTrainer:"Trainer",rAdmin:"Admin",total:"Total users",act:"Active (24h)",active:"active",blocked:"blocked",block:"Block",unblock:"Unblock",never:"Never",none:"Nothing here yet.",
   e_bad_email:"Please enter a valid email.",e_too_many:"Too many tries. Please wait an hour and try again.",e_blocked:"This account is blocked. Contact support@cyberkalari.com.",e_signup_closed:"New sign-ups are closed right now.",e_email_failed:"We could not send the email. Please try again.",e_email_not_configured:"Email is not set up yet (admin: add RESEND_API_KEY).",e_bad_code:"Wrong code. Check the latest email.",e_code_expired:"This code has expired. Ask for a new one.",e_too_many_tries:"Too many wrong codes. Ask for a new one.",e_name_required:"Please enter your name.",e_last_admin:"You need at least one admin.",e_main_admin:"The main admin (ADMIN_EMAIL) always stays admin.",e_cannot_block_self:"You cannot block yourself.",e_exists:"This email already has an account.",e_bad_value:"Value out of range",e_daily_limit:"Server daily limit reached. Please try again later.",e_network:"Network problem. Check your internet and try again.",e_generic:"Something went wrong. Please try again."},
- ml:{staffView:"Staff view: എല്ലാ lessons-ും തുറക്കാം",lPdfMl:"Notes PDF (മലയാളം)",pdfMlBtn:"Notes download (മലയാളം PDF)",impLesson:"Lesson files import ചെയ്യൂ",impModule:"Lessons import ചെയ്യൂ:",impHelp:"Lesson folder (അല്ലെങ്കിൽ .zip) തിരഞ്ഞെടുക്കൂ. ഉപയോഗിക്കുന്ന files: lesson-en.txt, lesson-ml.txt, revision-en.txt, revision-ml.txt, notes-en.pdf, notes-ml.pdf, video .mp4, lab .pkt. ബാക്കി files ഒഴിവാക്കും.",impFolder:"Folder തിരഞ്ഞെടുക്കൂ",impZip:".zip തിരഞ്ഞെടുക്കൂ",impGo:"ഇപ്പോൾ import ചെയ്യൂ",impTitle:"പേര്: ",impTitleMl:"മലയാളം പേര്: ",impSkip:"ഒഴിവാക്കിയത്: ",impText:"Text save ആയി",impDone:"Import കഴിഞ്ഞു ✓",impDoneErr:"Import കഴിഞ്ഞു, ചില errors ഉണ്ട് (മുകളിൽ നോക്കൂ).",impNone:"ഈ folder-ൽ lesson files ഇല്ല.",impNoL:"L01, L02… folders കണ്ടില്ല. Module folder (ഉദാ: M1) തിരഞ്ഞെടുക്കൂ.",impNoTitle:"(folder പേര് title ആകും)",impReplace:"ഇവിടെ കണ്ട text-ും files-ും ഇപ്പോഴുള്ളതിന് പകരം വരും. Status (Draft/Published) മാറില്ല.",impNew:"ഓരോ folder-നും ഒരു പുതിയ Draft lesson ഉണ്ടാകും.",setImport:"Folder / zip import",e_bad_zip:"ഈ .zip file വായിക്കാൻ പറ്റിയില്ല.",
+ ml:{impHelpM:"L01, L02… folders ഉള്ള module folder (ഉദാ: M1) അല്ലെങ്കിൽ അതിന്റെ .zip തിരഞ്ഞെടുക്കൂ. ഓരോ L folder-നും ഒരു പുതിയ Draft lesson ഉണ്ടാകും.",staffView:"Staff view: എല്ലാ lessons-ും തുറക്കാം",lPdfMl:"Notes PDF (മലയാളം)",pdfMlBtn:"Notes download (മലയാളം PDF)",impLesson:"Lesson files import ചെയ്യൂ",impModule:"Lessons import ചെയ്യൂ:",impHelp:"Lesson folder (അല്ലെങ്കിൽ .zip) തിരഞ്ഞെടുക്കൂ. ഉപയോഗിക്കുന്ന files: lesson-en.txt, lesson-ml.txt, revision-en.txt, revision-ml.txt, notes-en.pdf, notes-ml.pdf, video .mp4, lab .pkt. ബാക്കി files ഒഴിവാക്കും.",impFolder:"Folder തിരഞ്ഞെടുക്കൂ",impZip:".zip തിരഞ്ഞെടുക്കൂ",impGo:"ഇപ്പോൾ import ചെയ്യൂ",impTitle:"പേര്: ",impTitleMl:"മലയാളം പേര്: ",impSkip:"ഒഴിവാക്കിയത്: ",impText:"Text save ആയി",impDone:"Import കഴിഞ്ഞു ✓",impDoneErr:"Import കഴിഞ്ഞു, ചില errors ഉണ്ട് (മുകളിൽ നോക്കൂ).",impNone:"ഈ folder-ൽ lesson files ഇല്ല.",impNoL:"L01, L02… folders കണ്ടില്ല. Module folder (ഉദാ: M1) തിരഞ്ഞെടുക്കൂ.",impNoTitle:"(folder പേര് title ആകും)",impReplace:"ഇവിടെ കണ്ട text-ും files-ും ഇപ്പോഴുള്ളതിന് പകരം വരും. Status (Draft/Published) മാറില്ല.",impNew:"ഓരോ folder-നും ഒരു പുതിയ Draft lesson ഉണ്ടാകും.",setImport:"Folder / zip import",e_bad_zip:"ഈ .zip file വായിക്കാൻ പറ്റിയില്ല.",
 revTitle:"Quick revision",myNotes:"എന്റെ notes",notePh:"ഈ lesson-ന് നിങ്ങളുടെ notes ഇവിടെ എഴുതൂ…",noteSaved:"Note save ആയി ✓",allNotes:"എന്റെ എല്ലാ notes",printBtn:"Print / PDF ആയി save",noNotes:"ഇതുവരെ notes ഇല്ല. ഓരോ lesson-ന്റെയും താഴെ എഴുതാം.",aiTitle:"ഈ lesson-നെ കുറിച്ച് AI-യോട് ചോദിക്കൂ",aiPh:"നിങ്ങളുടെ ചോദ്യം (optional)",aiBtn:"Explain",aiLabel:"AI ഉണ്ടാക്കിയത്. Lesson notes-മായി ഒത്തുനോക്കുക. സംശയമുണ്ടെങ്കിൽ trainer-നോട് ചോദിക്കൂ.",aiLeft:"ഇന്ന് AI ഉപയോഗം: ",aiDraftEn:"AI draft (English)",aiDraftMl:"AI draft (മലയാളം)",aiDrafting:"AI എഴുതുന്നു…",aiReview:"AI draft താഴെ ചേർത്തു. വായിച്ച് തിരുത്തി Save അമർത്തൂ.",lRev:"Quick revision notes (English) — students-ന് കാണാം",lRevMl:"Quick revision notes (മലയാളം)",aiCol:"AI / ദിവസം",aiDefault:"default",
   aiBox:"ഇന്നത്തെ AI ഉപയോഗം",aiTest:"AI test ചെയ്യൂ",aiKeyOk:"Gemini key: ഉണ്ട് ✓",aiKeyNo:"Gemini key: ഇല്ല (GEMINI_API_KEY secret ചേർക്കൂ)",aiCfOk:"Cloudflare AI: ഉണ്ട് ✓",aiCfNo:"Cloudflare AI: ഇല്ല (optional)",setNotes:"Student notes",setAi:"AI features",setAiProv:"AI provider",setAiModel:"Gemini model",setAiCf:"Cloudflare AI model",setAiFb:"Gemini fail ആയാൽ Cloudflare AI ശ്രമിക്കൂ",setAiTotal:"ദിവസം ആകെ AI uses (admin ഒഴികെ)",setAiStu:"Students-ന് AI ഉപയോഗിക്കാം",setAiStuN:"ഒരു student-ന് ദിവസം AI",setAiTrN:"ഒരു trainer-ന് ദിവസം AI",
   e_ai_off:"നിങ്ങളുടെ account-ന് AI ലഭ്യമല്ല.",e_ai_limit_user:"ഇന്നത്തെ AI limit തീർന്നു. നാളെ ശ്രമിക്കൂ.",e_ai_limit_total:"ഇന്ന് എല്ലാവർക്കുമുള്ള AI limit തീർന്നു. നാളെ ശ്രമിക്കൂ.",e_ai_failed:"AI ഉത്തരം തന്നില്ല. പിന്നീട് ശ്രമിക്കൂ.",e_ai_need_text:"ആദ്യം lesson text ചേർക്കൂ, AI അത് ഉപയോഗിക്കും.",e_notes_off:"Notes off ആണ്.",
@@ -359,7 +361,7 @@ $("fCode").onsubmit = function(e){
     token = j.token; ls.set("ckl_token", token); me = j.user; startHome();
   });
 };
-$("logoutBtn").onclick = function(){ api("/api/auth/logout", {}).then(function(){ token=null; ls.set("ckl_token",null); me=null; resetLogin(); show("vLogin"); }); };
+$("logoutBtn").onclick = function(){ stopMedia(); api("/api/auth/logout", {}).then(function(){ token=null; ls.set("ckl_token",null); me=null; resetLogin(); show("vLogin"); }); };
 function resetLogin(){ $("fCode").classList.add("hide"); $("fEmail").classList.remove("hide"); msg("loginMsg",""); }
 
 // ---- home ----
@@ -380,6 +382,7 @@ function renderHome(){
   openTab(current, true);
 }
 function openTab(k, quiet){
+  if (k!=="Courses") stopMedia();
   current = k;
   document.querySelectorAll(".tabp").forEach(function(p){ p.classList.toggle("hide", p.id !== "p"+k); });
   [].forEach.call($("tabs").children, function(b, i){ b.setAttribute("aria-selected", tabsFor()[i]===k); });
@@ -502,7 +505,8 @@ function routeCourses(){
   listCourses();
 }
 window.addEventListener("hashchange", function(){ if (me && current==="Courses") routeCourses(); else if (me && /^#[cln]\//.test(location.hash)) openTab("Courses"); });
-function cshow(id){ ["cList","cView","lView"].forEach(function(x){ $(x).classList.toggle("hide", x!==id); }); window.scrollTo(0,0); }
+function stopMedia(){ var lv=$("lView"); lv.querySelectorAll("video").forEach(function(v){ try{ v.pause(); v.removeAttribute("src"); v.load(); }catch(e){} }); lv.textContent=""; }
+function cshow(id){ if (id!=="lView") stopMedia(); ["cList","cView","lView"].forEach(function(x){ $(x).classList.toggle("hide", x!==id); }); window.scrollTo(0,0); }
 function listCourses(){
   cshow("cList");
   api("/api/courses").then(function(j){ var box=$("cCards"); box.textContent=""; if(!j._ok) return box.appendChild(el("p","msg err",errText(j)));
@@ -582,7 +586,7 @@ function openNotes(slug){
 }
 function alertMsg(v,r){ v.appendChild(el("p","msg err",errText(r))); }
 function openLesson(id){
-  cshow("lView"); var v=$("lView"); v.textContent="";
+  stopMedia(); cshow("lView"); var v=$("lView"); v.textContent="";
   api("/api/lessons/"+id).then(function(j){
     if(!j._ok){ v.appendChild(btn(t("back"),"back",function(){ location.hash = j.slug ? "c/"+j.slug : ""; })); v.appendChild(el("p","msg err",errText(j))); return; }
     var l=j.lesson;
@@ -874,9 +878,9 @@ function applyPlan(lessonId, p, d, log){
   });
   return steps.then(function(){ return fails; });
 }
-function importBox(title, onFiles){
+function importBox(title, onFiles, help){
   var box=el("div","slot"); box.appendChild(el("b",null,"📦 "+title));
-  box.appendChild(el("div","muted",t("impHelp")));
+  box.appendChild(el("div","muted",help||t("impHelp")));
   var r=el("div","row"); r.style.marginTop="8px";
   var b1=btn(t("impFolder"),"btn ghost sm",function(){ pickFiles(onFiles, true); }), b2=btn(t("impZip"),"btn ghost sm",function(){ pickFiles(onFiles, false); });
   b1.style.flex="0"; b2.style.flex="0"; r.append(b1,b2); box.appendChild(r);
@@ -924,7 +928,7 @@ function moduleImport(container, md, courseId){
         seq.then(function(){ log(fails? t("impDoneErr") : t("impDone")); setTimeout(function(){ editCourse(courseId); }, fails?4000:1500); }); });
       go.style.marginTop="8px"; ib.out.appendChild(go);
     });
-  });
+  }, t("impHelpM"));
   container.appendChild(ib.box);
 }
 
