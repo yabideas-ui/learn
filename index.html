@@ -1,9 +1,368 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<title>Cya Mentor has moved · Cyber Kalari</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cക Learn · Cyber Kalari</title>
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://cyberkalari.com/courses/">
-<meta http-equiv="refresh" content="0; url=https://cyberkalari.com/courses/">
-<script>location.replace("https://cyberkalari.com/courses/"+location.search+location.hash);</script>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#071533;color:#EAF1FF;font:16px system-ui,sans-serif}a{color:#12F2D8}</style>
-</head><body><p>Cya Mentor is now at <a href="https://cyberkalari.com/courses/">cyberkalari.com/courses</a></p></body></html>
+<meta name="theme-color" content="#071533">
+<link rel="icon" href="https://cyberkalari.com/assets/icon-32.png">
+<style>
+:root{--navy:#0B1F4B;--deep:#071533;--bright:#12F2D8;--gold:#FFC83D;--ink:#EAF1FF;--muted:#9FB0D3;--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.05);--red:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--bright)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 20px "Space Grotesk",Inter,sans-serif}
+.brand img{width:38px;height:38px;border-radius:50%}
+.brand span{color:var(--bright)}
+.hr{margin-left:auto;display:flex;gap:8px;align-items:center}
+main{padding:28px 0 56px}
+h1{font:700 clamp(26px,5vw,38px)/1.2 "Space Grotesk",Inter,sans-serif;margin:0 0 8px}
+h2{font:700 21px/1.3 "Space Grotesk",Inter,sans-serif;margin:26px 0 10px}
+.label{font:700 12px Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.muted{color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.narrow{max-width:420px;margin:24px auto}
+input,select{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#0d2257;color:var(--ink);font:inherit}
+input:focus,select:focus{outline:2px solid var(--bright);border-color:transparent}
+label{display:block;font-weight:600;margin:12px 0 6px}
+.btn{display:inline-block;border:0;border-radius:10px;padding:12px 18px;font:700 15px Inter,sans-serif;cursor:pointer;background:var(--bright);color:var(--deep);text-decoration:none}
+.btn.full{width:100%;margin-top:14px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:6px 12px;font-size:13px}
+.btn:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:12px;font-size:14px}
+.msg.err{color:var(--red)}
+.msg.ok{color:var(--bright)}
+.code{letter-spacing:10px;font-size:26px;text-align:center}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
+.tabs button{background:transparent;border:1px solid var(--line);color:var(--ink);padding:8px 14px;border-radius:999px;font:600 14px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--bright);color:var(--deep);border-color:var(--bright)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stat b{display:block;font:700 28px "Space Grotesk",Inter,sans-serif;color:var(--bright)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--muted);font-weight:600}
+td select{padding:6px 8px;width:auto}
+.tw{overflow-x:auto}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(18,242,216,.15);color:var(--bright)}
+.pill.blocked{background:rgba(255,107,107,.15);color:var(--red)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.row>*{flex:1;min-width:160px}
+.course{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:12px}
+.soon{color:var(--gold);font-weight:700;font-size:13px}
+.hide{display:none!important}
+footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="./"><img src="https://cyberkalari.com/assets/logo.png" alt=""><span id="appName">Cക Learn</span></a>
+  <div class="hr">
+    <button class="btn ghost sm" id="langBtn" type="button">മലയാളം</button>
+    <button class="btn ghost sm hide" id="logoutBtn" type="button" data-t="logout">Log out</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <!-- Login -->
+  <section id="vLogin" class="hide">
+    <div class="card narrow">
+      <div class="label" data-t="welcome">Welcome</div>
+      <h1 data-t="loginTitle">Log in or sign up</h1>
+      <p class="muted" data-t="loginHelp">No password. We send a 6-digit code to your email.</p>
+      <form id="fEmail">
+        <label for="email" data-t="email">Email</label>
+        <input id="email" type="email" autocomplete="email" required maxlength="120">
+        <input name="website" class="hide" tabindex="-1" autocomplete="off">
+        <button class="btn full" data-t="sendCode">Send code</button>
+      </form>
+      <form id="fCode" class="hide">
+        <p class="muted" id="sentTo"></p>
+        <label for="code" data-t="code">6-digit code</label>
+        <input id="code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+        <div id="nameBox" class="hide">
+          <label for="name" data-t="yourName">Your name</label>
+          <input id="name" maxlength="60" autocomplete="name">
+        </div>
+        <button class="btn full" data-t="login">Log in</button>
+        <button class="btn ghost full" type="button" id="backBtn" data-t="changeEmail">Use a different email</button>
+      </form>
+      <div class="msg" id="loginMsg" role="status"></div>
+    </div>
+  </section>
+
+  <!-- Home -->
+  <section id="vHome" class="hide">
+    <div class="label" data-t="dashboard">Dashboard</div>
+    <h1><span data-t="hi">Hi</span> <span id="hiName"></span> 👋</h1>
+    <p class="muted"><span id="roleLine"></span></p>
+    <div class="tabs" id="tabs" role="tablist"></div>
+
+    <div id="pCourses" class="tabp">
+      <h2 data-t="myCourses">My courses</h2>
+      <div class="card">
+        <div class="course">
+          <div><b>Basic Networking</b><div class="muted" data-t="bnDesc">IP, subnetting, switching, routing, with Packet Tracer labs.</div></div>
+          <span class="soon" data-t="soon">Coming soon</span>
+        </div>
+        <div class="course">
+          <div><b>CCNA 200-301</b><div class="muted" data-t="ccnaDesc">Full CCNA path, Malayalam + English.</div></div>
+          <span class="soon" data-t="soon">Coming soon</span>
+        </div>
+      </div>
+      <p class="muted" data-t="notify">We will email you when the first lessons open.</p>
+    </div>
+
+    <div id="pProfile" class="tabp hide">
+      <h2 data-t="profile">Profile</h2>
+      <div class="card narrow" style="margin-left:0">
+        <form id="fProfile">
+          <label data-t="email">Email</label><input id="pEmail" disabled>
+          <label for="pName" data-t="yourName">Your name</label><input id="pName" maxlength="60" required>
+          <button class="btn full" data-t="save">Save</button>
+        </form>
+        <button class="btn ghost full" id="logoutAll" type="button" data-t="logoutAll">Log out on all devices</button>
+        <div class="msg" id="profMsg" role="status"></div>
+      </div>
+    </div>
+
+    <div id="pStudents" class="tabp hide">
+      <h2 data-t="students">Students</h2>
+      <div class="row"><input id="sQ" data-tp="search" placeholder="Search"><button class="btn sm" id="sGo" data-t="searchBtn" style="flex:0">Search</button></div>
+      <div class="tw"><table><thead><tr><th data-t="name">Name</th><th data-t="email">Email</th><th data-t="joined">Joined</th><th data-t="lastLogin">Last login</th></tr></thead><tbody id="sBody"></tbody></table></div>
+    </div>
+
+    <div id="pAdmin" class="tabp hide">
+      <div class="stats" id="stats"></div>
+      <h2 data-t="users">Users</h2>
+      <div class="row">
+        <input id="uQ" data-tp="search" placeholder="Search">
+        <select id="uRole" style="flex:0;min-width:130px"><option value="">All roles</option><option>student</option><option>trainer</option><option>admin</option></select>
+        <button class="btn sm" id="uGo" style="flex:0" data-t="searchBtn">Search</button>
+      </div>
+      <div class="tw"><table><thead><tr><th data-t="name">Name</th><th data-t="email">Email</th><th data-t="role">Role</th><th data-t="status">Status</th><th data-t="lastLogin">Last login</th></tr></thead><tbody id="uBody"></tbody></table></div>
+      <button class="btn ghost sm hide" id="uMore" data-t="more" style="margin-top:10px">More</button>
+      <h2 data-t="addUser">Add a user</h2>
+      <form id="fAdd" class="row">
+        <input id="aEmail" type="email" required data-tp="email" placeholder="Email">
+        <input id="aName" maxlength="60" data-tp="name" placeholder="Name">
+        <select id="aRole" style="flex:0;min-width:130px"><option>student</option><option>trainer</option><option>admin</option></select>
+        <button class="btn sm" style="flex:0" data-t="add">Add</button>
+      </form>
+      <div class="msg" id="uMsg" role="status"></div>
+    </div>
+
+    <div id="pAudit" class="tabp hide">
+      <h2 data-t="audit">Audit log</h2>
+      <p class="muted" data-t="auditHelp">Every login, role change and settings change is recorded here.</p>
+      <div class="tw"><table><thead><tr><th data-t="time">Time</th><th data-t="who">Who</th><th data-t="action">Action</th><th data-t="target">Target</th><th data-t="detail">Detail</th></tr></thead><tbody id="aBody"></tbody></table></div>
+      <button class="btn ghost sm" id="aMore" data-t="more" style="margin-top:10px">More</button>
+    </div>
+
+    <div id="pSettings" class="tabp hide">
+      <h2 data-t="settings">Settings</h2>
+      <form id="fSet" class="card">
+        <label for="s_app_name" data-t="setName">App name</label><input id="s_app_name" maxlength="40">
+        <label for="s_signup" data-t="setSignup">New sign-ups</label>
+        <select id="s_signup"><option value="on">On: anyone can create an account</option><option value="off">Off: only users added by admin</option></select>
+        <div class="row">
+          <div><label for="s_code_minutes" data-t="setCode">Code valid (minutes)</label><input id="s_code_minutes" type="number"></div>
+          <div><label for="s_session_days" data-t="setSession">Stay logged in (days)</label><input id="s_session_days" type="number"></div>
+        </div>
+        <div class="row">
+          <div><label for="s_codes_per_hour" data-t="setCph">Codes per email per hour</label><input id="s_codes_per_hour" type="number"></div>
+          <div><label for="s_ip_per_hour" data-t="setIph">Code requests per IP per hour</label><input id="s_ip_per_hour" type="number"></div>
+          <div><label for="s_audit_days" data-t="setAudit">Keep audit log (days)</label><input id="s_audit_days" type="number"></div>
+        </div>
+        <button class="btn full" data-t="save">Save</button>
+        <div class="msg" id="setMsg" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="vLoad"><p class="muted">Loading…</p></section>
+</main>
+<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a></div></footer>
+
+<script>
+(function(){
+"use strict";
+var API = "https://ck-learn.kalaricyber.workers.dev";
+var $ = function(id){ return document.getElementById(id); };
+var ls = { get:function(k){ try{return localStorage.getItem(k);}catch(e){return null;} },
+           set:function(k,v){ try{ v==null?localStorage.removeItem(k):localStorage.setItem(k,v);}catch(e){} } };
+var T = {
+ en:{welcome:"Welcome",loginTitle:"Log in or sign up",loginHelp:"No password. We send a 6-digit code to your email.",email:"Email",sendCode:"Send code",code:"6-digit code",yourName:"Your name",login:"Log in",changeEmail:"Use a different email",logout:"Log out",dashboard:"Dashboard",hi:"Hi",myCourses:"My courses",bnDesc:"IP, subnetting, switching, routing, with Packet Tracer labs.",ccnaDesc:"Full CCNA path, Malayalam + English.",soon:"Coming soon",notify:"We will email you when the first lessons open.",profile:"Profile",save:"Save",logoutAll:"Log out on all devices",students:"Students",search:"Search by name or email",searchBtn:"Search",name:"Name",joined:"Joined",lastLogin:"Last login",users:"Users",role:"Role",status:"Status",more:"More",addUser:"Add a user",add:"Add",audit:"Audit log",auditHelp:"Every login, role change and settings change is recorded here.",time:"Time",who:"Who",action:"Action",target:"Target",detail:"Detail",settings:"Settings",setName:"App name",setSignup:"New sign-ups",setCode:"Code valid (minutes)",setSession:"Stay logged in (days)",setCph:"Codes per email per hour",setIph:"Code requests per IP per hour",setAudit:"Keep audit log (days)",
+  tCourses:"Courses",tProfile:"Profile",tStudents:"Students",tAdmin:"Users",tAudit:"Audit log",tSettings:"Settings",
+  sent:"We sent a code to ",newUser:" Looks like you are new, add your name too.",saved:"Saved ✓",added:"User added ✓",
+  rStudent:"Student",rTrainer:"Trainer",rAdmin:"Admin",total:"Total users",act:"Active (24h)",active:"active",blocked:"blocked",block:"Block",unblock:"Unblock",never:"Never",none:"Nothing here yet.",
+  e_bad_email:"Please enter a valid email.",e_too_many:"Too many tries. Please wait an hour and try again.",e_blocked:"This account is blocked. Contact support@cyberkalari.com.",e_signup_closed:"New sign-ups are closed right now.",e_email_failed:"We could not send the email. Please try again.",e_email_not_configured:"Email is not set up yet (admin: add RESEND_API_KEY).",e_bad_code:"Wrong code. Check the latest email.",e_code_expired:"This code has expired. Ask for a new one.",e_too_many_tries:"Too many wrong codes. Ask for a new one.",e_name_required:"Please enter your name.",e_last_admin:"You need at least one admin.",e_main_admin:"The main admin (ADMIN_EMAIL) always stays admin.",e_cannot_block_self:"You cannot block yourself.",e_exists:"This email already has an account.",e_bad_value:"Value out of range",e_daily_limit:"Server daily limit reached. Please try again later.",e_network:"Network problem. Check your internet and try again.",e_generic:"Something went wrong. Please try again."},
+ ml:{welcome:"സ്വാഗതം",loginTitle:"Log in / Sign up",loginHelp:"Password വേണ്ട. നിങ്ങളുടെ email-ലേക്ക് 6 അക്ക code അയക്കും.",email:"Email",sendCode:"Code അയക്കൂ",code:"6 അക്ക code",yourName:"നിങ്ങളുടെ പേര്",login:"Log in",changeEmail:"വേറെ email ഉപയോഗിക്കാം",logout:"Log out",dashboard:"Dashboard",hi:"നമസ്കാരം",myCourses:"എന്റെ courses",bnDesc:"IP, subnetting, switching, routing. Packet Tracer labs-ഓടെ.",ccnaDesc:"മുഴുവൻ CCNA path, മലയാളം + English.",soon:"ഉടൻ വരുന്നു",notify:"ആദ്യ lessons തുറക്കുമ്പോൾ email അയക്കും.",profile:"Profile",save:"Save",logoutAll:"എല്ലാ devices-ലും log out",students:"Students",search:"പേര് / email വെച്ച് തിരയുക",searchBtn:"തിരയുക",name:"പേര്",joined:"ചേർന്നത്",lastLogin:"അവസാന login",users:"Users",role:"Role",status:"Status",more:"കൂടുതൽ",addUser:"User-നെ ചേർക്കുക",add:"ചേർക്കുക",audit:"Audit log",auditHelp:"എല്ലാ login-ും role മാറ്റവും settings മാറ്റവും ഇവിടെ രേഖപ്പെടുത്തും.",time:"സമയം",who:"ആര്",action:"എന്ത്",target:"ആരെ",detail:"വിവരം",settings:"Settings",setName:"App-ന്റെ പേര്",setSignup:"പുതിയ sign-ups",setCode:"Code സമയം (മിനിറ്റ്)",setSession:"Login നിലനിൽക്കുന്നത് (ദിവസം)",setCph:"ഒരു email-ന് മണിക്കൂറിൽ codes",setIph:"ഒരു IP-ക്ക് മണിക്കൂറിൽ requests",setAudit:"Audit log സൂക്ഷിക്കുന്നത് (ദിവസം)",
+  tCourses:"Courses",tProfile:"Profile",tStudents:"Students",tAdmin:"Users",tAudit:"Audit log",tSettings:"Settings",
+  sent:"Code അയച്ചു: ",newUser:" പുതിയ ആളാണെന്ന് തോന്നുന്നു, പേരും ചേർക്കൂ.",saved:"Save ആയി ✓",added:"User-നെ ചേർത്തു ✓",
+  rStudent:"Student",rTrainer:"Trainer",rAdmin:"Admin",total:"ആകെ users",act:"Active (24 മണിക്കൂർ)",active:"active",blocked:"blocked",block:"Block",unblock:"Unblock",never:"ഇതുവരെ ഇല്ല",none:"ഇവിടെ ഒന്നുമില്ല.",
+  e_bad_email:"ശരിയായ email കൊടുക്കൂ.",e_too_many:"ഒരുപാട് ശ്രമങ്ങൾ. ഒരു മണിക്കൂർ കഴിഞ്ഞ് ശ്രമിക്കൂ.",e_blocked:"ഈ account block ചെയ്തിരിക്കുന്നു. support@cyberkalari.com-ൽ ബന്ധപ്പെടൂ.",e_signup_closed:"ഇപ്പോൾ പുതിയ sign-ups ഇല്ല.",e_email_failed:"Email അയക്കാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കൂ.",e_email_not_configured:"Email ഇതുവരെ setup ചെയ്തിട്ടില്ല (admin: RESEND_API_KEY ചേർക്കുക).",e_bad_code:"Code തെറ്റാണ്. ഏറ്റവും പുതിയ email നോക്കൂ.",e_code_expired:"Code-ന്റെ സമയം കഴിഞ്ഞു. പുതിയത് ചോദിക്കൂ.",e_too_many_tries:"ഒരുപാട് തെറ്റായ codes. പുതിയത് ചോദിക്കൂ.",e_name_required:"പേര് കൊടുക്കൂ.",e_last_admin:"കുറഞ്ഞത് ഒരു admin വേണം.",e_main_admin:"Main admin (ADMIN_EMAIL) എപ്പോഴും admin ആയിരിക്കും.",e_cannot_block_self:"സ്വയം block ചെയ്യാൻ പറ്റില്ല.",e_exists:"ഈ email-ന് ഇതിനകം account ഉണ്ട്.",e_bad_value:"Value പരിധിക്ക് പുറത്താണ്",e_daily_limit:"Server-ന്റെ ദിവസ limit തീർന്നു. പിന്നീട് ശ്രമിക്കൂ.",e_network:"Network പ്രശ്നം. Internet നോക്കി വീണ്ടും ശ്രമിക്കൂ.",e_generic:"എന്തോ പ്രശ്നം. വീണ്ടും ശ്രമിക്കൂ."}
+};
+var lang = ls.get("ckl_lang") === "ml" ? "ml" : "en";
+function t(k){ return (T[lang][k] != null ? T[lang][k] : T.en[k]) || k; }
+function errText(j){ if(!j) return t("e_network"); var m = T.en["e_"+j.error] ? t("e_"+j.error) : t("e_generic");
+  if(j.error==="bad_value" && j.key) m += " ("+j.key+": "+j.min+"–"+j.max+")"; return m; }
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(function(el){ el.textContent = t(el.getAttribute("data-t")); });
+  document.querySelectorAll("[data-tp]").forEach(function(el){ el.placeholder = t(el.getAttribute("data-tp")); });
+  $("langBtn").textContent = lang === "ml" ? "English" : "മലയാളം";
+  if (me) renderHome();
+}
+$("langBtn").onclick = function(){ lang = lang === "ml" ? "en" : "ml"; ls.set("ckl_lang", lang); applyLang(); };
+
+var token = ls.get("ckl_token"), me = null, cfg = null, email = "";
+function api(path, data){
+  var o = { method: data ? "POST" : "GET", headers: {} };
+  if (data){ o.headers["Content-Type"] = "application/json"; o.body = JSON.stringify(data); }
+  if (token) o.headers.Authorization = "Bearer " + token;
+  return fetch(API + path, o).then(function(r){
+    return r.json().catch(function(){ return { error: "generic" }; }).then(function(j){
+      if (r.status === 401 && token){ token = null; ls.set("ckl_token", null); me = null; show("vLogin"); }
+      j._ok = r.ok; return j;
+    });
+  }, function(){ return { error: "network", _ok: false }; });
+}
+function show(v){ ["vLogin","vHome","vLoad"].forEach(function(x){ $(x).classList.toggle("hide", x !== v); });
+  $("logoutBtn").classList.toggle("hide", v !== "vHome"); }
+function msg(id, text, ok){ var el=$(id); el.textContent = text || ""; el.className = "msg " + (ok ? "ok" : "err"); }
+function busy(form, on){ form.querySelectorAll("button").forEach(function(b){ b.disabled = on; }); }
+function fmt(ts){ if(!ts) return t("never"); var d=new Date(ts); return d.toLocaleDateString(lang==="ml"?"ml-IN":"en-GB",{day:"numeric",month:"short",year:"numeric"})+" "+d.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}); }
+function td(text){ var c=document.createElement("td"); c.textContent = text == null ? "" : text; return c; }
+function emptyRow(tb, cols){ var tr=document.createElement("tr"), c=td(t("none")); c.colSpan=cols; c.className="muted"; tr.appendChild(c); tb.appendChild(tr); }
+
+// ---- login ----
+$("fEmail").onsubmit = function(e){
+  e.preventDefault(); var f=this; email = $("email").value.trim().toLowerCase(); busy(f,true); msg("loginMsg","");
+  api("/api/auth/start", { email: email, website: f.website.value }).then(function(j){
+    busy(f,false);
+    if (!j._ok) return msg("loginMsg", errText(j));
+    $("sentTo").textContent = t("sent") + email + "." + (j.new_user ? t("newUser") : "");
+    $("nameBox").classList.toggle("hide", !j.new_user);
+    $("name").required = !!j.new_user;
+    f.classList.add("hide"); $("fCode").classList.remove("hide"); $("code").value=""; $("code").focus();
+  });
+};
+$("backBtn").onclick = function(){ $("fCode").classList.add("hide"); $("fEmail").classList.remove("hide"); msg("loginMsg",""); };
+$("fCode").onsubmit = function(e){
+  e.preventDefault(); var f=this; busy(f,true); msg("loginMsg","");
+  api("/api/auth/verify", { email: email, code: $("code").value, name: $("name").value }).then(function(j){
+    busy(f,false);
+    if (!j._ok) return msg("loginMsg", errText(j));
+    token = j.token; ls.set("ckl_token", token); me = j.user; startHome();
+  });
+};
+$("logoutBtn").onclick = function(){ api("/api/auth/logout", {}).then(function(){ token=null; ls.set("ckl_token",null); me=null; resetLogin(); show("vLogin"); }); };
+function resetLogin(){ $("fCode").classList.add("hide"); $("fEmail").classList.remove("hide"); msg("loginMsg",""); }
+
+// ---- home ----
+var TABS = { student:["Courses","Profile"], trainer:["Courses","Students","Profile"], admin:["Courses","Admin","Audit","Settings","Profile"] };
+var current = "Courses";
+function startHome(){ show("vHome"); current = "Courses"; renderHome(); }
+function renderHome(){
+  $("hiName").textContent = me.name || me.email;
+  $("roleLine").textContent = t("r" + me.role[0].toUpperCase() + me.role.slice(1)) + " · " + me.email;
+  var tabs = $("tabs"); tabs.textContent = "";
+  (TABS[me.role] || TABS.student).forEach(function(k){
+    var b=document.createElement("button"); b.type="button"; b.setAttribute("role","tab");
+    b.textContent = t("t"+k); b.setAttribute("aria-selected", k===current); b.onclick=function(){ openTab(k); }; tabs.appendChild(b);
+  });
+  openTab(current, true);
+}
+function openTab(k, quiet){
+  current = k;
+  document.querySelectorAll(".tabp").forEach(function(p){ p.classList.toggle("hide", p.id !== "p"+k); });
+  [].forEach.call($("tabs").children, function(b, i){ b.setAttribute("aria-selected", (TABS[me.role]||TABS.student)[i]===k); });
+  if (k==="Profile"){ $("pEmail").value = me.email; $("pName").value = me.name || ""; }
+  if (k==="Students") loadStudents();
+  if (k==="Admin"){ loadStats(); loadUsers(true); }
+  if (k==="Audit") loadAudit(true);
+  if (k==="Settings") loadSettings();
+}
+$("fProfile").onsubmit = function(e){ e.preventDefault(); var f=this; busy(f,true);
+  api("/api/me", { name: $("pName").value }).then(function(j){ busy(f,false);
+    if (!j._ok) return msg("profMsg", errText(j)); me = j.user; $("hiName").textContent = me.name; msg("profMsg", t("saved"), true); }); };
+$("logoutAll").onclick = function(){ api("/api/auth/logout-all", {}).then(function(){ token=null; ls.set("ckl_token",null); me=null; resetLogin(); show("vLogin"); }); };
+
+function loadStudents(){
+  api("/api/students?q=" + encodeURIComponent($("sQ").value)).then(function(j){
+    var tb=$("sBody"); tb.textContent=""; if(!j._ok) return;
+    if(!j.items.length) return emptyRow(tb,4);
+    j.items.forEach(function(u){ var tr=document.createElement("tr"); tr.append(td(u.name), td(u.email), td(fmt(u.created_at)), td(fmt(u.last_login))); tb.appendChild(tr); });
+  });
+}
+$("sGo").onclick = loadStudents;
+
+function loadStats(){
+  api("/api/admin/stats").then(function(j){ if(!j._ok) return; var s=$("stats"); s.textContent="";
+    [[t("total"), j.total],[t("rStudent"), j.roles.student],[t("rTrainer"), j.roles.trainer],[t("rAdmin"), j.roles.admin],[t("act"), j.active_24h]].forEach(function(x){
+      var d=document.createElement("div"); d.className="card stat"; var b=document.createElement("b"); b.textContent=x[1]; d.append(b, document.createTextNode(x[0])); s.appendChild(d); });
+  });
+}
+var uPage = 0;
+function loadUsers(reset){
+  if (reset) { uPage = 0; $("uBody").textContent = ""; }
+  api("/api/admin/users?page="+uPage+"&q="+encodeURIComponent($("uQ").value)+"&role="+$("uRole").value).then(function(j){
+    var tb=$("uBody"); if(!j._ok) return msg("uMsg", errText(j));
+    if(!j.items.length && uPage===0) emptyRow(tb,5);
+    j.items.forEach(function(u){
+      var tr=document.createElement("tr");
+      var sel=document.createElement("select"); ["student","trainer","admin"].forEach(function(r){ var o=document.createElement("option"); o.value=r; o.textContent=t("r"+r[0].toUpperCase()+r.slice(1)); if(r===u.role) o.selected=true; sel.appendChild(o); });
+      sel.onchange=function(){ upd(u.id,{role:sel.value}); };
+      var rc=document.createElement("td"); rc.appendChild(sel);
+      var sc=document.createElement("td"); var pill=document.createElement("span"); pill.className="pill "+(u.status==="blocked"?"blocked":""); pill.textContent=t(u.status);
+      var bb=document.createElement("button"); bb.type="button"; bb.className="btn ghost sm"; bb.style.marginLeft="6px"; bb.textContent = u.status==="blocked"?t("unblock"):t("block");
+      bb.onclick=function(){ upd(u.id,{status:u.status==="blocked"?"active":"blocked"}); };
+      sc.appendChild(pill); if (u.id !== me.id) sc.appendChild(bb);
+      tr.append(td(u.name), td(u.email), rc, sc, td(fmt(u.last_login))); tb.appendChild(tr);
+    });
+    $("uMore").classList.toggle("hide", !j.more);
+  });
+}
+function upd(id, data){ api("/api/admin/users/"+id, data).then(function(j){ msg("uMsg", j._ok ? t("saved") : errText(j), j._ok); loadUsers(true); loadStats(); }); }
+$("uGo").onclick = function(){ loadUsers(true); };
+$("uMore").onclick = function(){ uPage++; loadUsers(false); };
+$("fAdd").onsubmit = function(e){ e.preventDefault(); var f=this; busy(f,true);
+  api("/api/admin/users", { email:$("aEmail").value, name:$("aName").value, role:$("aRole").value }).then(function(j){ busy(f,false);
+    if(!j._ok) return msg("uMsg", errText(j)); f.reset(); msg("uMsg", t("added"), true); loadUsers(true); loadStats(); }); };
+
+var aPage = 0;
+function loadAudit(reset){
+  if (reset){ aPage=0; $("aBody").textContent=""; }
+  api("/api/admin/audit?page="+aPage).then(function(j){ var tb=$("aBody"); if(!j._ok) return;
+    if(!j.items.length && aPage===0) emptyRow(tb,5);
+    j.items.forEach(function(a){ var tr=document.createElement("tr"); tr.append(td(fmt(a.ts)), td(a.actor||"—"), td(a.action), td(a.target), td(a.detail)); tb.appendChild(tr); });
+    $("aMore").classList.toggle("hide", j.items.length < 50);
+  });
+}
+$("aMore").onclick = function(){ aPage++; loadAudit(false); };
+
+var SKEYS = ["app_name","signup","code_minutes","session_days","codes_per_hour","ip_per_hour","audit_days"];
+function loadSettings(){
+  api("/api/admin/settings").then(function(j){ if(!j._ok) return msg("setMsg", errText(j));
+    SKEYS.forEach(function(k){ var el=$("s_"+k); el.value=j.settings[k]; if(j.limits[k]){ el.min=j.limits[k][0]; el.max=j.limits[k][1]; } }); });
+}
+$("fSet").onsubmit = function(e){ e.preventDefault(); var f=this, d={}; SKEYS.forEach(function(k){ d[k]=$("s_"+k).value; }); busy(f,true);
+  api("/api/admin/settings", d).then(function(j){ busy(f,false); if(!j._ok) return msg("setMsg", errText(j));
+    msg("setMsg", t("saved"), true); setName(j.settings.app_name); }); };
+
+function setName(n){ $("appName").textContent = n; document.title = n + " · Cyber Kalari"; }
+
+// ---- start ----
+applyLang();
+api("/api/config").then(function(c){ if (c && c.app_name) setName(c.app_name); });
+if (token) api("/api/me").then(function(j){ if (j._ok){ me=j.user; startHome(); } else show("vLogin"); });
+else show("vLogin");
+})();
+</script>
+</body>
+</html>
