@@ -167,6 +167,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-s
       <h2 data-t="settings">Settings</h2>
       <form id="fSet" class="card">
         <label for="s_app_name" data-t="setName">App name</label><input id="s_app_name" maxlength="40">
+        <label for="s_logo_url" data-t="setLogo">Logo image link (https)</label><input id="s_logo_url" maxlength="300">
         <label for="s_signup" data-t="setSignup">New sign-ups</label>
         <select id="s_signup"><option value="on">On: anyone can create an account</option><option value="off">Off: only users added by admin</option></select>
         <div class="row">
@@ -196,12 +197,12 @@ var $ = function(id){ return document.getElementById(id); };
 var ls = { get:function(k){ try{return localStorage.getItem(k);}catch(e){return null;} },
            set:function(k,v){ try{ v==null?localStorage.removeItem(k):localStorage.setItem(k,v);}catch(e){} } };
 var T = {
- en:{welcome:"Welcome",loginTitle:"Log in or sign up",loginHelp:"No password. We send a 6-digit code to your email.",email:"Email",sendCode:"Send code",code:"6-digit code",yourName:"Your name",login:"Log in",changeEmail:"Use a different email",logout:"Log out",dashboard:"Dashboard",hi:"Hi",myCourses:"My courses",bnDesc:"IP, subnetting, switching, routing, with Packet Tracer labs.",ccnaDesc:"Full CCNA path, Malayalam + English.",soon:"Coming soon",notify:"We will email you when the first lessons open.",profile:"Profile",save:"Save",logoutAll:"Log out on all devices",students:"Students",search:"Search by name or email",searchBtn:"Search",name:"Name",joined:"Joined",lastLogin:"Last login",users:"Users",role:"Role",status:"Status",more:"More",addUser:"Add a user",add:"Add",audit:"Audit log",auditHelp:"Every login, role change and settings change is recorded here.",time:"Time",who:"Who",action:"Action",target:"Target",detail:"Detail",settings:"Settings",setName:"App name",setSignup:"New sign-ups",setCode:"Code valid (minutes)",setSession:"Stay logged in (days)",setCph:"Codes per email per hour",setIph:"Code requests per IP per hour",setAudit:"Keep audit log (days)",
+ en:{welcome:"Welcome",loginTitle:"Log in or sign up",loginHelp:"No password. We send a 6-digit code to your email.",email:"Email",sendCode:"Send code",code:"6-digit code",yourName:"Your name",login:"Log in",changeEmail:"Use a different email",logout:"Log out",dashboard:"Dashboard",hi:"Hi",myCourses:"My courses",bnDesc:"IP, subnetting, switching, routing, with Packet Tracer labs.",ccnaDesc:"Full CCNA path, Malayalam + English.",soon:"Coming soon",notify:"We will email you when the first lessons open.",profile:"Profile",save:"Save",logoutAll:"Log out on all devices",students:"Students",search:"Search by name or email",searchBtn:"Search",name:"Name",joined:"Joined",lastLogin:"Last login",users:"Users",role:"Role",status:"Status",more:"More",addUser:"Add a user",add:"Add",audit:"Audit log",auditHelp:"Every login, role change and settings change is recorded here.",time:"Time",who:"Who",action:"Action",target:"Target",detail:"Detail",settings:"Settings",setName:"App name",setSignup:"New sign-ups",setCode:"Code valid (minutes)",setSession:"Stay logged in (days)",setCph:"Codes per email per hour",setIph:"Code requests per IP per hour",setAudit:"Keep audit log (days)",setLogo:"Logo image link (https)",e_bad_logo:"Logo link must start with https://",
   tCourses:"Courses",tProfile:"Profile",tStudents:"Students",tAdmin:"Users",tAudit:"Audit log",tSettings:"Settings",
   sent:"We sent a code to ",newUser:" Looks like you are new, add your name too.",saved:"Saved ✓",added:"User added ✓",
   rStudent:"Student",rTrainer:"Trainer",rAdmin:"Admin",total:"Total users",act:"Active (24h)",active:"active",blocked:"blocked",block:"Block",unblock:"Unblock",never:"Never",none:"Nothing here yet.",
   e_bad_email:"Please enter a valid email.",e_too_many:"Too many tries. Please wait an hour and try again.",e_blocked:"This account is blocked. Contact support@cyberkalari.com.",e_signup_closed:"New sign-ups are closed right now.",e_email_failed:"We could not send the email. Please try again.",e_email_not_configured:"Email is not set up yet (admin: add RESEND_API_KEY).",e_bad_code:"Wrong code. Check the latest email.",e_code_expired:"This code has expired. Ask for a new one.",e_too_many_tries:"Too many wrong codes. Ask for a new one.",e_name_required:"Please enter your name.",e_last_admin:"You need at least one admin.",e_main_admin:"The main admin (ADMIN_EMAIL) always stays admin.",e_cannot_block_self:"You cannot block yourself.",e_exists:"This email already has an account.",e_bad_value:"Value out of range",e_daily_limit:"Server daily limit reached. Please try again later.",e_network:"Network problem. Check your internet and try again.",e_generic:"Something went wrong. Please try again."},
- ml:{welcome:"സ്വാഗതം",loginTitle:"Log in / Sign up",loginHelp:"Password വേണ്ട. നിങ്ങളുടെ email-ലേക്ക് 6 അക്ക code അയക്കും.",email:"Email",sendCode:"Code അയക്കൂ",code:"6 അക്ക code",yourName:"നിങ്ങളുടെ പേര്",login:"Log in",changeEmail:"വേറെ email ഉപയോഗിക്കാം",logout:"Log out",dashboard:"Dashboard",hi:"നമസ്കാരം",myCourses:"എന്റെ courses",bnDesc:"IP, subnetting, switching, routing. Packet Tracer labs-ഓടെ.",ccnaDesc:"മുഴുവൻ CCNA path, മലയാളം + English.",soon:"ഉടൻ വരുന്നു",notify:"ആദ്യ lessons തുറക്കുമ്പോൾ email അയക്കും.",profile:"Profile",save:"Save",logoutAll:"എല്ലാ devices-ലും log out",students:"Students",search:"പേര് / email വെച്ച് തിരയുക",searchBtn:"തിരയുക",name:"പേര്",joined:"ചേർന്നത്",lastLogin:"അവസാന login",users:"Users",role:"Role",status:"Status",more:"കൂടുതൽ",addUser:"User-നെ ചേർക്കുക",add:"ചേർക്കുക",audit:"Audit log",auditHelp:"എല്ലാ login-ും role മാറ്റവും settings മാറ്റവും ഇവിടെ രേഖപ്പെടുത്തും.",time:"സമയം",who:"ആര്",action:"എന്ത്",target:"ആരെ",detail:"വിവരം",settings:"Settings",setName:"App-ന്റെ പേര്",setSignup:"പുതിയ sign-ups",setCode:"Code സമയം (മിനിറ്റ്)",setSession:"Login നിലനിൽക്കുന്നത് (ദിവസം)",setCph:"ഒരു email-ന് മണിക്കൂറിൽ codes",setIph:"ഒരു IP-ക്ക് മണിക്കൂറിൽ requests",setAudit:"Audit log സൂക്ഷിക്കുന്നത് (ദിവസം)",
+ ml:{welcome:"സ്വാഗതം",loginTitle:"Log in / Sign up",loginHelp:"Password വേണ്ട. നിങ്ങളുടെ email-ലേക്ക് 6 അക്ക code അയക്കും.",email:"Email",sendCode:"Code അയക്കൂ",code:"6 അക്ക code",yourName:"നിങ്ങളുടെ പേര്",login:"Log in",changeEmail:"വേറെ email ഉപയോഗിക്കാം",logout:"Log out",dashboard:"Dashboard",hi:"നമസ്കാരം",myCourses:"എന്റെ courses",bnDesc:"IP, subnetting, switching, routing. Packet Tracer labs-ഓടെ.",ccnaDesc:"മുഴുവൻ CCNA path, മലയാളം + English.",soon:"ഉടൻ വരുന്നു",notify:"ആദ്യ lessons തുറക്കുമ്പോൾ email അയക്കും.",profile:"Profile",save:"Save",logoutAll:"എല്ലാ devices-ലും log out",students:"Students",search:"പേര് / email വെച്ച് തിരയുക",searchBtn:"തിരയുക",name:"പേര്",joined:"ചേർന്നത്",lastLogin:"അവസാന login",users:"Users",role:"Role",status:"Status",more:"കൂടുതൽ",addUser:"User-നെ ചേർക്കുക",add:"ചേർക്കുക",audit:"Audit log",auditHelp:"എല്ലാ login-ും role മാറ്റവും settings മാറ്റവും ഇവിടെ രേഖപ്പെടുത്തും.",time:"സമയം",who:"ആര്",action:"എന്ത്",target:"ആരെ",detail:"വിവരം",settings:"Settings",setName:"App-ന്റെ പേര്",setSignup:"പുതിയ sign-ups",setCode:"Code സമയം (മിനിറ്റ്)",setSession:"Login നിലനിൽക്കുന്നത് (ദിവസം)",setCph:"ഒരു email-ന് മണിക്കൂറിൽ codes",setIph:"ഒരു IP-ക്ക് മണിക്കൂറിൽ requests",setAudit:"Audit log സൂക്ഷിക്കുന്നത് (ദിവസം)",setLogo:"Logo image link (https)",e_bad_logo:"Logo link https:// എന്ന് തുടങ്ങണം",
   tCourses:"Courses",tProfile:"Profile",tStudents:"Students",tAdmin:"Users",tAudit:"Audit log",tSettings:"Settings",
   sent:"Code അയച്ചു: ",newUser:" പുതിയ ആളാണെന്ന് തോന്നുന്നു, പേരും ചേർക്കൂ.",saved:"Save ആയി ✓",added:"User-നെ ചേർത്തു ✓",
   rStudent:"Student",rTrainer:"Trainer",rAdmin:"Admin",total:"ആകെ users",act:"Active (24 മണിക്കൂർ)",active:"active",blocked:"blocked",block:"Block",unblock:"Unblock",never:"ഇതുവരെ ഇല്ല",none:"ഇവിടെ ഒന്നുമില്ല.",
@@ -346,20 +347,21 @@ function loadAudit(reset){
 }
 $("aMore").onclick = function(){ aPage++; loadAudit(false); };
 
-var SKEYS = ["app_name","signup","code_minutes","session_days","codes_per_hour","ip_per_hour","audit_days"];
+var SKEYS = ["app_name","logo_url","signup","code_minutes","session_days","codes_per_hour","ip_per_hour","audit_days"];
 function loadSettings(){
   api("/api/admin/settings").then(function(j){ if(!j._ok) return msg("setMsg", errText(j));
     SKEYS.forEach(function(k){ var el=$("s_"+k); el.value=j.settings[k]; if(j.limits[k]){ el.min=j.limits[k][0]; el.max=j.limits[k][1]; } }); });
 }
 $("fSet").onsubmit = function(e){ e.preventDefault(); var f=this, d={}; SKEYS.forEach(function(k){ d[k]=$("s_"+k).value; }); busy(f,true);
   api("/api/admin/settings", d).then(function(j){ busy(f,false); if(!j._ok) return msg("setMsg", errText(j));
-    msg("setMsg", t("saved"), true); setName(j.settings.app_name); }); };
+    msg("setMsg", t("saved"), true); setName(j.settings.app_name); setLogo(j.settings.logo_url); }); };
 
+function setLogo(u){ if (u) document.querySelector(".brand img").src = u; }
 function setName(n){ $("appName").textContent = n; document.title = n + " · Cyber Kalari"; }
 
 // ---- start ----
 applyLang();
-api("/api/config").then(function(c){ if (c && c.app_name) setName(c.app_name); });
+api("/api/config").then(function(c){ if (c && c.app_name) setName(c.app_name); if (c) setLogo(c.logo_url); });
 if (token) api("/api/me").then(function(j){ if (j._ok){ me=j.user; startHome(); } else show("vLogin"); });
 else show("vLogin");
 })();
