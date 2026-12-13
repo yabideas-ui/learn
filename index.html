@@ -952,9 +952,14 @@ function prepPdf(file){
   var MARK=new Array(97).join("~");
   return loadPdfLib().then(function(L){ return file.arrayBuffer().then(function(buf){ return L.PDFDocument.load(buf); }).then(function(doc){
     return doc.embedFont(L.StandardFonts.Helvetica).then(function(font){
-      doc.getPages().forEach(function(page){ var key=page.node.newFontDictionary("CKWM", font.ref);
-        var st=doc.context.stream("q 0.45 0.5 0.6 rg BT "+key.toString()+" 7 Tf 1 0 0 1 36 14 Tm ("+MARK+") Tj ET Q");
-        page.node.addContentStream(doc.context.register(st)); });
+      var gsRef=doc.context.register(doc.context.obj({ Type:"ExtGState", ca:0.13, CA:0.13 }));
+      doc.getPages().forEach(function(page){ var key=page.node.newFontDictionary("CKWM", font.ref).toString(), gs=page.node.newExtGState("CKGS", gsRef).toString();
+        var sz=page.getSize(), w=sz.width, hh=sz.height, fs=Math.max(8, Math.min(14, Math.sqrt(w*w+hh*hh)*0.62/(80*0.5)));
+        var L=80*0.5*fs, c=0.7071, ops="q 0.45 0.5 0.6 rg BT "+key+" 7 Tf 1 0 0 1 36 14 Tm ("+MARK+") Tj ET Q\n";
+        // two faint diagonal lines across the middle of the page: hard to crop off without losing content
+        [-0.15, 0.15].forEach(function(off){ var cx=w/2 - off*hh*c, cy=hh/2 + off*hh*c, x=cx-(L/2)*c, y=cy-(L/2)*c;
+          ops+="q "+gs+" gs 0.35 0.4 0.5 rg BT "+key+" "+fs.toFixed(1)+" Tf "+c+" "+c+" -"+c+" "+c+" "+x.toFixed(1)+" "+y.toFixed(1)+" Tm ("+MARK+") Tj ET Q\n"; });
+        page.node.addContentStream(doc.context.register(doc.context.stream(ops))); });
       return doc.save({ useObjectStreams:false });
     }); }).then(function(out){
       var pat=new TextEncoder().encode("("+MARK+")"), marks=[];
