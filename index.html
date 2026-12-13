@@ -844,7 +844,7 @@ function editLesson(id){
      ["lab",t("lLab"),".pkt,.pka,.zip,.txt,.cfg", l.lab_key, l.lab_name]].forEach(function(s){
       var box=el("div","slot"); box.appendChild(el("b",null,s[1]));
       box.appendChild(el("div","muted",t("current")+(s[3] ? (s[4]||s[3].split("/").pop())+(sizes[s[3]]?" ("+mb(sizes[s[3]])+")":"") : t("noneFile"))));
-      if (s[3] && (s[0]==="pdf"||s[0]==="pdf_ml")) var wv=wms[s[3]]; box.appendChild(el("div", wv>=3 ? "msg ok" : "msg err", wv>=3 ? t("wmReady") : (wv ? t("wmOld") : t("wmMissing"))));
+      if (s[3] && (s[0]==="pdf"||s[0]==="pdf_ml")) { var wv=wms[s[3]]; box.appendChild(el("div", wv>=3 ? "msg ok" : "msg err", wv>=3 ? t("wmReady") : (wv ? t("wmOld") : t("wmMissing")))); }
       var inp=document.createElement("input"); inp.type="file"; inp.accept=s[2]; inp.style.marginTop="8px";
       var pr=document.createElement("progress"); pr.max=100; pr.value=0; pr.className="hide";
       var m2=el("div","msg");
