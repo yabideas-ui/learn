@@ -286,7 +286,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-s
 
   <section id="vLoad"><p class="muted">Loading…</p></section>
 </main>
-<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.7</span></div></footer>
+<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.8</span></div></footer>
 
 <script>
 (function(){
@@ -739,9 +739,16 @@ function field(box, label, id, val, opts){ opts=opts||{}; var lb=el("label",null
     opts.options.forEach(function(o){ var op=el("option",null,o[1]); op.value=o[0]; inp.appendChild(op); }); } else { inp=document.createElement("input"); if(opts.type) inp.type=opts.type; }
   inp.id=id; inp.value = val==null ? "" : val; if(opts.max) inp.maxLength=opts.max; if(opts.disabled) inp.disabled=true; box.appendChild(inp); return inp; }
 
+// re-render the same course without jumping back to the top (Publish, move, edit…)
 function editCourse(id){
+  var same=(mc===id && !$("mCourse").classList.contains("hide")), y=window.scrollY, box=$("mCourse");
+  if (same) box.style.minHeight=box.offsetHeight+"px";
+  var p=editCourseRender(id);
+  if (p && p.then) p.then(function(){ if (same){ window.scrollTo(0,y); setTimeout(function(){ box.style.minHeight=""; },50); } });
+}
+function editCourseRender(id){
   mc=id; mshow("mCourse"); var v=$("mCourse"); v.textContent="";
-  api("/api/staff/courses/"+id).then(function(j){ if(!j._ok) return v.appendChild(el("p","msg err",errText(j)));
+  return api("/api/staff/courses/"+id).then(function(j){ if(!j._ok) return v.appendChild(el("p","msg err",errText(j)));
     var c=j.course, admin=me.role==="admin";
     v.appendChild(btn(t("back"),"back",manageHome));
     v.appendChild(el("h1",null,c.title));
@@ -977,7 +984,7 @@ function prepPdf(file){
       return { file: new File([out], file.name, {type:"application/pdf"}), marks: marks };
     }); });
 }
-try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.7 · api "+m[0].replace("learn-",""); }); }catch(e){}
+try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.8 · api "+m[0].replace("learn-",""); }); }catch(e){}
 function putFile(lessonId, slot, file, onprog){
   var isPdf = (slot==="pdf"||slot==="pdf_ml");
   var ready = isPdf ? prepPdf(file).catch(function(){ return { file:file, marks:[] }; }) : Promise.resolve({ file:file, marks:[] });
