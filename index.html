@@ -286,7 +286,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-s
 
   <section id="vLoad"><p class="muted">Loading…</p></section>
 </main>
-<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.8</span></div></footer>
+<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.9</span></div></footer>
 
 <script>
 (function(){
@@ -919,7 +919,7 @@ function pickFiles(cb, folder){
 }
 // one lesson's files -> plan
 function planLesson(entries){
-  var p={ en:null, ml:null, rev:null, revMl:null, files:{}, skipped:[] };
+  var p={ en:null, ml:null, rev:null, revMl:null, files:{}, skipped:[] }, labs=[];
   entries.forEach(function(e){
     var n=e.path.split("/").pop(), low=n.toLowerCase();
     if (low==="lesson-en.txt") p.en=e.file; else if (low==="lesson-ml.txt") p.ml=e.file;
@@ -927,9 +927,14 @@ function planLesson(entries){
     else if (low==="notes-en.pdf" || (low==="notes.pdf" && !p.files.pdf)) p.files.pdf=e.file;
     else if (low==="notes-ml.pdf") p.files.pdf_ml=e.file;
     else if (/\.(mp4|webm|mov)$/.test(low) && !p.files.video) p.files.video=e.file;
-    else if (/\.(pkt|pka)$/.test(low) || (/^lab.*\.(zip|txt|cfg)$/.test(low))) { if(!p.files.lab) p.files.lab=e.file; else p.skipped.push(n); }
+    else if (/\.(pkt|pka)$/.test(low) || (/^lab.*\.(zip|txt|cfg)$/.test(low))) { labs.push({n:n,low:low,file:e.file}); }
     else p.skipped.push(n);
   });
+  // one lab file per lesson: lab.zip, then lab.pkt, lab.pka, other lab* files, then any other .pkt/.pka.
+  // Files with "solution" or "answer" in the name are never picked on their own (they may hold answers).
+  var rank=function(x){ if(/solution|answer/.test(x.low)) return 99; if(x.low==="lab.zip") return 1; if(x.low==="lab.pkt") return 2; if(x.low==="lab.pka") return 3; if(/^lab/.test(x.low)) return 4; return 5; };
+  labs.sort(function(a,b){ return rank(a)-rank(b); });
+  labs.forEach(function(x,i){ if(i===0 && rank(x)<99) p.files.lab=x.file; else p.skipped.push(x.n); });
   return p;
 }
 // "# Title" on the first line and an optional "Minutes: 5" line at the top
@@ -984,7 +989,7 @@ function prepPdf(file){
       return { file: new File([out], file.name, {type:"application/pdf"}), marks: marks };
     }); });
 }
-try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.8 · api "+m[0].replace("learn-",""); }); }catch(e){}
+try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.9 · api "+m[0].replace("learn-",""); }); }catch(e){}
 function putFile(lessonId, slot, file, onprog){
   var isPdf = (slot==="pdf"||slot==="pdf_ml");
   var ready = isPdf ? prepPdf(file).catch(function(){ return { file:file, marks:[] }; }) : Promise.resolve({ file:file, marks:[] });
