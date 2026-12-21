@@ -303,6 +303,11 @@ pre.fmt{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;backg
             <div><label for="s_cert_sig_on" data-t="sigUse">Use the uploaded signature</label><select id="s_cert_sig_on"><option value="on">On</option><option value="off">Off</option></select></div>
             <div><label for="sigFile" data-t="sigPick">Photo of the signature</label><input type="file" id="sigFile" accept="image/*"></div>
           </div>
+          <div class="row">
+            <div><label for="s_cert_sig_scale" data-t="sigScale">Signature size (%)</label><input id="s_cert_sig_scale" type="number" step="5"></div>
+            <div><label for="s_cert_sig_y" data-t="sigY">Move up (+) / down (−), points</label><input id="s_cert_sig_y" type="number" step="2"></div>
+          </div>
+          <p class="muted" data-t="sigPosHelp" style="font-size:13px">Save settings, then use Preview certificate to check.</p>
           <div id="sigEdit" hidden>
             <canvas id="sigCv" width="600" height="200" style="display:block;width:100%;max-width:480px;background:#fff;border-radius:10px;margin:10px 0"></canvas>
             <label for="sigStr" data-t="sigStr">Clean-up strength</label><input type="range" id="sigStr" min="5" max="70" value="22" style="width:100%;max-width:480px">
@@ -366,7 +371,7 @@ pre.fmt{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;backg
 
   <section id="vLoad"><p class="muted">Loading…</p></section>
 </main>
-<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.23</span></div></footer>
+<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.24</span></div></footer>
 
 <script>
 (function(){
@@ -435,6 +440,7 @@ Object.assign(T.en,{certTitle:"Course certificate",certReady:"Your certificate i
  caNoCopy:"Block copying and right-click on the quiz page",caTabWarn:"Warn the student and record it when they leave the quiz page (another tab or app)",caTabLimit:"Auto-submit after leaving the page more than this many times (0 = never)",caLeftCol:"Left page",
  qTipGuard:"Copying is turned off, and leaving this page (another tab or app) is recorded.",qTipCopy:"Copying is turned off on this page.",qTipTab:"Leaving this page (another tab or app) is recorded.",qTipAuto:"If you leave the page more than {x} times, the quiz submits by itself.",
  qLeft:"You left the quiz page {x} time(s). This is recorded.",qLeftMax:"Limit: {x}.",qAutoTab:"You left the quiz page too many times, so the quiz was submitted.",
+ sigScale:"Signature size (%)",sigY:"Move up (+) / down (−), points",sigPosHelp:"Change these, press Save settings at the bottom, then use Preview certificate to check. Example: −10 brings the signature 10 points closer to the line.",
  sigTitle:"Certificate signature",sigHelp:"Sign on plain white paper with a dark pen and take a clear photo in good light. The paper is removed here on your device; only the ink is saved. Don't use the signature you use for banks or legal papers: anyone can copy it from a certificate PDF.",
  sigUse:"Use the uploaded signature",sigPick:"Photo of the signature",sigStr:"Clean-up strength (move right if paper marks show, left if the ink looks broken)",sigSave:"Save signature",sigDel:"Remove saved signature",
  sigNone:"No signature saved. Certificates show the typed name from \"Name above the signature line\".",sigHas:"Signature saved ({d}). With an image, the typed name is printed under the line instead.",
@@ -463,6 +469,7 @@ Object.assign(T.ml,{certTitle:"Course certificate",certReady:"നിങ്ങള
  caNoCopy:"Quiz page-ൽ copy-യും right-click-ഉം തടയൂ",caTabWarn:"Student quiz page വിട്ട് പോയാൽ (വേറെ tab/app) warning കാണിച്ച് record ചെയ്യൂ",caTabLimit:"ഇത്രയിൽ കൂടുതൽ തവണ page വിട്ടാൽ auto-submit (0 = ഒരിക്കലും ഇല്ല)",caLeftCol:"Page വിട്ടത്",
  qTipGuard:"Copy ചെയ്യാൻ പറ്റില്ല, ഈ page വിട്ട് പോയാൽ (വേറെ tab/app) record ചെയ്യും.",qTipCopy:"ഈ page-ൽ copy ചെയ്യാൻ പറ്റില്ല.",qTipTab:"ഈ page വിട്ട് പോയാൽ (വേറെ tab/app) record ചെയ്യും.",qTipAuto:"{x} തവണയിൽ കൂടുതൽ page വിട്ടാൽ quiz തനിയെ submit ആകും.",
  qLeft:"നിങ്ങൾ quiz page {x} തവണ വിട്ടുപോയി. ഇത് record ചെയ്യുന്നുണ്ട്.",qLeftMax:"പരിധി: {x}.",qAutoTab:"Quiz page ഒരുപാട് തവണ വിട്ടുപോയതുകൊണ്ട് quiz submit ചെയ്തു.",
+ sigScale:"ഒപ്പിന്റെ size (%)",sigY:"മുകളിലേക്ക് (+) / താഴേക്ക് (−), points",sigPosHelp:"ഇവ മാറ്റി താഴെയുള്ള Save settings അമർത്തൂ, എന്നിട്ട് Preview certificate വഴി നോക്കൂ. ഉദാ: −10 കൊടുത്താൽ ഒപ്പ് line-ലേക്ക് 10 points അടുത്ത് വരും.",
  sigTitle:"Certificate signature",sigHelp:"വെള്ള paper-ൽ dark pen കൊണ്ട് ഒപ്പിട്ട് നല്ല വെളിച്ചത്തിൽ clear photo എടുക്കൂ. Paper ഭാഗം നിങ്ങളുടെ device-ൽ തന്നെ നീക്കും; ink മാത്രം save ആകും. Bank-ലോ legal papers-ലോ ഇടുന്ന ഒപ്പ് ഉപയോഗിക്കരുത്: certificate PDF-ൽ നിന്ന് ആർക്കും copy ചെയ്യാം.",
  sigUse:"Upload ചെയ്ത ഒപ്പ് ഉപയോഗിക്കൂ",sigPick:"ഒപ്പിന്റെ photo",sigStr:"Clean-up strength (paper പാടുകൾ കാണുന്നെങ്കിൽ വലത്തോട്ട്, ink മുറിഞ്ഞ് കാണുന്നെങ്കിൽ ഇടത്തോട്ട്)",sigSave:"ഒപ്പ് save ചെയ്യൂ",sigDel:"Save ചെയ്ത ഒപ്പ് നീക്കൂ",
  sigNone:"ഒപ്പ് save ചെയ്തിട്ടില്ല. Certificates-ൽ \"Name above the signature line\"-ലെ typed name വരും.",sigHas:"ഒപ്പ് save ചെയ്തു ({d}). Image ഉള്ളപ്പോൾ typed name line-ന് താഴെ വരും.",
@@ -624,7 +631,7 @@ function loadAudit(reset){
 }
 $("aMore").onclick = function(){ aPage++; loadAudit(false); };
 
-var SKEYS = ["cert_sig_on","cert_qr_on","cert_on","cert_email_on","cert_verify_on","cert_pdf_public","cert_linkedin_on","cert_prefix","cert_issuer","cert_line","cert_sign_name","cert_sign_title","cert_footer","web_new_on","web_instant_on","inv_on","inv_prefix","inv_sac","inv_name","inv_gstin","inv_addr","inv_email","inv_phone","google_on","google_client_id","app_name","logo_url","trainer_edit","max_file_mb","storage_warn_gb","whatsapp","max_devices","watermark_on","pdf_wm_on","dl_per_day","link_hours","pay_on","whatsapp_on","import_on","notes_on","ai_name","ai_on","ai_provider","ai_model","ai_cf_model","ai_fallback","ai_daily_total","ai_student_on","ai_lesson_only","ai_student_daily","ai_trainer_daily","signup","code_minutes","session_days","codes_per_hour","ip_per_hour","audit_days"];
+var SKEYS = ["cert_sig_scale","cert_sig_y","cert_sig_on","cert_qr_on","cert_on","cert_email_on","cert_verify_on","cert_pdf_public","cert_linkedin_on","cert_prefix","cert_issuer","cert_line","cert_sign_name","cert_sign_title","cert_footer","web_new_on","web_instant_on","inv_on","inv_prefix","inv_sac","inv_name","inv_gstin","inv_addr","inv_email","inv_phone","google_on","google_client_id","app_name","logo_url","trainer_edit","max_file_mb","storage_warn_gb","whatsapp","max_devices","watermark_on","pdf_wm_on","dl_per_day","link_hours","pay_on","whatsapp_on","import_on","notes_on","ai_name","ai_on","ai_provider","ai_model","ai_cf_model","ai_fallback","ai_daily_total","ai_student_on","ai_lesson_only","ai_student_daily","ai_trainer_daily","signup","code_minutes","session_days","codes_per_hour","ip_per_hour","audit_days"];
 function loadSettings(){
   sigStatus();
   api("/api/admin/settings").then(function(j){ if(!j._ok) return msg("setMsg", errText(j));
@@ -1187,7 +1194,7 @@ function prepPdf(file){
       return { file: new File([out], file.name, {type:"application/pdf"}), marks: marks };
     }); });
 }
-try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.23 · api "+m[0].replace("learn-",""); }); }catch(e){}
+try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.24 · api "+m[0].replace("learn-",""); }); }catch(e){}
 function putFile(lessonId, slot, file, onprog){
   var isPdf = (slot==="pdf"||slot==="pdf_ml");
   var ready = isPdf ? prepPdf(file).catch(function(){ return { file:file, marks:[] }; }) : Promise.resolve({ file:file, marks:[] });
@@ -1523,14 +1530,17 @@ function sigProcess(img, cut){
   // paper brightness around each point (brightest pixel in 24px blocks, blended), so shadows and uneven light don't turn grey
   var B=24, bw=Math.ceil(W/B), bh=Math.ceil(H/B), bm=new Float32Array(bw*bh), y, xx;
   for(y=0;y<H;y++) for(xx=0;xx<W;xx++){ var k=Math.floor(y/B)*bw+Math.floor(xx/B); if(L[y*W+xx]>bm[k]) bm[k]=L[y*W+xx]; }
-  var A=new Uint8Array(W*H), minx=W, miny=H, maxx=-1, maxy=-1;
+  var A=new Uint8Array(W*H), minx=W, miny=H, maxx=-1, maxy=-1, rows=new Uint16Array(H), cols=new Uint16Array(W);
   for(y=0;y<H;y++){ var fy=Math.min(bh-1,Math.max(0,y/B-0.5)), y0=Math.floor(fy), y1=Math.min(bh-1,y0+1), ty=fy-y0;
     for(xx=0;xx<W;xx++){ var fx=Math.min(bw-1,Math.max(0,xx/B-0.5)), x0=Math.floor(fx), x1=Math.min(bw-1,x0+1), tx=fx-x0;
       var bgv=(bm[y0*bw+x0]*(1-tx)+bm[y0*bw+x1]*tx)*(1-ty)+(bm[y1*bw+x0]*(1-tx)+bm[y1*bw+x1]*tx)*ty;
       var v=Math.round(Math.max(0,Math.min(1,(bgv-L[y*W+xx]-cut)/40))*255); A[y*W+xx]=v;
-      if(v>90){ if(xx<minx)minx=xx; if(xx>maxx)maxx=xx; if(y<miny)miny=y; if(y>maxy)maxy=y; } } }
-  if(maxx<0) return null;
-  var pad=8; minx=Math.max(0,minx-pad); miny=Math.max(0,miny-pad); maxx=Math.min(W-1,maxx+pad); maxy=Math.min(H-1,maxy+pad);
+      if(v>110){ rows[y]++; cols[xx]++; } } }
+  // edges = first/last row and column with real ink (3+ dark pixels), so specks and shadows don't add blank space
+  for(y=0;y<H;y++) if(rows[y]>=3){ if(miny>y) miny=y; maxy=y; }
+  for(xx=0;xx<W;xx++) if(cols[xx]>=3){ if(minx>xx) minx=xx; maxx=xx; }
+  if(maxx<0||maxy<0) return null;
+  var pad=4; minx=Math.max(0,minx-pad); miny=Math.max(0,miny-pad); maxx=Math.min(W-1,maxx+pad); maxy=Math.min(H-1,maxy+pad);
   var cw=maxx-minx+1, ch=maxy-miny+1, c2=document.createElement("canvas"); c2.width=cw; c2.height=ch;
   var x2=c2.getContext("2d"), im=x2.createImageData(cw,ch);
   for(y=0;y<ch;y++) for(xx=0;xx<cw;xx++){ var o=(y*cw+xx)*4; im.data[o]=11; im.data[o+1]=31; im.data[o+2]=75; im.data[o+3]=A[(y+miny)*W+xx+minx]; }
