@@ -106,6 +106,18 @@ progress{width:100%;height:8px}
 .vid:fullscreen video{max-height:100vh;width:auto;max-width:100vw}
 .vid:fullscreen .wm{font-size:20px}
 footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:13px}
+.cert{margin-top:22px;border-color:rgba(255,200,61,.45)}
+.steps{margin:10px 0;padding-left:22px}.steps li{margin:4px 0;color:var(--muted)}.steps li.ok{color:var(--bright)}
+.certprev{font:italic 700 26px Georgia,"Times New Roman",serif;color:var(--gold);margin:4px 0 8px;word-break:break-word}
+.qbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;gap:10px;background:var(--deep);border-bottom:1px solid var(--line);padding:10px 0;margin:8px 0;font-weight:600}
+.qtime{color:var(--gold);font-variant-numeric:tabular-nums}.qtime.low{color:var(--red)}
+fieldset.qq{margin:12px 0;min-width:0;display:block}.qq legend{float:left;width:100%;padding:0;margin-bottom:8px;font-weight:700}.qq legend+*{clear:both}
+.qo{display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.qo:hover{border-color:var(--bright)}.qo input{width:auto;margin-top:5px;accent-color:var(--bright)}.qo:has(input:checked){border-color:var(--bright);background:rgba(46,196,182,.08)}
+.qres{text-align:center}.qscore{font:700 54px "Space Grotesk",Inter,sans-serif;color:var(--bright)}.qres.fail .qscore{color:var(--gold)}
+pre.fmt{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;background:#0d2257;padding:10px 12px;border-radius:10px;color:var(--muted)}
+.qedit{margin:4px 0 12px}
+@media print{.cert .files{display:none}}
 </style>
 </head>
 <body>
@@ -262,6 +274,27 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-s
           <div><label for="s_inv_email">Email</label><input id="s_inv_email" maxlength="120"></div>
           <div><label for="s_inv_phone" data-t="invPhone">Phone</label><input id="s_inv_phone" maxlength="40"></div>
         </div>
+        <h3 style="margin:18px 0 4px" data-t="certSet">Course certificates</h3>
+        <p class="muted" data-t="certSetHelp">Master switches.</p>
+        <div class="row">
+          <div><label for="s_cert_on" data-t="csOn">Certificates & final quiz</label><select id="s_cert_on"><option value="on">On</option><option value="off">Off</option></select></div>
+          <div><label for="s_cert_email_on" data-t="csEmail">Email the certificate</label><select id="s_cert_email_on"><option value="on">On</option><option value="off">Off</option></select></div>
+          <div><label for="s_cert_verify_on" data-t="csVerify">Public verify page</label><select id="s_cert_verify_on"><option value="on">On</option><option value="off">Off</option></select></div>
+          <div><label for="s_cert_pdf_public" data-t="csPdfPub">PDF link on verify page</label><select id="s_cert_pdf_public"><option value="on">On</option><option value="off">Off</option></select></div>
+          <div><label for="s_cert_linkedin_on" data-t="csLinkedin">Add to LinkedIn</label><select id="s_cert_linkedin_on"><option value="on">On</option><option value="off">Off</option></select></div>
+          <div><label for="s_cert_qr_on" data-t="csQr">QR code on the certificate</label><select id="s_cert_qr_on"><option value="on">On</option><option value="off">Off</option></select></div>
+        </div>
+        <div class="row">
+          <div><label for="s_cert_prefix" data-t="csPrefix">Certificate ID prefix</label><input id="s_cert_prefix" maxlength="6"></div>
+          <div style="flex:2"><label for="s_cert_issuer" data-t="csIssuer">Issued by</label><input id="s_cert_issuer" maxlength="60"></div>
+        </div>
+        <label for="s_cert_line" data-t="csLine">Line under the name</label><input id="s_cert_line" maxlength="120">
+        <div class="row">
+          <div><label for="s_cert_sign_name" data-t="csSignName">Name above the signature line</label><input id="s_cert_sign_name" maxlength="60"></div>
+          <div><label for="s_cert_sign_title" data-t="csSignTitle">Title under the signature line</label><input id="s_cert_sign_title" maxlength="60"></div>
+        </div>
+        <label for="s_cert_footer" data-t="csFooter">Small print at the bottom</label><input id="s_cert_footer" maxlength="220">
+        <button class="btn ghost sm" type="button" id="certSample" data-t="csPreview" style="margin-top:10px">Preview certificate (PDF)</button>
         <div class="row">
           <div><label for="s_code_minutes" data-t="setCode">Code valid (minutes)</label><input id="s_code_minutes" type="number"></div>
           <div><label for="s_session_days" data-t="setSession">Stay logged in (days)</label><input id="s_session_days" type="number"></div>
@@ -315,7 +348,7 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-s
 
   <section id="vLoad"><p class="muted">Loading…</p></section>
 </main>
-<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.18</span></div></footer>
+<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.21</span></div></footer>
 
 <script>
 (function(){
@@ -362,6 +395,49 @@ welcome:"സ്വാഗതം",loginTitle:"Log in / Sign up",loginHelp:"Passwor
   rStudent:"Student",rTrainer:"Trainer",rAdmin:"Admin",total:"ആകെ users",act:"Active (24 മണിക്കൂർ)",active:"active",blocked:"blocked",block:"Block",unblock:"Unblock",never:"ഇതുവരെ ഇല്ല",none:"ഇവിടെ ഒന്നുമില്ല.",
   e_bad_email:"ശരിയായ email കൊടുക്കൂ.",e_too_many:"ഒരുപാട് ശ്രമങ്ങൾ. ഒരു മണിക്കൂർ കഴിഞ്ഞ് ശ്രമിക്കൂ.",e_blocked:"ഈ account block ചെയ്തിരിക്കുന്നു. support@cyberkalari.com-ൽ ബന്ധപ്പെടൂ.",e_signup_closed:"ഇപ്പോൾ പുതിയ sign-ups ഇല്ല.",e_email_failed:"Email അയക്കാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കൂ.",e_email_not_configured:"Email ഇതുവരെ setup ചെയ്തിട്ടില്ല (admin: RESEND_API_KEY ചേർക്കുക).",e_bad_code:"Code തെറ്റാണ്. ഏറ്റവും പുതിയ email നോക്കൂ.",e_code_expired:"Code-ന്റെ സമയം കഴിഞ്ഞു. പുതിയത് ചോദിക്കൂ.",e_too_many_tries:"ഒരുപാട് തെറ്റായ codes. പുതിയത് ചോദിക്കൂ.",e_name_required:"പേര് കൊടുക്കൂ.",e_last_admin:"കുറഞ്ഞത് ഒരു admin വേണം.",e_main_admin:"Main admin (ADMIN_EMAIL) എപ്പോഴും admin ആയിരിക്കും.",e_cannot_block_self:"സ്വയം block ചെയ്യാൻ പറ്റില്ല.",e_exists:"ഈ email-ന് ഇതിനകം account ഉണ്ട്.",e_bad_value:"Value പരിധിക്ക് പുറത്താണ്",e_daily_limit:"Server-ന്റെ ദിവസ limit തീർന്നു. പിന്നീട് ശ്രമിക്കൂ.",e_network:"Network പ്രശ്നം. Internet നോക്കി വീണ്ടും ശ്രമിക്കൂ.",e_generic:"എന്തോ പ്രശ്നം. വീണ്ടും ശ്രമിക്കൂ."}
 };
+// strings for the final quiz + certificate (app 4.19)
+Object.assign(T.en,{certTitle:"Course certificate",certReady:"Your certificate is ready. Well done!",certRevoked:"This certificate is not valid any more. Please contact support@cyberkalari.com.",certId:"Certificate ID",certPdf:"Download certificate (PDF)",certCopy:"Copy verify link",copied:"Copied ✓",copyQ:"Copy this link:",certLinkedin:"Add to LinkedIn",
+ certStepL:"Finish all lessons ({d} / {k})",certStepQ:"Pass the final quiz ({p}% to pass)",certStepC:"Get your certificate",qBest:"your best so far {p}%",certNeedL:"Finish all lessons (mark each one as done) to unlock the final quiz.",qNotReady:"The final quiz is being prepared. Please check again soon.",
+ qRuleN:"{q} questions",qRulePass:"pass mark {p}%",qRuleTime:"time limit {m} min",qRuleNoTime:"no time limit",qRuleDay:"{d} tries a day",qContinue:"Continue the quiz",qNoTries:"No tries left today. Revise the lessons and try again tomorrow.",qTriesLeft:"Tries left today: {k}",qStart:"Take the final quiz",qStartNow:"Start now",qLabel:"Final quiz",
+ qLate:"Your last quiz was marked when its time ran out: {p}%.",qPassedAlready:"You have passed the final quiz ✓",certGoto:"Get your certificate →",qTip1:"Questions come from all the lessons. Each try gets a different set.",qTip2:"Your answers are saved as you go, so you can close the page and continue later today.",
+ qTipTime:"The timer keeps running even if you close the page. When time is up, the answers you gave are marked.",qTip3:"Starting uses one try. Use the language button at the top to read the questions in English or Malayalam.",qAnswered:"Answered {a} / {k}",qSubmit:"Submit answers",qUnanswered:"{k} question(s) not answered. Submit anyway?",qTimeUp:"Time is up, submitting…",
+ qScore:"{s} of {k} correct",qPass:"You passed! 🎉 Now get your certificate.",qFail:"Not passed this time. You need {p}%. Revise the lessons and try again.",qLateNote:"Time was up, so only the answers saved before that were marked.",qReview:"Check your answers",qYour:"Your answer",qRight:"Correct answer",
+ certName:"Name on the certificate",certNameHelp:"English letters only, exactly as it should appear (for example: Anu Mathew). It can't be changed later without contacting support.",certPreview:"Preview:",certConfirm:"I confirm this name is correct",certGet:"Get my certificate",
+ e_cert_confirm:"Please tick the box to confirm your name.",e_cert_bad_name:"Use English letters only (A–Z), at least 2 letters. Spaces, dot ( . ), apostrophe ( ' ) and hyphen ( - ) are fine.",e_cert_off:"Certificates are not available for this course right now.",e_lessons_first:"Finish all lessons first.",e_quiz_first:"Pass the final quiz first.",e_quiz_passed:"You have already passed the quiz.",
+ e_quiz_not_ready:"The final quiz is being prepared. Please check again soon.",e_quiz_limit_day:"No tries left today. Try again tomorrow.",e_quiz_closed:"This quiz is already submitted.",e_quiz_time_up:"Time is up for this quiz.",e_quiz_parse:"Some lines need fixing:",e_quiz_empty:"No questions found in the text.",e_quiz_dup:"Another question already has this text.",e_too_big:"Too much text at once. Split it into smaller parts.",e_verify_off:"Verify is turned off.",
+ caTitle:"Final quiz & certificate",caGlobalOff:"Certificates are switched off for the whole app (Settings → Course certificates).",caOn:"Certificate for this course",caNeedL:"Student must finish all lessons",caQuiz:"Final quiz needed (off = certificate right after the lessons)",caReview:"Show the correct answers after a student passes",caScore:"Print the quiz score on the certificate",
+ caQn:"Questions per try",caPass:"Pass mark (%)",caDay:"Tries per day (0 = no limit)",caTime:"Time limit, minutes (0 = none; set it for exam mode)",caHelp:"Each try picks random questions from the active ones below and shuffles the options. Changes apply to new tries; issued certificates don't change.",
+ caStats:"Tries: {a} · Passed: {p} · Certificates: {c}",caQs:"Questions: {a} active of {k}",caNeedQ:"Add at least {k} active questions before students can take the quiz.",caFewQ:"Only {a} active questions, so each try uses all {a} (setting says {q}).",caOpts:"options",caOff:"off",caDisable:"Turn off",caEnable:"Turn on",cancel:"Cancel",
+ caImp:"Add questions (paste, or pick a .txt file)",caFmt:"Q: Question in English | Malayalam question (optional)\n+ correct option | Malayalam (optional)\n- wrong option | Malayalam\n- wrong option\nE: explanation, shown after passing | Malayalam (optional)\n\nOne block per question, 2–6 options, exactly one +. A question with the same English text is updated, not added twice.",
+ caFile:"Or choose a .txt file",caReplace:"Replace ALL questions of this course with this text",caReplaceQ:"Delete all current questions of this course and keep only this text?",caCheck:"Check",caImpGo:"Import",caFound:"{k} questions look fine.",caLine:"Line",caImported:"Done ✓ {a} added, {u} updated.",caExport:"Download all as .txt",
+ caCerts:"Certificates issued",caDate:"Issued",caScoreCol:"Score",caValid:"valid",caRevoked:"revoked",caRename:"Fix name",caRevoke:"Revoke",caRestore:"Restore",caRevokeQ:"Reason (kept in the audit log, optional):",caDelQ:"Delete this certificate? Its ID stops working and the student can ask for a new one (for example after a name mistake).",
+ caTries:"Recent quiz tries",caOpen:"in progress",caPassed:"passed",caReset:"Give fresh tries today",caResetHelp:"Removes this student's failed tries of today for this course, so they can try again.",caResetDone:"Done ✓ ({k} tries removed)",
+ certSet:"Course certificates",certSetHelp:"Master switches. Each course also needs its own rules: Manage → course → Final quiz & certificate. Text printed on the PDF must be in English letters.",csOn:"Certificates & final quiz",csEmail:"Email the certificate to the student",csVerify:"Public verify page",csPdfPub:"PDF link on the verify page",csLinkedin:"\"Add to LinkedIn\" button",
+ csPrefix:"Certificate ID prefix",csIssuer:"Issued by",csLine:"Line under the student's name",csSignName:"Name above the signature line (optional)",csSignTitle:"Title under the signature line (optional)",csFooter:"Small print at the bottom",csPreview:"Preview certificate (PDF)",csQr:"QR code on the certificate (opens the verify page)",
+ caFresh:"Avoid repeating questions from the student's earlier tries",caSkillsOn:"Add a \"Skills covered\" page to the certificate and verify page",caSkills:"Skills covered (one per line, English letters, max 16 lines)",
+ caSkillsHelp:"Printed on page 2 of the certificate and shown on the verify page. Each certificate keeps the list it was issued with. Write what the course covered; don't claim a skill the course didn't test.",
+ caSkillsPh:"14 lessons (about 3.5 hours) with hands-on Cisco Packet Tracer labs\nIPv4 and MAC addresses, subnet masks and private IP ranges\n…",caPool:"For tries without repeats, keep at least {x} active questions (now {a}). Later tries reuse the oldest ones."});
+Object.assign(T.ml,{certTitle:"Course certificate",certReady:"നിങ്ങളുടെ certificate തയ്യാർ. അഭിനന്ദനങ്ങൾ!",certRevoked:"ഈ certificate ഇപ്പോൾ valid അല്ല. support@cyberkalari.com-ൽ ബന്ധപ്പെടൂ.",certId:"Certificate ID",certPdf:"Certificate download (PDF)",certCopy:"Verify link copy ചെയ്യൂ",copied:"Copy ആയി ✓",copyQ:"ഈ link copy ചെയ്യൂ:",certLinkedin:"LinkedIn-ൽ ചേർക്കൂ",
+ certStepL:"എല്ലാ lessons-ഉം പൂർത്തിയാക്കൂ ({d} / {k})",certStepQ:"Final quiz pass ആകൂ (pass mark {p}%)",certStepC:"Certificate നേടൂ",qBest:"ഇതുവരെയുള്ള best {p}%",certNeedL:"Final quiz unlock ആകാൻ എല്ലാ lessons-ഉം പൂർത്തിയാക്കി ഓരോന്നും 'done' mark ചെയ്യൂ.",qNotReady:"Final quiz തയ്യാറാക്കിക്കൊണ്ടിരിക്കുന്നു. കുറച്ച് കഴിഞ്ഞ് നോക്കൂ.",
+ qRuleN:"{q} ചോദ്യങ്ങൾ",qRulePass:"pass mark {p}%",qRuleTime:"സമയം {m} മിനിറ്റ്",qRuleNoTime:"സമയ പരിധി ഇല്ല",qRuleDay:"ദിവസം {d} ശ്രമങ്ങൾ",qContinue:"Quiz തുടരൂ",qNoTries:"ഇന്നത്തെ ശ്രമങ്ങൾ തീർന്നു. Lessons revise ചെയ്ത് നാളെ വീണ്ടും ശ്രമിക്കൂ.",qTriesLeft:"ഇന്ന് ബാക്കിയുള്ള ശ്രമങ്ങൾ: {k}",qStart:"Final quiz എഴുതൂ",qStartNow:"ഇപ്പോൾ തുടങ്ങൂ",qLabel:"Final quiz",
+ qLate:"സമയം തീർന്നപ്പോൾ അവസാനത്തെ quiz mark ചെയ്തു: {p}%.",qPassedAlready:"നിങ്ങൾ final quiz pass ആയി ✓",certGoto:"Certificate നേടൂ →",qTip1:"എല്ലാ lessons-ൽ നിന്നും ചോദ്യങ്ങൾ വരും. ഓരോ ശ്രമത്തിലും വ്യത്യസ്ത ചോദ്യങ്ങൾ.",qTip2:"Answers ഓരോന്നും save ആകും, അതുകൊണ്ട് page അടച്ചാലും ഇന്ന് തന്നെ തുടരാം.",
+ qTipTime:"Page അടച്ചാലും timer ഓടിക്കൊണ്ടിരിക്കും. സമയം തീരുമ്പോൾ അതുവരെ കൊടുത്ത answers mark ചെയ്യും.",qTip3:"Start ചെയ്യുമ്പോൾ ഒരു ശ്രമം കണക്കാകും. മുകളിലെ language button ഉപയോഗിച്ച് ചോദ്യങ്ങൾ English-ലോ മലയാളത്തിലോ വായിക്കാം.",qAnswered:"ഉത്തരം നൽകിയത് {a} / {k}",qSubmit:"Answers submit ചെയ്യൂ",qUnanswered:"{k} ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകിയിട്ടില്ല. എങ്കിലും submit ചെയ്യട്ടേ?",qTimeUp:"സമയം തീർന്നു, submit ചെയ്യുന്നു…",
+ qScore:"{k}-ൽ {s} ശരി",qPass:"നിങ്ങൾ pass ആയി! 🎉 ഇനി certificate നേടൂ.",qFail:"ഇത്തവണ pass ആയില്ല. {p}% വേണം. Lessons revise ചെയ്ത് വീണ്ടും ശ്രമിക്കൂ.",qLateNote:"സമയം കഴിഞ്ഞതുകൊണ്ട് അതിന് മുമ്പ് save ആയ answers മാത്രം mark ചെയ്തു.",qReview:"Answers പരിശോധിക്കൂ",qYour:"നിങ്ങളുടെ ഉത്തരം",qRight:"ശരിയായ ഉത്തരം",
+ certName:"Certificate-ൽ വരേണ്ട പേര്",certNameHelp:"English അക്ഷരങ്ങളിൽ മാത്രം, certificate-ൽ വരേണ്ട അതേ രീതിയിൽ (ഉദാ: Anu Mathew). പിന്നീട് മാറ്റാൻ support-നെ ബന്ധപ്പെടണം.",certPreview:"ഇങ്ങനെ കാണും:",certConfirm:"ഈ പേര് ശരിയാണെന്ന് ഉറപ്പാക്കി",certGet:"എന്റെ certificate നേടൂ",
+ e_cert_confirm:"പേര് ഉറപ്പാക്കാൻ box tick ചെയ്യൂ.",e_cert_bad_name:"English അക്ഷരങ്ങൾ (A–Z) മാത്രം, കുറഞ്ഞത് 2 അക്ഷരം. Space, dot ( . ), apostrophe ( ' ), hyphen ( - ) ഉപയോഗിക്കാം.",e_cert_off:"ഈ course-ന് ഇപ്പോൾ certificate ലഭ്യമല്ല.",e_lessons_first:"ആദ്യം എല്ലാ lessons-ഉം പൂർത്തിയാക്കൂ.",e_quiz_first:"ആദ്യം final quiz pass ആകൂ.",e_quiz_passed:"നിങ്ങൾ ഇതിനകം quiz pass ആയി.",
+ e_quiz_not_ready:"Final quiz തയ്യാറാക്കിക്കൊണ്ടിരിക്കുന്നു. കുറച്ച് കഴിഞ്ഞ് നോക്കൂ.",e_quiz_limit_day:"ഇന്നത്തെ ശ്രമങ്ങൾ തീർന്നു. നാളെ ശ്രമിക്കൂ.",e_quiz_closed:"ഈ quiz ഇതിനകം submit ചെയ്തു.",e_quiz_time_up:"ഈ quiz-ന്റെ സമയം തീർന്നു.",e_quiz_parse:"ചില lines ശരിയാക്കണം:",e_quiz_empty:"Text-ൽ ചോദ്യങ്ങൾ ഒന്നും കണ്ടില്ല.",e_quiz_dup:"ഇതേ text ഉള്ള മറ്റൊരു ചോദ്യം ഉണ്ട്.",e_too_big:"ഒരുമിച്ച് കൂടുതൽ text ആണ്. ചെറിയ ഭാഗങ്ങളാക്കൂ.",e_verify_off:"Verify off ആണ്.",
+ caTitle:"Final quiz & certificate",caGlobalOff:"App മുഴുവനായി certificates off ആണ് (Settings → Course certificates).",caOn:"ഈ course-ന് certificate",caNeedL:"Student എല്ലാ lessons-ഉം പൂർത്തിയാക്കണം",caQuiz:"Final quiz വേണം (off = lessons കഴിഞ്ഞാൽ ഉടനെ certificate)",caReview:"Pass ആയ ശേഷം ശരിയായ answers കാണിക്കൂ",caScore:"Quiz score certificate-ൽ print ചെയ്യൂ",
+ caQn:"ഓരോ ശ്രമത്തിലും ചോദ്യങ്ങൾ",caPass:"Pass mark (%)",caDay:"ദിവസം ശ്രമങ്ങൾ (0 = പരിധി ഇല്ല)",caTime:"സമയ പരിധി, മിനിറ്റ് (0 = ഇല്ല; exam mode-ന് set ചെയ്യൂ)",caHelp:"ഓരോ ശ്രമത്തിലും താഴെയുള്ള active ചോദ്യങ്ങളിൽ നിന്ന് random ആയി എടുക്കും, options shuffle ചെയ്യും. മാറ്റങ്ങൾ പുതിയ ശ്രമങ്ങൾക്ക് മാത്രം; issue ചെയ്ത certificates മാറില്ല.",
+ caStats:"ശ്രമങ്ങൾ: {a} · Pass: {p} · Certificates: {c}",caQs:"ചോദ്യങ്ങൾ: {k}-ൽ {a} active",caNeedQ:"Students quiz എഴുതുന്നതിന് മുമ്പ് കുറഞ്ഞത് {k} active ചോദ്യങ്ങൾ ചേർക്കൂ.",caFewQ:"{a} active ചോദ്യങ്ങൾ മാത്രം, അതുകൊണ്ട് ഓരോ ശ്രമത്തിലും എല്ലാ {a}-ഉം വരും (setting: {q}).",caOpts:"options",caOff:"off",caDisable:"Off ആക്കൂ",caEnable:"On ആക്കൂ",cancel:"Cancel",
+ caImp:"ചോദ്യങ്ങൾ ചേർക്കൂ (paste ചെയ്യൂ, അല്ലെങ്കിൽ .txt file)",caFmt:"Q: English ചോദ്യം | മലയാളം ചോദ്യം (optional)\n+ ശരിയായ option | മലയാളം (optional)\n- തെറ്റായ option | മലയാളം\n- തെറ്റായ option\nE: explanation, pass ആയ ശേഷം കാണിക്കും | മലയാളം (optional)\n\nഓരോ ചോദ്യത്തിനും ഒരു block, 2–6 options, ഒരു + മാത്രം. ഇതേ English text ഉള്ള ചോദ്യം update ആകും, രണ്ടാമത് ചേരില്ല.",
+ caFile:"അല്ലെങ്കിൽ .txt file തിരഞ്ഞെടുക്കൂ",caReplace:"ഈ course-ലെ എല്ലാ ചോദ്യങ്ങളും ഈ text കൊണ്ട് മാറ്റൂ",caReplaceQ:"ഈ course-ലെ ഇപ്പോഴത്തെ എല്ലാ ചോദ്യങ്ങളും delete ചെയ്ത് ഈ text മാത്രം വെക്കട്ടേ?",caCheck:"Check",caImpGo:"Import",caFound:"{k} ചോദ്യങ്ങൾ ശരിയാണ്.",caLine:"Line",caImported:"കഴിഞ്ഞു ✓ {a} ചേർത്തു, {u} update ചെയ്തു.",caExport:"എല്ലാം .txt ആയി download",
+ caCerts:"Issue ചെയ്ത certificates",caDate:"Issue ചെയ്തത്",caScoreCol:"Score",caValid:"valid",caRevoked:"revoked",caRename:"പേര് തിരുത്തൂ",caRevoke:"Revoke",caRestore:"Restore",caRevokeQ:"കാരണം (audit log-ൽ സൂക്ഷിക്കും, optional):",caDelQ:"ഈ certificate delete ചെയ്യട്ടേ? ഇതിന്റെ ID പ്രവർത്തിക്കില്ല, student-ന് പുതിയത് ചോദിക്കാം (ഉദാ: പേര് തെറ്റിയാൽ).",
+ caTries:"അടുത്തിടെയുള്ള quiz ശ്രമങ്ങൾ",caOpen:"നടക്കുന്നു",caPassed:"pass",caReset:"ഇന്ന് പുതിയ ശ്രമങ്ങൾ കൊടുക്കൂ",caResetHelp:"ഈ course-ൽ ഈ student-ന്റെ ഇന്നത്തെ fail ആയ ശ്രമങ്ങൾ നീക്കും, വീണ്ടും ശ്രമിക്കാം.",caResetDone:"കഴിഞ്ഞു ✓ ({k} ശ്രമങ്ങൾ നീക്കി)",
+ certSet:"Course certificates",certSetHelp:"Master switches. ഓരോ course-നും സ്വന്തം rules വേണം: Manage → course → Final quiz & certificate. PDF-ൽ print ചെയ്യുന്ന text English അക്ഷരങ്ങളിൽ വേണം.",csOn:"Certificates & final quiz",csEmail:"Certificate student-ന് email ചെയ്യൂ",csVerify:"Public verify page",csPdfPub:"Verify page-ൽ PDF link",csLinkedin:"\"LinkedIn-ൽ ചേർക്കൂ\" button",
+ csPrefix:"Certificate ID prefix",csIssuer:"Issue ചെയ്യുന്നത്",csLine:"Student-ന്റെ പേരിന് താഴെയുള്ള വരി",csSignName:"Signature line-ന് മുകളിലെ പേര് (optional)",csSignTitle:"Signature line-ന് താഴെയുള്ള title (optional)",csFooter:"താഴെയുള്ള ചെറിയ text",csPreview:"Certificate preview (PDF)",csQr:"Certificate-ൽ QR code (verify page തുറക്കും)",
+ caFresh:"Student-ന്റെ മുൻ ശ്രമങ്ങളിലെ ചോദ്യങ്ങൾ ആവർത്തിക്കാതിരിക്കുക",caSkillsOn:"Certificate-ലും verify page-ലും \"Skills covered\" page ചേർക്കൂ",caSkills:"Skills covered (ഓരോ വരിയിൽ ഒന്ന്, English അക്ഷരങ്ങൾ, പരമാവധി 16 വരി)",
+ caSkillsHelp:"Certificate-ന്റെ രണ്ടാം page-ലും verify page-ലും കാണിക്കും. ഓരോ certificate-ഉം issue ചെയ്ത സമയത്തെ list സൂക്ഷിക്കും. Course-ൽ ഉള്ളത് മാത്രം എഴുതൂ; course test ചെയ്യാത്ത skill claim ചെയ്യരുത്.",
+ caSkillsPh:"14 lessons (about 3.5 hours) with hands-on Cisco Packet Tracer labs\nIPv4 and MAC addresses, subnet masks and private IP ranges\n…",caPool:"ആവർത്തനം ഇല്ലാത്ത ശ്രമങ്ങൾക്ക് കുറഞ്ഞത് {x} active ചോദ്യങ്ങൾ വേണം (ഇപ്പോൾ {a}). പിന്നീടുള്ള ശ്രമങ്ങളിൽ ഏറ്റവും പഴയവ വീണ്ടും വരും."});
 var lang = ls.get("ckl_lang") === "ml" ? "ml" : "en";
 var aiName = "Cya Mentor";
 function t(k){ var s=(T[lang][k] != null ? T[lang][k] : T.en[k]) || k; return s.indexOf("{n}")>=0 ? s.split("{n}").join(aiName) : s; }
@@ -516,7 +592,7 @@ function loadAudit(reset){
 }
 $("aMore").onclick = function(){ aPage++; loadAudit(false); };
 
-var SKEYS = ["web_new_on","web_instant_on","inv_on","inv_prefix","inv_sac","inv_name","inv_gstin","inv_addr","inv_email","inv_phone","google_on","google_client_id","app_name","logo_url","trainer_edit","max_file_mb","storage_warn_gb","whatsapp","max_devices","watermark_on","pdf_wm_on","dl_per_day","link_hours","pay_on","whatsapp_on","import_on","notes_on","ai_name","ai_on","ai_provider","ai_model","ai_cf_model","ai_fallback","ai_daily_total","ai_student_on","ai_lesson_only","ai_student_daily","ai_trainer_daily","signup","code_minutes","session_days","codes_per_hour","ip_per_hour","audit_days"];
+var SKEYS = ["cert_qr_on","cert_on","cert_email_on","cert_verify_on","cert_pdf_public","cert_linkedin_on","cert_prefix","cert_issuer","cert_line","cert_sign_name","cert_sign_title","cert_footer","web_new_on","web_instant_on","inv_on","inv_prefix","inv_sac","inv_name","inv_gstin","inv_addr","inv_email","inv_phone","google_on","google_client_id","app_name","logo_url","trainer_edit","max_file_mb","storage_warn_gb","whatsapp","max_devices","watermark_on","pdf_wm_on","dl_per_day","link_hours","pay_on","whatsapp_on","import_on","notes_on","ai_name","ai_on","ai_provider","ai_model","ai_cf_model","ai_fallback","ai_daily_total","ai_student_on","ai_lesson_only","ai_student_daily","ai_trainer_daily","signup","code_minutes","session_days","codes_per_hour","ip_per_hour","audit_days"];
 function loadSettings(){
   api("/api/admin/settings").then(function(j){ if(!j._ok) return msg("setMsg", errText(j));
     SKEYS.forEach(function(k){ var el=$("s_"+k); el.value=j.settings[k]; if(j.limits[k]){ el.min=j.limits[k][0]; el.max=j.limits[k][1]; } }); });
@@ -565,12 +641,13 @@ function routeCourses(){
   var h = location.hash.replace(/^#/,""), m;
   if ((m=h.match(/^l\/(\d+)$/))) return openLesson(Number(m[1]));
   if ((m=h.match(/^n\/([a-z0-9-]+)$/))) return openNotes(m[1]);
+  if ((m=h.match(/^q\/([a-z0-9-]+)$/))) return openQuiz(m[1]);
   if ((m=h.match(/^c\/([a-z0-9-]+)$/))) return openCourse(m[1]);
   listCourses();
 }
-window.addEventListener("hashchange", function(){ if (me && current==="Courses") routeCourses(); else if (me && /^#[cln]\//.test(location.hash)) openTab("Courses"); });
+window.addEventListener("hashchange", function(){ if (me && current==="Courses") routeCourses(); else if (me && /^#[clnq]\//.test(location.hash)) openTab("Courses"); });
 var wmTimer=null;
-function stopMedia(){ if (wmTimer){ clearInterval(wmTimer); wmTimer=null; } if (document.fullscreenElement) { try{ document.exitFullscreen(); }catch(e){} } var lv=$("lView"); lv.querySelectorAll("video").forEach(function(v){ try{ v.pause(); v.removeAttribute("src"); v.load(); }catch(e){} }); lv.textContent=""; }
+function stopMedia(){ qStop(); if (wmTimer){ clearInterval(wmTimer); wmTimer=null; } if (document.fullscreenElement) { try{ document.exitFullscreen(); }catch(e){} } var lv=$("lView"); lv.querySelectorAll("video").forEach(function(v){ try{ v.pause(); v.removeAttribute("src"); v.load(); }catch(e){} }); lv.textContent=""; }
 function cshow(id){ if (id!=="lView") stopMedia(); ["cList","cView","lView"].forEach(function(x){ $(x).classList.toggle("hide", x!==id); }); window.scrollTo(0,0); }
 function listCourses(){
   cshow("cList");
@@ -643,6 +720,7 @@ function openCourse(slug){
       });
     });
     if (j.enrolled && firstOpen){ var cb=btn(t("cont"),"btn",function(){ location.hash="l/"+firstOpen; }); cb.style.marginTop="16px"; v.appendChild(cb); }
+    var cbox=el("div"); v.appendChild(cbox); certCard(cbox, slug);
   });
 }
 function aiPanel(v, l){
@@ -886,6 +964,7 @@ function editCourseRender(id){
     var mb2=el("button","btn sm",t("addModule")); mb2.style.flex="0"; mf.append(mi2,mb2);
     mf.onsubmit=function(e){ e.preventDefault(); api("/api/staff/modules",{course_id:id,title:mi2.value}).then(function(r){ if(!r._ok) return alert(errText(r)); editCourse(id); }); };
     v.appendChild(mf);
+    certAdmin(v, id, admin);
 
     if (admin){
       v.appendChild(el("h2",null,t("students2")));
@@ -1075,7 +1154,7 @@ function prepPdf(file){
       return { file: new File([out], file.name, {type:"application/pdf"}), marks: marks };
     }); });
 }
-try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.18 · api "+m[0].replace("learn-",""); }); }catch(e){}
+try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.21 · api "+m[0].replace("learn-",""); }); }catch(e){}
 function putFile(lessonId, slot, file, onprog){
   var isPdf = (slot==="pdf"||slot==="pdf_ml");
   var ready = isPdf ? prepPdf(file).catch(function(){ return { file:file, marks:[] }; }) : Promise.resolve({ file:file, marks:[] });
@@ -1158,6 +1237,229 @@ function moduleImport(container, md, courseId){
   }, t("impHelpM"));
   container.appendChild(ib.box);
 }
+
+// ---- final quiz + completion certificate (app 4.19) ----
+var quizTimer=null, quizSaveT=null;
+function qStop(){ if(quizTimer){ clearInterval(quizTimer); quizTimer=null; } if(quizSaveT){ clearTimeout(quizSaveT); quizSaveT=null; } }
+function mmss(ms){ var s=Math.max(0,Math.ceil(ms/1000)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function copyText(txt, b){ var done=function(){ var o=b.textContent; b.textContent=t("copied"); setTimeout(function(){ b.textContent=o; },1600); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function(){ prompt(t("copyQ"),txt); }); else prompt(t("copyQ"),txt); }
+function certRules(r){ var a=[]; if(r.quiz_on){ a.push(t("qRuleN").replace("{q}",r.q_count)); a.push(t("qRulePass").replace("{p}",r.pass_pct));
+  a.push(r.time_min?t("qRuleTime").replace("{m}",r.time_min):t("qRuleNoTime")); if(r.per_day) a.push(t("qRuleDay").replace("{d}",r.per_day)); } return a.join(" · "); }
+function qText(q){ return (lang==="ml" && q.q_ml) || q.q; }
+function qOpt(q,j){ return (lang==="ml" && q.opts_ml[j]) || q.opts[j]; }
+
+// course page: certificate card (steps → quiz → name → PDF)
+function certCard(box, slug){
+  api("/api/courses/"+slug+"/cert-status").then(function(s){ box.textContent=""; if(!s._ok) return;
+    if(!s.cert && (!s.on || !s.enrolled)) return;
+    var c=el("div","card cert"); box.appendChild(c);
+    c.appendChild(el("b",null,"🎓 "+t("certTitle")));
+    if (s.cert){ var k=s.cert;
+      if (k.status!=="valid"){ c.appendChild(el("p","msg err",t("certRevoked"))); return; }
+      c.appendChild(el("p",null,t("certReady")));
+      c.appendChild(el("div","certprev",k.name));
+      c.appendChild(el("div","muted",t("certId")+": "+k.id+" · "+dOnly(k.issued_at)+(k.score!=null?" · "+k.score+"%":"")));
+      var row=el("div","files");
+      var a=el("a","btn",t("certPdf")); a.href=k.pdf; a.target="_blank"; a.rel="noopener"; row.appendChild(a);
+      var cb=btn(t("certCopy"),"btn ghost",function(){ copyText(k.verify, cb); }); row.appendChild(cb);
+      if (k.linkedin){ var li=el("a","btn ghost",t("certLinkedin")); li.href=k.linkedin; li.target="_blank"; li.rel="noopener"; row.appendChild(li); }
+      c.appendChild(row); return; }
+    var r=s.rules, steps=el("ol","steps");
+    var st=function(done, text){ steps.appendChild(el("li",done?"ok":null,(done?"✓ ":"")+text)); };
+    if (r.need_lessons) st(s.lessons_ok, t("certStepL").replace("{d}",Math.min(s.lessons_done,s.lessons_total)).replace("{k}",s.lessons_total));
+    if (r.quiz_on) st(s.passed, t("certStepQ").replace("{p}",r.pass_pct)+(s.best!=null && !s.passed?" · "+t("qBest").replace("{p}",s.best):""));
+    st(false, t("certStepC"));
+    c.appendChild(steps);
+    if (s.late) c.appendChild(el("p","muted",t("qLate").replace("{p}",s.late.pct)));
+    if (!s.lessons_ok){ c.appendChild(el("p","muted",t("certNeedL"))); return; }
+    if (r.quiz_on && !s.passed){
+      if (!s.quiz_ready){ c.appendChild(el("p","muted",t("qNotReady"))); return; }
+      c.appendChild(el("p","muted",certRules(r)));
+      if (s.open){ c.appendChild(btn(t("qContinue"),"btn",function(){ location.hash="q/"+slug; })); return; }
+      if (s.tries_left===0){ c.appendChild(el("p","warn",t("qNoTries"))); return; }
+      if (s.tries_left!=null) c.appendChild(el("div","muted",t("qTriesLeft").replace("{k}",s.tries_left)));
+      var sb=btn(t("qStart"),"btn",function(){ location.hash="q/"+slug; }); sb.style.marginTop="10px"; c.appendChild(sb); return; }
+    if (s.eligible) certNameForm(c, slug, s.suggest_name);
+  });
+}
+function certNameForm(c, slug, suggest){
+  var f=el("form"), lb=el("label",null,t("certName")); lb.htmlFor="certNm";
+  var inp=document.createElement("input"); inp.id="certNm"; inp.maxLength=60; inp.value=suggest||""; inp.autocomplete="name"; inp.required=true;
+  var help=el("div","muted",t("certNameHelp")); help.style.fontSize="13px";
+  var prev=el("div","certprev"); var upd=function(){ prev.textContent=inp.value.replace(/\s+/g," ").trim()||"…"; }; inp.oninput=upd; upd();
+  var ck=el("label","chk"), cbx=document.createElement("input"); cbx.type="checkbox"; ck.append(cbx, document.createTextNode(t("certConfirm")));
+  var go=el("button","btn",t("certGet")); go.style.marginTop="12px"; var m=el("div","msg");
+  var pl=el("div","muted",t("certPreview")); pl.style.marginTop="10px";
+  f.append(lb, inp, help, pl, prev, ck, go, m);
+  f.onsubmit=function(e){ e.preventDefault(); m.className="msg err"; m.textContent="";
+    if(!cbx.checked){ m.textContent=t("e_cert_confirm"); return; }
+    busy(f,true); api("/api/courses/"+slug+"/cert",{name:inp.value,confirm:true}).then(function(r){ busy(f,false);
+      if(!r._ok){ m.textContent=errText(r); return; } openCourse(slug); }); };
+  c.appendChild(f);
+}
+
+// quiz page (#q/slug)
+function openQuiz(slug){
+  cshow("cView"); qStop(); var v=$("cView"); v.textContent="";
+  api("/api/courses/"+slug+"/cert-status").then(function(s){
+    v.appendChild(btn(t("backCourse"),"back",function(){ location.hash="c/"+slug; }));
+    if(!s._ok){ v.appendChild(el("p","msg err",errText(s))); return; }
+    v.appendChild(el("div","label",t("qLabel")));
+    v.appendChild(el("h1",null,pick(s.course,"title")));
+    if (s.open) return quizRender(v, slug, s.open);
+    if (s.passed || s.cert){ v.appendChild(el("p","msg ok",t("qPassedAlready"))); v.appendChild(btn(t("certGoto"),"btn",function(){ location.hash="c/"+slug; })); return; }
+    if (s.late) v.appendChild(el("p","muted",t("qLate").replace("{p}",s.late.pct)));
+    var c=el("div","card"); v.appendChild(c);
+    c.appendChild(el("p",null,certRules(s.rules)));
+    var tips=el("ul"); tips.style.paddingLeft="20px"; [t("qTip1"), s.rules.time_min?t("qTipTime"):t("qTip2"), t("qTip3")].forEach(function(x){ tips.appendChild(el("li",null,x)); }); c.appendChild(tips);
+    var m=el("div","msg");
+    var sb=btn(t("qStartNow"),"btn",function(){ sb.disabled=true; api("/api/courses/"+slug+"/quiz/start",{}).then(function(r){ sb.disabled=false;
+      if(!r._ok){ m.className="msg err"; m.textContent=errText(r); return; } openQuiz(slug); }); });
+    var why = (!s.on||!s.rules.quiz_on) ? t("e_cert_off") : !s.enrolled ? t("e_locked") : !s.lessons_ok ? t("certNeedL") : !s.quiz_ready ? t("qNotReady") : s.tries_left===0 ? t("qNoTries") : "";
+    if (why){ sb.disabled=true; m.className="msg err"; m.textContent=why; }
+    else if (s.tries_left!=null) c.appendChild(el("div","muted",t("qTriesLeft").replace("{k}",s.tries_left)));
+    c.append(sb, m);
+  });
+}
+function quizRender(v, slug, a){
+  var key="ckl_qa_"+a.id, ans=[];
+  try{ ans=JSON.parse(ls.get(key)||"null")||[]; }catch(e){ ans=[]; }
+  a.questions.forEach(function(_,i){ if(!(ans[i]>=0)) ans[i] = (a.answers && a.answers[i]>=0) ? a.answers[i] : -1; });
+  ans=ans.slice(0,a.questions.length);
+  var skew=(a.now||Date.now())-Date.now();
+  var bar=el("div","qbar"), cnt=el("span"), tm=el("span","qtime"); bar.append(cnt, tm); v.appendChild(bar);
+  var count=function(){ var n=ans.filter(function(x){ return x>=0; }).length; cnt.textContent=t("qAnswered").replace("{a}",n).replace("{k}",a.questions.length); return n; };
+  var save=function(){ ls.set(key, JSON.stringify(ans)); if(quizSaveT) clearTimeout(quizSaveT);
+    quizSaveT=setTimeout(function(){ quizSaveT=null; api("/api/quiz/"+a.id+"/save",{answers:ans}); },1200); };
+  a.questions.forEach(function(q,i){
+    var qc=el("fieldset","card qq"); qc.appendChild(el("legend",null,(i+1)+". "+qText(q)));
+    q.opts.forEach(function(o,j){ var lab=el("label","qo"), r=document.createElement("input"); r.type="radio"; r.name="qq"+a.id+"_"+i; r.value=j; r.checked=ans[i]===j;
+      r.onchange=function(){ ans[i]=j; count(); save(); };
+      lab.append(r, el("span",null,qOpt(q,j))); qc.appendChild(lab); });
+    v.appendChild(qc); });
+  count();
+  var sending=false, m=el("div","msg");
+  var send=function(auto){ if(sending) return; var n=count();
+    if(!auto && n<a.questions.length && !confirm(t("qUnanswered").replace("{k}",a.questions.length-n))) return;
+    sending=true; sub.disabled=true; qStop();
+    api("/api/quiz/"+a.id+"/submit",{answers:ans}).then(function(r){ sending=false;
+      if(!r._ok){ sub.disabled=false; m.className="msg err"; m.textContent=errText(r); if(r.error==="quiz_closed") setTimeout(function(){ openQuiz(slug); },1500); return; }
+      ls.set(key,null); quizResult(v, slug, a, ans, r); }); };
+  var sub=btn(t("qSubmit"),"btn",function(){ send(false); }); sub.style.marginTop="16px"; v.append(sub, m);
+  if (a.timed){ var tick=function(){ var left=a.ends_at-(Date.now()+skew); tm.textContent="⏱ "+mmss(left); tm.classList.toggle("low", left<60e3);
+      if(left<=0){ tm.textContent=t("qTimeUp"); send(true); } };
+    tick(); quizTimer=setInterval(tick,1000); }
+}
+function quizResult(v, slug, a, ans, r){
+  v.textContent=""; window.scrollTo(0,0);
+  v.appendChild(btn(t("backCourse"),"back",function(){ location.hash="c/"+slug; }));
+  var c=el("div","card qres "+(r.passed?"pass":"fail")); v.appendChild(c);
+  c.appendChild(el("div","qscore",r.pct+"%"));
+  c.appendChild(el("p",null,t("qScore").replace("{s}",r.score).replace("{k}",r.total)));
+  c.appendChild(el("p",r.passed?"msg ok":"msg warn", r.passed?t("qPass"):t("qFail").replace("{p}",r.pass_pct)));
+  if (r.late) c.appendChild(el("p","muted",t("qLateNote")));
+  c.appendChild(btn(r.passed?t("certGoto"):t("backCourse"),"btn",function(){ location.hash="c/"+slug; }));
+  if (r.review){ v.appendChild(el("h2",null,t("qReview")));
+    a.questions.forEach(function(q,i){ var rv=r.review[i]; if(!rv) return; var good=ans[i]===rv.c;
+      var d=el("div","card qq"); d.appendChild(el("b",null,(i+1)+". "+qText(q)));
+      d.appendChild(el("div",good?"msg ok":"msg err",(good?"✓ ":"✗ ")+t("qYour")+": "+(ans[i]>=0?qOpt(q,ans[i]):"—")));
+      if(!good) d.appendChild(el("div","msg ok","✓ "+t("qRight")+": "+qOpt(q,rv.c)));
+      var ex=(lang==="ml"&&rv.e_ml)||rv.e; if(ex){ var e2=el("div","muted",ex); e2.style.marginTop="6px"; d.appendChild(e2); }
+      v.appendChild(d); }); }
+}
+
+// Manage → course: rules, question bank, certificates
+function parseErr(x){ return x && x.errors && x.errors.length ? "\n"+x.errors.map(function(e){ return t("caLine")+" "+e.line+": "+e.error; }).join("\n") : ""; }
+function certAdmin(v, id, admin){
+  var box=el("div"); v.appendChild(box);
+  var load=function(){ api("/api/staff/courses/"+id+"/quiz").then(function(j){ box.textContent=""; if(!j._ok) return box.appendChild(el("p","msg err",errText(j)));
+    box.appendChild(el("h2",null,"🎓 "+t("caTitle")));
+    if(!j.global_on) box.appendChild(el("p","warn",t("caGlobalOff")));
+    var cfg=j.cfg, f=el("form","card");
+    var chk=function(k,label){ var l=el("label","chk"), c=document.createElement("input"); c.type="checkbox"; c.checked=!!cfg[k]; c.disabled=!admin; c.setAttribute("data-k",k); l.append(c, document.createTextNode(label)); f.appendChild(l); };
+    chk("on",t("caOn")); chk("need_lessons",t("caNeedL")); chk("quiz_on",t("caQuiz")); chk("fresh_q",t("caFresh")); chk("review",t("caReview")); chk("show_score",t("caScore")); chk("skills_on",t("caSkillsOn"));
+    var row=el("div","row"); f.appendChild(row); var nums={};
+    [["q_count",t("caQn")],["pass_pct",t("caPass")],["per_day",t("caDay")],["time_min",t("caTime")]].forEach(function(x){ var w=el("div"); row.appendChild(w);
+      var inp=field(w,x[1],"ca_"+x[0],cfg[x[0]],{type:"number",disabled:!admin}); inp.min=j.limits[x[0]][0]; inp.max=j.limits[x[0]][1]; nums[x[0]]=inp; });
+    f.appendChild(el("div","muted",t("caHelp")));
+    var sk=field(f,t("caSkills"),"ca_skills",j.skills||"",{area:1,disabled:!admin}); sk.placeholder=T.en.caSkillsPh; sk.style.minHeight="200px";
+    f.appendChild(el("div","muted",t("caSkillsHelp")));
+    if (admin) f.appendChild(el("button","btn full",t("save")));
+    var fm=el("div","msg"); f.appendChild(fm);
+    f.onsubmit=function(e){ e.preventDefault(); var d={};
+      f.querySelectorAll("input[type=checkbox]").forEach(function(c){ d[c.getAttribute("data-k")]=c.checked?1:0; });
+      Object.keys(nums).forEach(function(k){ d[k]=Number(nums[k].value||0); }); d.skills=sk.value;
+      busy(f,true); api("/api/staff/courses/"+id+"/certcfg",d).then(function(r){ busy(f,false); fm.className="msg "+(r._ok?"ok":"err"); fm.textContent=r._ok?t("saved"):errText(r); if(r._ok) setTimeout(load,800); }); };
+    box.appendChild(f);
+    var sx=j.stats||{}; box.appendChild(el("p","muted",t("caStats").replace("{a}",sx.attempts||0).replace("{p}",sx.passed||0).replace("{c}",sx.certs||0)));
+    var act=j.items.filter(function(q){ return q.active; }).length;
+    box.appendChild(el("h3",null,t("caQs").replace("{a}",act).replace("{k}",j.items.length)));
+    if (act<j.min_q) box.appendChild(el("p","warn",t("caNeedQ").replace("{k}",j.min_q)));
+    else if (act<cfg.q_count) box.appendChild(el("p","muted",t("caFewQ").replace(/\{a\}/g,act).replace("{q}",cfg.q_count)));
+    else if (cfg.fresh_q && act<cfg.q_count*2) box.appendChild(el("p","muted",t("caPool").replace("{x}",cfg.q_count*2).replace("{a}",act)));
+    j.items.forEach(function(q,i){ var r=el("div","erow"), tt=el("div","tt"); tt.appendChild(el("span",null,(i+1)+". "+q.q));
+      var inf=[q.n+" "+t("caOpts")]; if(q.ml) inf.push("ML"); if(!q.active) inf.push(t("caOff")); tt.appendChild(el("div","muted",inf.join(" · "))); r.appendChild(tt);
+      if(!q.active) r.appendChild(el("span","tag",t("caOff")));
+      r.appendChild(btn(q.active?t("caDisable"):t("caEnable"),"ib",function(){ api("/api/staff/quiz/"+q.id,{active:!q.active}).then(function(x){ if(!x._ok) alert(errText(x)); load(); }); }));
+      r.appendChild(btn(t("edit"),"ib",function(){ if(r.nextSibling && r.nextSibling.className==="qedit") return;
+        var ed=el("div","qedit"), ta=document.createElement("textarea"), em=el("div","msg"); ta.value=q.text; ta.style.minHeight="180px"; em.style.whiteSpace="pre-line";
+        var s1=btn(t("save"),"btn sm",function(){ api("/api/staff/quiz/"+q.id,{text:ta.value}).then(function(x){ if(!x._ok){ em.className="msg err"; em.textContent=errText(x)+parseErr(x); return; } load(); }); });
+        var s2=btn(t("cancel"),"btn ghost sm",function(){ ed.remove(); }); s2.style.marginLeft="8px"; ed.append(ta,s1,s2,em); r.after(ed); }));
+      r.appendChild(btn(t("del"),"ib",function(){ if(!confirm(t("confirmDel"))) return; api("/api/staff/quiz/"+q.id,{delete:true}).then(load); }));
+      box.appendChild(r); });
+    var ib=el("div","card"); ib.style.marginTop="12px"; ib.appendChild(el("b",null,t("caImp")));
+    ib.appendChild(el("pre","fmt",t("caFmt")));
+    var ta=document.createElement("textarea"); ta.placeholder="Q: …"; ta.style.minHeight="160px"; ib.appendChild(ta);
+    var fi=document.createElement("input"); fi.type="file"; fi.accept=".txt,text/plain"; fi.id="caFileIn";
+    fi.onchange=function(){ var fl=fi.files[0]; if(fl) fl.text().then(function(x){ ta.value=x; }); };
+    var flb=el("label",null,t("caFile")); flb.htmlFor="caFileIn"; ib.append(flb, fi);
+    var rep=null; if(admin){ var rl=el("label","chk"); rep=document.createElement("input"); rep.type="checkbox"; rl.append(rep, document.createTextNode(t("caReplace"))); ib.appendChild(rl); }
+    var im=el("div","msg"); im.style.whiteSpace="pre-line";
+    var bc=btn(t("caCheck"),"btn ghost sm",function(){ api("/api/staff/courses/"+id+"/quiz/import",{text:ta.value,check:true}).then(function(x){
+      im.className="msg "+(x._ok&&!x.errors.length?"ok":"err"); im.textContent=x._ok?t("caFound").replace("{k}",x.found)+parseErr(x):errText(x); }); });
+    var bi=btn(t("caImpGo"),"btn sm",function(){ if(rep&&rep.checked&&!confirm(t("caReplaceQ"))) return; bi.disabled=true;
+      api("/api/staff/courses/"+id+"/quiz/import",{text:ta.value,replace:!!(rep&&rep.checked)}).then(function(x){ bi.disabled=false; im.className="msg "+(x._ok?"ok":"err");
+        if(!x._ok){ im.textContent=errText(x)+parseErr(x); return; } im.textContent=t("caImported").replace("{a}",x.added).replace("{u}",x.updated); setTimeout(load,1500); }); });
+    var ex=btn(t("caExport"),"btn ghost sm",function(){ var txt=j.items.map(function(q){ return q.text; }).join("\n\n")+"\n";
+      var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"})); a.download="quiz-course-"+id+".txt"; document.body.appendChild(a); a.click(); a.remove(); });
+    bi.style.marginLeft="8px"; ex.style.marginLeft="8px"; var br=el("div"); br.style.marginTop="10px"; br.append(bc,bi,ex); ib.append(br, im);
+    box.appendChild(ib);
+    if (admin) certList(box, id);
+  }); };
+  load();
+}
+function certList(box, id){
+  var w=el("div"); box.appendChild(w);
+  var load=function(){ api("/api/admin/courses/"+id+"/certs").then(function(j){ w.textContent=""; if(!j._ok) return;
+    w.appendChild(el("h3",null,t("caCerts")+" ("+j.items.length+")"));
+    var tbl=el("table"), hd=el("tr"); [t("name"),t("email"),t("certId"),t("caDate"),t("caScoreCol"),t("status"),""].forEach(function(x){ hd.appendChild(el("th",null,x)); }); tbl.appendChild(hd);
+    if(!j.items.length){ var tr0=el("tr"),c0=td(t("none")); c0.colSpan=7; c0.className="muted"; tr0.appendChild(c0); tbl.appendChild(tr0); }
+    j.items.forEach(function(k){ var tr=el("tr"), idc=el("td"), a=el("a",null,k.id); a.href=k.pdf; a.target="_blank"; a.rel="noopener"; idc.appendChild(a);
+      tr.append(td(k.name),td(k.email),idc,td(dOnly(k.issued_at)),td(k.score==null?"—":k.score+"%"));
+      var sc=el("td"); sc.appendChild(el("span","pill"+(k.status==="valid"?"":" blocked"),k.status==="valid"?t("caValid"):t("caRevoked"))); tr.appendChild(sc);
+      var ac=el("td");
+      ac.appendChild(btn(t("caRename"),"ib",function(){ var n=prompt(t("certName"),k.name); if(!n) return; api("/api/admin/certs/"+k.id,{name:n}).then(function(r){ if(!r._ok) alert(errText(r)); load(); }); }));
+      ac.appendChild(btn(k.status==="valid"?t("caRevoke"):t("caRestore"),"ib",function(){ var d={status:k.status==="valid"?"revoked":"valid"};
+        if(d.status==="revoked"){ var n=prompt(t("caRevokeQ"),""); if(n===null) return; d.note=n; } api("/api/admin/certs/"+k.id,d).then(load); }));
+      ac.appendChild(btn(t("del"),"ib",function(){ if(!confirm(t("caDelQ"))) return; api("/api/admin/certs/"+k.id,{delete:true}).then(load); }));
+      tr.appendChild(ac); tbl.appendChild(tr); });
+    var tw=el("div","tw"); tw.appendChild(tbl); w.appendChild(tw);
+    w.appendChild(el("h3",null,t("caTries")));
+    var t2=el("table"), h2=el("tr"); [t("email"),t("time"),t("caScoreCol"),""].forEach(function(x){ h2.appendChild(el("th",null,x)); }); t2.appendChild(h2);
+    if(!j.attempts.length){ var tr1=el("tr"),c1=td(t("none")); c1.colSpan=4; c1.className="muted"; tr1.appendChild(c1); t2.appendChild(tr1); }
+    j.attempts.forEach(function(x){ var tr=el("tr"); tr.append(td(x.email),td(fmt(x.started_at)),td(x.submitted_at?x.score+"/"+x.total+" ("+x.pct+"%)":t("caOpen")),td(x.submitted_at?(x.passed?"✓ "+t("caPassed"):"✗"):"…")); t2.appendChild(tr); });
+    var tw2=el("div","tw"); tw2.appendChild(t2); w.appendChild(tw2);
+    var rf=el("form","row"), re=document.createElement("input"), rb=el("button","btn sm",t("caReset")), rm=el("div","msg");
+    rf.style.marginTop="8px"; re.type="email"; re.required=true; re.placeholder=t("enrollEmail"); rb.style.flex="0"; rf.append(re,rb);
+    rf.onsubmit=function(e){ e.preventDefault(); api("/api/admin/quiz/reset",{email:re.value,course_id:id}).then(function(r){ rm.className="msg "+(r._ok?"ok":"err"); rm.textContent=r._ok?t("caResetDone").replace("{k}",r.removed):errText(r); }); };
+    var rh=el("div","muted",t("caResetHelp")); rh.style.marginTop="10px"; w.append(rh, rf, rm);
+  }); };
+  load();
+}
+$("certSample").onclick=function(){ var win=window.open("","_blank");
+  fetch(API+"/api/admin/cert-sample",{headers:{Authorization:"Bearer "+token}}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.blob(); })
+    .then(function(b){ var u=URL.createObjectURL(b); if(win) win.location=u; else location.href=u; }, function(){ if(win) win.close(); msg("setMsg", t("e_generic")); }); };
 
 // ---- start ----
 applyLang();
