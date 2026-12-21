@@ -117,6 +117,8 @@ fieldset.qq{margin:12px 0;min-width:0;display:block}.qq legend{float:left;width:
 .qres{text-align:center}.qscore{font:700 54px "Space Grotesk",Inter,sans-serif;color:var(--bright)}.qres.fail .qscore{color:var(--gold)}
 pre.fmt{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;background:#0d2257;padding:10px 12px;border-radius:10px;color:var(--muted)}
 .qedit{margin:4px 0 12px}
+.nocopy,.nocopy *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.qwarn{background:rgba(255,200,61,.12);border:1px solid rgba(255,200,61,.5);color:var(--gold);border-radius:10px;padding:10px 12px;margin:8px 0;font-weight:600}
 @media print{.cert .files{display:none}}
 </style>
 </head>
@@ -294,6 +296,22 @@ pre.fmt{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;backg
           <div><label for="s_cert_sign_title" data-t="csSignTitle">Title under the signature line</label><input id="s_cert_sign_title" maxlength="60"></div>
         </div>
         <label for="s_cert_footer" data-t="csFooter">Small print at the bottom</label><input id="s_cert_footer" maxlength="220">
+        <div class="card" id="sigBox" style="margin-top:12px">
+          <b data-t="sigTitle">Certificate signature</b>
+          <p class="muted" data-t="sigHelp">Sign on plain white paper and take a clear photo.</p>
+          <div class="row">
+            <div><label for="s_cert_sig_on" data-t="sigUse">Use the uploaded signature</label><select id="s_cert_sig_on"><option value="on">On</option><option value="off">Off</option></select></div>
+            <div><label for="sigFile" data-t="sigPick">Photo of the signature</label><input type="file" id="sigFile" accept="image/*"></div>
+          </div>
+          <div id="sigEdit" hidden>
+            <canvas id="sigCv" width="600" height="200" style="display:block;width:100%;max-width:480px;background:#fff;border-radius:10px;margin:10px 0"></canvas>
+            <label for="sigStr" data-t="sigStr">Clean-up strength</label><input type="range" id="sigStr" min="5" max="70" value="22" style="width:100%;max-width:480px">
+            <div style="margin-top:8px"><button class="btn sm" type="button" id="sigSave" data-t="sigSave">Save signature</button></div>
+          </div>
+          <div class="muted" id="sigState" style="margin-top:8px"></div>
+          <button class="btn ghost sm" type="button" id="sigDel" data-t="sigDel" style="margin-top:8px;display:none">Remove saved signature</button>
+          <div class="msg" id="sigMsg"></div>
+        </div>
         <button class="btn ghost sm" type="button" id="certSample" data-t="csPreview" style="margin-top:10px">Preview certificate (PDF)</button>
         <div class="row">
           <div><label for="s_code_minutes" data-t="setCode">Code valid (minutes)</label><input id="s_code_minutes" type="number"></div>
@@ -348,7 +366,7 @@ pre.fmt{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;backg
 
   <section id="vLoad"><p class="muted">Loading…</p></section>
 </main>
-<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.21</span></div></footer>
+<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.23</span></div></footer>
 
 <script>
 (function(){
@@ -414,6 +432,13 @@ Object.assign(T.en,{certTitle:"Course certificate",certReady:"Your certificate i
  caTries:"Recent quiz tries",caOpen:"in progress",caPassed:"passed",caReset:"Give fresh tries today",caResetHelp:"Removes this student's failed tries of today for this course, so they can try again.",caResetDone:"Done ✓ ({k} tries removed)",
  certSet:"Course certificates",certSetHelp:"Master switches. Each course also needs its own rules: Manage → course → Final quiz & certificate. Text printed on the PDF must be in English letters.",csOn:"Certificates & final quiz",csEmail:"Email the certificate to the student",csVerify:"Public verify page",csPdfPub:"PDF link on the verify page",csLinkedin:"\"Add to LinkedIn\" button",
  csPrefix:"Certificate ID prefix",csIssuer:"Issued by",csLine:"Line under the student's name",csSignName:"Name above the signature line (optional)",csSignTitle:"Title under the signature line (optional)",csFooter:"Small print at the bottom",csPreview:"Preview certificate (PDF)",csQr:"QR code on the certificate (opens the verify page)",
+ caNoCopy:"Block copying and right-click on the quiz page",caTabWarn:"Warn the student and record it when they leave the quiz page (another tab or app)",caTabLimit:"Auto-submit after leaving the page more than this many times (0 = never)",caLeftCol:"Left page",
+ qTipGuard:"Copying is turned off, and leaving this page (another tab or app) is recorded.",qTipCopy:"Copying is turned off on this page.",qTipTab:"Leaving this page (another tab or app) is recorded.",qTipAuto:"If you leave the page more than {x} times, the quiz submits by itself.",
+ qLeft:"You left the quiz page {x} time(s). This is recorded.",qLeftMax:"Limit: {x}.",qAutoTab:"You left the quiz page too many times, so the quiz was submitted.",
+ sigTitle:"Certificate signature",sigHelp:"Sign on plain white paper with a dark pen and take a clear photo in good light. The paper is removed here on your device; only the ink is saved. Don't use the signature you use for banks or legal papers: anyone can copy it from a certificate PDF.",
+ sigUse:"Use the uploaded signature",sigPick:"Photo of the signature",sigStr:"Clean-up strength (move right if paper marks show, left if the ink looks broken)",sigSave:"Save signature",sigDel:"Remove saved signature",
+ sigNone:"No signature saved. Certificates show the typed name from \"Name above the signature line\".",sigHas:"Signature saved ({d}). With an image, the typed name is printed under the line instead.",
+ sigNoInk:"No ink found. Try a clearer photo or move the slider left.",sigSaved:"Signature saved ✓ Use Preview certificate to check it.",sigRemoved:"Signature removed.",sigDelQ:"Remove the saved signature from certificates?",sigOld:"This browser can't prepare the image. Please use an up-to-date Chrome, Edge or Safari.",
  caFresh:"Avoid repeating questions from the student's earlier tries",caSkillsOn:"Add a \"Skills covered\" page to the certificate and verify page",caSkills:"Skills covered (one per line, English letters, max 16 lines)",
  caSkillsHelp:"Printed on page 2 of the certificate and shown on the verify page. Each certificate keeps the list it was issued with. Write what the course covered; don't claim a skill the course didn't test.",
  caSkillsPh:"14 lessons (about 3.5 hours) with hands-on Cisco Packet Tracer labs\nIPv4 and MAC addresses, subnet masks and private IP ranges\n…",caPool:"For tries without repeats, keep at least {x} active questions (now {a}). Later tries reuse the oldest ones."});
@@ -435,6 +460,13 @@ Object.assign(T.ml,{certTitle:"Course certificate",certReady:"നിങ്ങള
  caTries:"അടുത്തിടെയുള്ള quiz ശ്രമങ്ങൾ",caOpen:"നടക്കുന്നു",caPassed:"pass",caReset:"ഇന്ന് പുതിയ ശ്രമങ്ങൾ കൊടുക്കൂ",caResetHelp:"ഈ course-ൽ ഈ student-ന്റെ ഇന്നത്തെ fail ആയ ശ്രമങ്ങൾ നീക്കും, വീണ്ടും ശ്രമിക്കാം.",caResetDone:"കഴിഞ്ഞു ✓ ({k} ശ്രമങ്ങൾ നീക്കി)",
  certSet:"Course certificates",certSetHelp:"Master switches. ഓരോ course-നും സ്വന്തം rules വേണം: Manage → course → Final quiz & certificate. PDF-ൽ print ചെയ്യുന്ന text English അക്ഷരങ്ങളിൽ വേണം.",csOn:"Certificates & final quiz",csEmail:"Certificate student-ന് email ചെയ്യൂ",csVerify:"Public verify page",csPdfPub:"Verify page-ൽ PDF link",csLinkedin:"\"LinkedIn-ൽ ചേർക്കൂ\" button",
  csPrefix:"Certificate ID prefix",csIssuer:"Issue ചെയ്യുന്നത്",csLine:"Student-ന്റെ പേരിന് താഴെയുള്ള വരി",csSignName:"Signature line-ന് മുകളിലെ പേര് (optional)",csSignTitle:"Signature line-ന് താഴെയുള്ള title (optional)",csFooter:"താഴെയുള്ള ചെറിയ text",csPreview:"Certificate preview (PDF)",csQr:"Certificate-ൽ QR code (verify page തുറക്കും)",
+ caNoCopy:"Quiz page-ൽ copy-യും right-click-ഉം തടയൂ",caTabWarn:"Student quiz page വിട്ട് പോയാൽ (വേറെ tab/app) warning കാണിച്ച് record ചെയ്യൂ",caTabLimit:"ഇത്രയിൽ കൂടുതൽ തവണ page വിട്ടാൽ auto-submit (0 = ഒരിക്കലും ഇല്ല)",caLeftCol:"Page വിട്ടത്",
+ qTipGuard:"Copy ചെയ്യാൻ പറ്റില്ല, ഈ page വിട്ട് പോയാൽ (വേറെ tab/app) record ചെയ്യും.",qTipCopy:"ഈ page-ൽ copy ചെയ്യാൻ പറ്റില്ല.",qTipTab:"ഈ page വിട്ട് പോയാൽ (വേറെ tab/app) record ചെയ്യും.",qTipAuto:"{x} തവണയിൽ കൂടുതൽ page വിട്ടാൽ quiz തനിയെ submit ആകും.",
+ qLeft:"നിങ്ങൾ quiz page {x} തവണ വിട്ടുപോയി. ഇത് record ചെയ്യുന്നുണ്ട്.",qLeftMax:"പരിധി: {x}.",qAutoTab:"Quiz page ഒരുപാട് തവണ വിട്ടുപോയതുകൊണ്ട് quiz submit ചെയ്തു.",
+ sigTitle:"Certificate signature",sigHelp:"വെള്ള paper-ൽ dark pen കൊണ്ട് ഒപ്പിട്ട് നല്ല വെളിച്ചത്തിൽ clear photo എടുക്കൂ. Paper ഭാഗം നിങ്ങളുടെ device-ൽ തന്നെ നീക്കും; ink മാത്രം save ആകും. Bank-ലോ legal papers-ലോ ഇടുന്ന ഒപ്പ് ഉപയോഗിക്കരുത്: certificate PDF-ൽ നിന്ന് ആർക്കും copy ചെയ്യാം.",
+ sigUse:"Upload ചെയ്ത ഒപ്പ് ഉപയോഗിക്കൂ",sigPick:"ഒപ്പിന്റെ photo",sigStr:"Clean-up strength (paper പാടുകൾ കാണുന്നെങ്കിൽ വലത്തോട്ട്, ink മുറിഞ്ഞ് കാണുന്നെങ്കിൽ ഇടത്തോട്ട്)",sigSave:"ഒപ്പ് save ചെയ്യൂ",sigDel:"Save ചെയ്ത ഒപ്പ് നീക്കൂ",
+ sigNone:"ഒപ്പ് save ചെയ്തിട്ടില്ല. Certificates-ൽ \"Name above the signature line\"-ലെ typed name വരും.",sigHas:"ഒപ്പ് save ചെയ്തു ({d}). Image ഉള്ളപ്പോൾ typed name line-ന് താഴെ വരും.",
+ sigNoInk:"Ink കണ്ടില്ല. കൂടുതൽ clear photo ഉപയോഗിക്കൂ, അല്ലെങ്കിൽ slider ഇടത്തോട്ട് നീക്കൂ.",sigSaved:"ഒപ്പ് save ചെയ്തു ✓ Preview certificate വഴി check ചെയ്യൂ.",sigRemoved:"ഒപ്പ് നീക്കി.",sigDelQ:"Save ചെയ്ത ഒപ്പ് certificates-ൽ നിന്ന് നീക്കട്ടേ?",sigOld:"ഈ browser-ന് image തയ്യാറാക്കാൻ പറ്റില്ല. പുതിയ Chrome, Edge അല്ലെങ്കിൽ Safari ഉപയോഗിക്കൂ.",
  caFresh:"Student-ന്റെ മുൻ ശ്രമങ്ങളിലെ ചോദ്യങ്ങൾ ആവർത്തിക്കാതിരിക്കുക",caSkillsOn:"Certificate-ലും verify page-ലും \"Skills covered\" page ചേർക്കൂ",caSkills:"Skills covered (ഓരോ വരിയിൽ ഒന്ന്, English അക്ഷരങ്ങൾ, പരമാവധി 16 വരി)",
  caSkillsHelp:"Certificate-ന്റെ രണ്ടാം page-ലും verify page-ലും കാണിക്കും. ഓരോ certificate-ഉം issue ചെയ്ത സമയത്തെ list സൂക്ഷിക്കും. Course-ൽ ഉള്ളത് മാത്രം എഴുതൂ; course test ചെയ്യാത്ത skill claim ചെയ്യരുത്.",
  caSkillsPh:"14 lessons (about 3.5 hours) with hands-on Cisco Packet Tracer labs\nIPv4 and MAC addresses, subnet masks and private IP ranges\n…",caPool:"ആവർത്തനം ഇല്ലാത്ത ശ്രമങ്ങൾക്ക് കുറഞ്ഞത് {x} active ചോദ്യങ്ങൾ വേണം (ഇപ്പോൾ {a}). പിന്നീടുള്ള ശ്രമങ്ങളിൽ ഏറ്റവും പഴയവ വീണ്ടും വരും."});
@@ -592,8 +624,9 @@ function loadAudit(reset){
 }
 $("aMore").onclick = function(){ aPage++; loadAudit(false); };
 
-var SKEYS = ["cert_qr_on","cert_on","cert_email_on","cert_verify_on","cert_pdf_public","cert_linkedin_on","cert_prefix","cert_issuer","cert_line","cert_sign_name","cert_sign_title","cert_footer","web_new_on","web_instant_on","inv_on","inv_prefix","inv_sac","inv_name","inv_gstin","inv_addr","inv_email","inv_phone","google_on","google_client_id","app_name","logo_url","trainer_edit","max_file_mb","storage_warn_gb","whatsapp","max_devices","watermark_on","pdf_wm_on","dl_per_day","link_hours","pay_on","whatsapp_on","import_on","notes_on","ai_name","ai_on","ai_provider","ai_model","ai_cf_model","ai_fallback","ai_daily_total","ai_student_on","ai_lesson_only","ai_student_daily","ai_trainer_daily","signup","code_minutes","session_days","codes_per_hour","ip_per_hour","audit_days"];
+var SKEYS = ["cert_sig_on","cert_qr_on","cert_on","cert_email_on","cert_verify_on","cert_pdf_public","cert_linkedin_on","cert_prefix","cert_issuer","cert_line","cert_sign_name","cert_sign_title","cert_footer","web_new_on","web_instant_on","inv_on","inv_prefix","inv_sac","inv_name","inv_gstin","inv_addr","inv_email","inv_phone","google_on","google_client_id","app_name","logo_url","trainer_edit","max_file_mb","storage_warn_gb","whatsapp","max_devices","watermark_on","pdf_wm_on","dl_per_day","link_hours","pay_on","whatsapp_on","import_on","notes_on","ai_name","ai_on","ai_provider","ai_model","ai_cf_model","ai_fallback","ai_daily_total","ai_student_on","ai_lesson_only","ai_student_daily","ai_trainer_daily","signup","code_minutes","session_days","codes_per_hour","ip_per_hour","audit_days"];
 function loadSettings(){
+  sigStatus();
   api("/api/admin/settings").then(function(j){ if(!j._ok) return msg("setMsg", errText(j));
     SKEYS.forEach(function(k){ var el=$("s_"+k); el.value=j.settings[k]; if(j.limits[k]){ el.min=j.limits[k][0]; el.max=j.limits[k][1]; } }); });
 }
@@ -1154,7 +1187,7 @@ function prepPdf(file){
       return { file: new File([out], file.name, {type:"application/pdf"}), marks: marks };
     }); });
 }
-try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.21 · api "+m[0].replace("learn-",""); }); }catch(e){}
+try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.23 · api "+m[0].replace("learn-",""); }); }catch(e){}
 function putFile(lessonId, slot, file, onprog){
   var isPdf = (slot==="pdf"||slot==="pdf_ml");
   var ready = isPdf ? prepPdf(file).catch(function(){ return { file:file, marks:[] }; }) : Promise.resolve({ file:file, marks:[] });
@@ -1239,8 +1272,8 @@ function moduleImport(container, md, courseId){
 }
 
 // ---- final quiz + completion certificate (app 4.19) ----
-var quizTimer=null, quizSaveT=null;
-function qStop(){ if(quizTimer){ clearInterval(quizTimer); quizTimer=null; } if(quizSaveT){ clearTimeout(quizSaveT); quizSaveT=null; } }
+var quizTimer=null, quizSaveT=null, quizGuards=null;
+function qStop(){ if(quizGuards){ quizGuards(); quizGuards=null; } if(quizTimer){ clearInterval(quizTimer); quizTimer=null; } if(quizSaveT){ clearTimeout(quizSaveT); quizSaveT=null; } }
 function mmss(ms){ var s=Math.max(0,Math.ceil(ms/1000)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
 function copyText(txt, b){ var done=function(){ var o=b.textContent; b.textContent=t("copied"); setTimeout(function(){ b.textContent=o; },1600); };
   if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function(){ prompt(t("copyQ"),txt); }); else prompt(t("copyQ"),txt); }
@@ -1307,12 +1340,15 @@ function openQuiz(slug){
     if(!s._ok){ v.appendChild(el("p","msg err",errText(s))); return; }
     v.appendChild(el("div","label",t("qLabel")));
     v.appendChild(el("h1",null,pick(s.course,"title")));
-    if (s.open) return quizRender(v, slug, s.open);
+    if (s.open) return quizRender(v, slug, s.open, s.rules);
     if (s.passed || s.cert){ v.appendChild(el("p","msg ok",t("qPassedAlready"))); v.appendChild(btn(t("certGoto"),"btn",function(){ location.hash="c/"+slug; })); return; }
     if (s.late) v.appendChild(el("p","muted",t("qLate").replace("{p}",s.late.pct)));
     var c=el("div","card"); v.appendChild(c);
     c.appendChild(el("p",null,certRules(s.rules)));
-    var tips=el("ul"); tips.style.paddingLeft="20px"; [t("qTip1"), s.rules.time_min?t("qTipTime"):t("qTip2"), t("qTip3")].forEach(function(x){ tips.appendChild(el("li",null,x)); }); c.appendChild(tips);
+    var tl=[t("qTip1"), s.rules.time_min?t("qTipTime"):t("qTip2"), t("qTip3")];
+    if (s.rules.no_copy || s.rules.tab_warn) tl.push(t(s.rules.no_copy&&s.rules.tab_warn?"qTipGuard":s.rules.no_copy?"qTipCopy":"qTipTab"));
+    if (s.rules.tab_limit) tl.push(t("qTipAuto").replace("{x}",s.rules.tab_limit));
+    var tips=el("ul"); tips.style.paddingLeft="20px"; tl.forEach(function(x){ tips.appendChild(el("li",null,x)); }); c.appendChild(tips);
     var m=el("div","msg");
     var sb=btn(t("qStartNow"),"btn",function(){ sb.disabled=true; api("/api/courses/"+slug+"/quiz/start",{}).then(function(r){ sb.disabled=false;
       if(!r._ok){ m.className="msg err"; m.textContent=errText(r); return; } openQuiz(slug); }); });
@@ -1322,7 +1358,8 @@ function openQuiz(slug){
     c.append(sb, m);
   });
 }
-function quizRender(v, slug, a){
+function quizRender(v, slug, a, rules){
+  rules=rules||{};
   var key="ckl_qa_"+a.id, ans=[];
   try{ ans=JSON.parse(ls.get(key)||"null")||[]; }catch(e){ ans=[]; }
   a.questions.forEach(function(_,i){ if(!(ans[i]>=0)) ans[i] = (a.answers && a.answers[i]>=0) ? a.answers[i] : -1; });
@@ -1330,8 +1367,20 @@ function quizRender(v, slug, a){
   var skew=(a.now||Date.now())-Date.now();
   var bar=el("div","qbar"), cnt=el("span"), tm=el("span","qtime"); bar.append(cnt, tm); v.appendChild(bar);
   var count=function(){ var n=ans.filter(function(x){ return x>=0; }).length; cnt.textContent=t("qAnswered").replace("{a}",n).replace("{k}",a.questions.length); return n; };
+  var leaves=Math.max(a.leaves||0, Number(ls.get("ckl_ql_"+a.id))||0), warn=el("div","qwarn"); warn.style.display="none"; v.appendChild(warn);
+  var showWarn=function(){ if(!rules.tab_warn||!leaves) return; warn.style.display=""; warn.textContent="⚠ "+t("qLeft").replace("{x}",leaves)+(rules.tab_limit?" "+t("qLeftMax").replace("{x}",rules.tab_limit):""); };
   var save=function(){ ls.set(key, JSON.stringify(ans)); if(quizSaveT) clearTimeout(quizSaveT);
-    quizSaveT=setTimeout(function(){ quizSaveT=null; api("/api/quiz/"+a.id+"/save",{answers:ans}); },1200); };
+    quizSaveT=setTimeout(function(){ quizSaveT=null; api("/api/quiz/"+a.id+"/save",{answers:ans,leaves:leaves}); },1200); };
+  // copy block + "left the page" counter (both set per course by the admin)
+  var guards=[];
+  var on=function(tg,ev,fn){ tg.addEventListener(ev,fn); guards.push(function(){ tg.removeEventListener(ev,fn); }); };
+  if (rules.no_copy){ v.classList.add("nocopy"); guards.push(function(){ v.classList.remove("nocopy"); });
+    ["copy","cut","contextmenu","selectstart","dragstart"].forEach(function(ev){ on(document,ev,function(e){ if(v.contains(e.target)||e.type==="copy"||e.type==="cut") e.preventDefault(); }); }); }
+  if (rules.tab_warn){ on(document,"visibilitychange",function(){
+      if (document.visibilityState==="hidden"){ leaves++; ls.set("ckl_ql_"+a.id,String(leaves)); api("/api/quiz/"+a.id+"/save",{answers:ans,leaves:leaves}); }
+      else { showWarn(); if (rules.tab_limit && leaves>rules.tab_limit){ warn.textContent="⚠ "+t("qAutoTab"); send(true,true); } } }); }
+  quizGuards=function(){ guards.forEach(function(f){ f(); }); guards=[]; };
+  showWarn();
   a.questions.forEach(function(q,i){
     var qc=el("fieldset","card qq"); qc.appendChild(el("legend",null,(i+1)+". "+qText(q)));
     q.opts.forEach(function(o,j){ var lab=el("label","qo"), r=document.createElement("input"); r.type="radio"; r.name="qq"+a.id+"_"+i; r.value=j; r.checked=ans[i]===j;
@@ -1340,12 +1389,12 @@ function quizRender(v, slug, a){
     v.appendChild(qc); });
   count();
   var sending=false, m=el("div","msg");
-  var send=function(auto){ if(sending) return; var n=count();
+  var send=function(auto, byTab){ if(sending) return; var n=count();
     if(!auto && n<a.questions.length && !confirm(t("qUnanswered").replace("{k}",a.questions.length-n))) return;
     sending=true; sub.disabled=true; qStop();
-    api("/api/quiz/"+a.id+"/submit",{answers:ans}).then(function(r){ sending=false;
+    api("/api/quiz/"+a.id+"/submit",{answers:ans,leaves:leaves,auto_tab:!!byTab}).then(function(r){ sending=false;
       if(!r._ok){ sub.disabled=false; m.className="msg err"; m.textContent=errText(r); if(r.error==="quiz_closed") setTimeout(function(){ openQuiz(slug); },1500); return; }
-      ls.set(key,null); quizResult(v, slug, a, ans, r); }); };
+      ls.set(key,null); ls.set("ckl_ql_"+a.id,null); if(byTab) r.byTab=true; quizResult(v, slug, a, ans, r); }); };
   var sub=btn(t("qSubmit"),"btn",function(){ send(false); }); sub.style.marginTop="16px"; v.append(sub, m);
   if (a.timed){ var tick=function(){ var left=a.ends_at-(Date.now()+skew); tm.textContent="⏱ "+mmss(left); tm.classList.toggle("low", left<60e3);
       if(left<=0){ tm.textContent=t("qTimeUp"); send(true); } };
@@ -1359,6 +1408,7 @@ function quizResult(v, slug, a, ans, r){
   c.appendChild(el("p",null,t("qScore").replace("{s}",r.score).replace("{k}",r.total)));
   c.appendChild(el("p",r.passed?"msg ok":"msg warn", r.passed?t("qPass"):t("qFail").replace("{p}",r.pass_pct)));
   if (r.late) c.appendChild(el("p","muted",t("qLateNote")));
+  if (r.byTab) c.appendChild(el("p","muted",t("qAutoTab")));
   c.appendChild(btn(r.passed?t("certGoto"):t("backCourse"),"btn",function(){ location.hash="c/"+slug; }));
   if (r.review){ v.appendChild(el("h2",null,t("qReview")));
     a.questions.forEach(function(q,i){ var rv=r.review[i]; if(!rv) return; var good=ans[i]===rv.c;
@@ -1378,9 +1428,9 @@ function certAdmin(v, id, admin){
     if(!j.global_on) box.appendChild(el("p","warn",t("caGlobalOff")));
     var cfg=j.cfg, f=el("form","card");
     var chk=function(k,label){ var l=el("label","chk"), c=document.createElement("input"); c.type="checkbox"; c.checked=!!cfg[k]; c.disabled=!admin; c.setAttribute("data-k",k); l.append(c, document.createTextNode(label)); f.appendChild(l); };
-    chk("on",t("caOn")); chk("need_lessons",t("caNeedL")); chk("quiz_on",t("caQuiz")); chk("fresh_q",t("caFresh")); chk("review",t("caReview")); chk("show_score",t("caScore")); chk("skills_on",t("caSkillsOn"));
+    chk("on",t("caOn")); chk("need_lessons",t("caNeedL")); chk("quiz_on",t("caQuiz")); chk("fresh_q",t("caFresh")); chk("review",t("caReview")); chk("show_score",t("caScore")); chk("skills_on",t("caSkillsOn")); chk("no_copy",t("caNoCopy")); chk("tab_warn",t("caTabWarn"));
     var row=el("div","row"); f.appendChild(row); var nums={};
-    [["q_count",t("caQn")],["pass_pct",t("caPass")],["per_day",t("caDay")],["time_min",t("caTime")]].forEach(function(x){ var w=el("div"); row.appendChild(w);
+    [["q_count",t("caQn")],["pass_pct",t("caPass")],["per_day",t("caDay")],["time_min",t("caTime")],["tab_limit",t("caTabLimit")]].forEach(function(x){ var w=el("div"); row.appendChild(w);
       var inp=field(w,x[1],"ca_"+x[0],cfg[x[0]],{type:"number",disabled:!admin}); inp.min=j.limits[x[0]][0]; inp.max=j.limits[x[0]][1]; nums[x[0]]=inp; });
     f.appendChild(el("div","muted",t("caHelp")));
     var sk=field(f,t("caSkills"),"ca_skills",j.skills||"",{area:1,disabled:!admin}); sk.placeholder=T.en.caSkillsPh; sk.style.minHeight="200px";
@@ -1446,9 +1496,9 @@ function certList(box, id){
       tr.appendChild(ac); tbl.appendChild(tr); });
     var tw=el("div","tw"); tw.appendChild(tbl); w.appendChild(tw);
     w.appendChild(el("h3",null,t("caTries")));
-    var t2=el("table"), h2=el("tr"); [t("email"),t("time"),t("caScoreCol"),""].forEach(function(x){ h2.appendChild(el("th",null,x)); }); t2.appendChild(h2);
-    if(!j.attempts.length){ var tr1=el("tr"),c1=td(t("none")); c1.colSpan=4; c1.className="muted"; tr1.appendChild(c1); t2.appendChild(tr1); }
-    j.attempts.forEach(function(x){ var tr=el("tr"); tr.append(td(x.email),td(fmt(x.started_at)),td(x.submitted_at?x.score+"/"+x.total+" ("+x.pct+"%)":t("caOpen")),td(x.submitted_at?(x.passed?"✓ "+t("caPassed"):"✗"):"…")); t2.appendChild(tr); });
+    var t2=el("table"), h2=el("tr"); [t("email"),t("time"),t("caScoreCol"),"",t("caLeftCol")].forEach(function(x){ h2.appendChild(el("th",null,x)); }); t2.appendChild(h2);
+    if(!j.attempts.length){ var tr1=el("tr"),c1=td(t("none")); c1.colSpan=5; c1.className="muted"; tr1.appendChild(c1); t2.appendChild(tr1); }
+    j.attempts.forEach(function(x){ var tr=el("tr"); tr.append(td(x.email),td(fmt(x.started_at)),td(x.submitted_at?x.score+"/"+x.total+" ("+x.pct+"%)":t("caOpen")),td(x.submitted_at?(x.passed?"✓ "+t("caPassed"):"✗"):"…"),td(x.leaves?"⚠ "+x.leaves:"0")); t2.appendChild(tr); });
     var tw2=el("div","tw"); tw2.appendChild(t2); w.appendChild(tw2);
     var rf=el("form","row"), re=document.createElement("input"), rb=el("button","btn sm",t("caReset")), rm=el("div","msg");
     rf.style.marginTop="8px"; re.type="email"; re.required=true; re.placeholder=t("enrollEmail"); rb.style.flex="0"; rf.append(re,rb);
@@ -1460,6 +1510,56 @@ function certList(box, id){
 $("certSample").onclick=function(){ var win=window.open("","_blank");
   fetch(API+"/api/admin/cert-sample",{headers:{Authorization:"Bearer "+token}}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.blob(); })
     .then(function(b){ var u=URL.createObjectURL(b); if(win) win.location=u; else location.href=u; }, function(){ if(win) win.close(); msg("setMsg", t("e_generic")); }); };
+
+// ---- certificate signature: photo → ink only (background removed here in the browser) → saved to the Worker ----
+var sigImg=null, sigOut=null;
+function sigStatus(){ api("/api/admin/cert-signature").then(function(j){ if(!j._ok){ $("sigState").textContent=errText(j); return; }
+  $("sigState").textContent = j.has ? t("sigHas").replace("{d}",dOnly(j.updated)) : t("sigNone"); $("sigDel").style.display=j.has?"":"none"; }); }
+function sigProcess(img, cut){
+  var sc=Math.min(1,1400/Math.max(img.naturalWidth,img.naturalHeight)), W=Math.max(1,Math.round(img.naturalWidth*sc)), H=Math.max(1,Math.round(img.naturalHeight*sc));
+  var c=document.createElement("canvas"); c.width=W; c.height=H; var x=c.getContext("2d"); x.drawImage(img,0,0,W,H);
+  var d=x.getImageData(0,0,W,H).data, L=new Float32Array(W*H), i;
+  for(i=0;i<W*H;i++) L[i]=0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2];
+  // paper brightness around each point (brightest pixel in 24px blocks, blended), so shadows and uneven light don't turn grey
+  var B=24, bw=Math.ceil(W/B), bh=Math.ceil(H/B), bm=new Float32Array(bw*bh), y, xx;
+  for(y=0;y<H;y++) for(xx=0;xx<W;xx++){ var k=Math.floor(y/B)*bw+Math.floor(xx/B); if(L[y*W+xx]>bm[k]) bm[k]=L[y*W+xx]; }
+  var A=new Uint8Array(W*H), minx=W, miny=H, maxx=-1, maxy=-1;
+  for(y=0;y<H;y++){ var fy=Math.min(bh-1,Math.max(0,y/B-0.5)), y0=Math.floor(fy), y1=Math.min(bh-1,y0+1), ty=fy-y0;
+    for(xx=0;xx<W;xx++){ var fx=Math.min(bw-1,Math.max(0,xx/B-0.5)), x0=Math.floor(fx), x1=Math.min(bw-1,x0+1), tx=fx-x0;
+      var bgv=(bm[y0*bw+x0]*(1-tx)+bm[y0*bw+x1]*tx)*(1-ty)+(bm[y1*bw+x0]*(1-tx)+bm[y1*bw+x1]*tx)*ty;
+      var v=Math.round(Math.max(0,Math.min(1,(bgv-L[y*W+xx]-cut)/40))*255); A[y*W+xx]=v;
+      if(v>90){ if(xx<minx)minx=xx; if(xx>maxx)maxx=xx; if(y<miny)miny=y; if(y>maxy)maxy=y; } } }
+  if(maxx<0) return null;
+  var pad=8; minx=Math.max(0,minx-pad); miny=Math.max(0,miny-pad); maxx=Math.min(W-1,maxx+pad); maxy=Math.min(H-1,maxy+pad);
+  var cw=maxx-minx+1, ch=maxy-miny+1, c2=document.createElement("canvas"); c2.width=cw; c2.height=ch;
+  var x2=c2.getContext("2d"), im=x2.createImageData(cw,ch);
+  for(y=0;y<ch;y++) for(xx=0;xx<cw;xx++){ var o=(y*cw+xx)*4; im.data[o]=11; im.data[o+1]=31; im.data[o+2]=75; im.data[o+3]=A[(y+miny)*W+xx+minx]; }
+  x2.putImageData(im,0,0);
+  var s2=Math.min(1,600/cw,200/ch), ow=Math.max(20,Math.round(cw*s2)), oh=Math.max(10,Math.round(ch*s2));
+  var c3=document.createElement("canvas"); c3.width=ow; c3.height=oh; var x3=c3.getContext("2d"); x3.imageSmoothingQuality="high"; x3.drawImage(c2,0,0,ow,oh);
+  var dd=x3.getImageData(0,0,ow,oh).data, al=new Uint8Array(ow*oh); for(i=0;i<ow*oh;i++) al[i]=dd[i*4+3];
+  return {w:ow,h:oh,a:al,canvas:c3};
+}
+function sigDraw(){ var cv=$("sigCv"), x=cv.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,cv.width,cv.height);
+  sigOut=sigImg?sigProcess(sigImg,Number($("sigStr").value)):null;
+  if(!sigOut){ x.fillStyle="#a33"; x.font="16px sans-serif"; x.fillText(t("sigNoInk"),16,100); $("sigSave").disabled=true; return; }
+  var s=Math.min(1,(cv.width-40)/sigOut.w,(cv.height-50)/sigOut.h), w=sigOut.w*s, h=sigOut.h*s;
+  x.drawImage(sigOut.canvas,(cv.width-w)/2,cv.height-40-h,w,h);
+  x.strokeStyle="#0B1F4B"; x.lineWidth=1; x.beginPath(); x.moveTo(60,cv.height-38); x.lineTo(cv.width-60,cv.height-38); x.stroke();
+  $("sigSave").disabled=false; }
+function deflate64(u8){ var cs=new Blob([u8]).stream().pipeThrough(new CompressionStream("deflate"));
+  return new Response(cs).arrayBuffer().then(function(b){ var v=new Uint8Array(b), s=""; for(var i=0;i<v.length;i+=8192) s+=String.fromCharCode.apply(null,v.subarray(i,i+8192)); return btoa(s); }); }
+$("sigFile").onchange=function(){ var f=this.files[0]; $("sigMsg").textContent=""; if(!f) return;
+  if(typeof CompressionStream==="undefined"){ msg("sigMsg", t("sigOld")); return; }
+  var img=new Image(); img.onload=function(){ sigImg=img; $("sigEdit").hidden=false; sigDraw(); URL.revokeObjectURL(img.src); };
+  img.onerror=function(){ msg("sigMsg", t("e_generic")); }; img.src=URL.createObjectURL(f); };
+$("sigStr").oninput=function(){ if(sigImg) sigDraw(); };
+$("sigSave").onclick=function(){ if(!sigOut) return; var b=this; b.disabled=true;
+  var rgb=new Uint8Array(sigOut.w*sigOut.h*3); for(var i=0;i<rgb.length;i+=3){ rgb[i]=11; rgb[i+1]=31; rgb[i+2]=75; }
+  Promise.all([deflate64(rgb),deflate64(sigOut.a)]).then(function(z){ return api("/api/admin/cert-signature",{w:sigOut.w,h:sigOut.h,rgb:z[0],a:z[1]}); })
+    .then(function(r){ b.disabled=false; if(!r._ok){ msg("sigMsg", errText(r)); return; } msg("sigMsg", t("sigSaved"), true); $("sigEdit").hidden=true; $("sigFile").value=""; sigImg=null; sigStatus(); },
+      function(){ b.disabled=false; msg("sigMsg", t("e_generic")); }); };
+$("sigDel").onclick=function(){ if(!confirm(t("sigDelQ"))) return; api("/api/admin/cert-signature",{remove:true}).then(function(r){ msg("sigMsg", r._ok?t("sigRemoved"):errText(r), r._ok); sigStatus(); }); };
 
 // ---- start ----
 applyLang();
