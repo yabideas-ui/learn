@@ -283,6 +283,8 @@ pre.fmt{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;backg
           <div><label for="s_cert_email_on" data-t="csEmail">Email the certificate</label><select id="s_cert_email_on"><option value="on">On</option><option value="off">Off</option></select></div>
           <div><label for="s_cert_verify_on" data-t="csVerify">Public verify page</label><select id="s_cert_verify_on"><option value="on">On</option><option value="off">Off</option></select></div>
           <div><label for="s_cert_pdf_public" data-t="csPdfPub">PDF link on verify page</label><select id="s_cert_pdf_public"><option value="on">On</option><option value="off">Off</option></select></div>
+          <div><label for="s_cert_name_match" data-t="csNameMatch">Name must match the account</label><select id="s_cert_name_match"><option value="on">On</option><option value="off">Off</option></select></div>
+          <div><label for="s_cert_approval" data-t="csApproval">I approve each certificate</label><select id="s_cert_approval"><option value="on">On</option><option value="off">Off</option></select></div>
           <div><label for="s_cert_linkedin_on" data-t="csLinkedin">Add to LinkedIn</label><select id="s_cert_linkedin_on"><option value="on">On</option><option value="off">Off</option></select></div>
           <div><label for="s_cert_qr_on" data-t="csQr">QR code on the certificate</label><select id="s_cert_qr_on"><option value="on">On</option><option value="off">Off</option></select></div>
         </div>
@@ -371,7 +373,7 @@ pre.fmt{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;backg
 
   <section id="vLoad"><p class="muted">Loading…</p></section>
 </main>
-<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.24</span></div></footer>
+<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.25</span></div></footer>
 
 <script>
 (function(){
@@ -440,6 +442,10 @@ Object.assign(T.en,{certTitle:"Course certificate",certReady:"Your certificate i
  caNoCopy:"Block copying and right-click on the quiz page",caTabWarn:"Warn the student and record it when they leave the quiz page (another tab or app)",caTabLimit:"Auto-submit after leaving the page more than this many times (0 = never)",caLeftCol:"Left page",
  qTipGuard:"Copying is turned off, and leaving this page (another tab or app) is recorded.",qTipCopy:"Copying is turned off on this page.",qTipTab:"Leaving this page (another tab or app) is recorded.",qTipAuto:"If you leave the page more than {x} times, the quiz submits by itself.",
  qLeft:"You left the quiz page {x} time(s). This is recorded.",qLeftMax:"Limit: {x}.",qAutoTab:"You left the quiz page too many times, so the quiz was submitted.",
+ csNameMatch:"Name must match the student's account name",csApproval:"I approve each certificate before it is valid",certPending:"Your certificate is waiting for approval. You'll get an email when it's ready.",
+ certNameMatch:"It must match your account name ({x}); initials are fine, e.g. A Mathew.",certApprovalNote:"After you ask, we check it and email you when it's ready.",
+ e_cert_name_mismatch:"This name doesn't match your account name ({x}). Use the same name (initials are fine). For a different name, contact support@cyberkalari.com.",e_name_locked:"Your name can't be changed after a certificate is issued. Contact support@cyberkalari.com.",
+ caPending:"waiting",caApprove:"Approve",caApproveQ:"Approve the certificate for {x}? The student gets an email.",caReject:"Reject",caWaiting:"{x} certificate(s) waiting for your approval.",
  sigScale:"Signature size (%)",sigY:"Move up (+) / down (−), points",sigPosHelp:"Change these, press Save settings at the bottom, then use Preview certificate to check. Example: −10 brings the signature 10 points closer to the line.",
  sigTitle:"Certificate signature",sigHelp:"Sign on plain white paper with a dark pen and take a clear photo in good light. The paper is removed here on your device; only the ink is saved. Don't use the signature you use for banks or legal papers: anyone can copy it from a certificate PDF.",
  sigUse:"Use the uploaded signature",sigPick:"Photo of the signature",sigStr:"Clean-up strength (move right if paper marks show, left if the ink looks broken)",sigSave:"Save signature",sigDel:"Remove saved signature",
@@ -469,6 +475,10 @@ Object.assign(T.ml,{certTitle:"Course certificate",certReady:"നിങ്ങള
  caNoCopy:"Quiz page-ൽ copy-യും right-click-ഉം തടയൂ",caTabWarn:"Student quiz page വിട്ട് പോയാൽ (വേറെ tab/app) warning കാണിച്ച് record ചെയ്യൂ",caTabLimit:"ഇത്രയിൽ കൂടുതൽ തവണ page വിട്ടാൽ auto-submit (0 = ഒരിക്കലും ഇല്ല)",caLeftCol:"Page വിട്ടത്",
  qTipGuard:"Copy ചെയ്യാൻ പറ്റില്ല, ഈ page വിട്ട് പോയാൽ (വേറെ tab/app) record ചെയ്യും.",qTipCopy:"ഈ page-ൽ copy ചെയ്യാൻ പറ്റില്ല.",qTipTab:"ഈ page വിട്ട് പോയാൽ (വേറെ tab/app) record ചെയ്യും.",qTipAuto:"{x} തവണയിൽ കൂടുതൽ page വിട്ടാൽ quiz തനിയെ submit ആകും.",
  qLeft:"നിങ്ങൾ quiz page {x} തവണ വിട്ടുപോയി. ഇത് record ചെയ്യുന്നുണ്ട്.",qLeftMax:"പരിധി: {x}.",qAutoTab:"Quiz page ഒരുപാട് തവണ വിട്ടുപോയതുകൊണ്ട് quiz submit ചെയ്തു.",
+ csNameMatch:"പേര് student-ന്റെ account-ലെ പേരുമായി ചേരണം",csApproval:"ഓരോ certificate-ഉം ഞാൻ approve ചെയ്യണം",certPending:"നിങ്ങളുടെ certificate approval-ന് കാത്തിരിക്കുന്നു. തയ്യാറാകുമ്പോൾ email വരും.",
+ certNameMatch:"Account-ലെ പേരുമായി ({x}) ചേരണം; initials ഉപയോഗിക്കാം, ഉദാ: A Mathew.",certApprovalNote:"ആവശ്യപ്പെട്ട ശേഷം ഞങ്ങൾ check ചെയ്ത് തയ്യാറാകുമ്പോൾ email അയക്കും.",
+ e_cert_name_mismatch:"ഈ പേര് account-ലെ പേരുമായി ({x}) ചേരുന്നില്ല. അതേ പേര് ഉപയോഗിക്കൂ (initials ആകാം). വേറെ പേര് വേണമെങ്കിൽ support@cyberkalari.com-ൽ ബന്ധപ്പെടൂ.",e_name_locked:"Certificate issue ചെയ്ത ശേഷം പേര് മാറ്റാൻ പറ്റില്ല. support@cyberkalari.com-ൽ ബന്ധപ്പെടൂ.",
+ caPending:"കാത്തിരിക്കുന്നു",caApprove:"Approve",caApproveQ:"{x}-ന്റെ certificate approve ചെയ്യട്ടേ? Student-ന് email പോകും.",caReject:"Reject",caWaiting:"{x} certificate(s) നിങ്ങളുടെ approval-ന് കാത്തിരിക്കുന്നു.",
  sigScale:"ഒപ്പിന്റെ size (%)",sigY:"മുകളിലേക്ക് (+) / താഴേക്ക് (−), points",sigPosHelp:"ഇവ മാറ്റി താഴെയുള്ള Save settings അമർത്തൂ, എന്നിട്ട് Preview certificate വഴി നോക്കൂ. ഉദാ: −10 കൊടുത്താൽ ഒപ്പ് line-ലേക്ക് 10 points അടുത്ത് വരും.",
  sigTitle:"Certificate signature",sigHelp:"വെള്ള paper-ൽ dark pen കൊണ്ട് ഒപ്പിട്ട് നല്ല വെളിച്ചത്തിൽ clear photo എടുക്കൂ. Paper ഭാഗം നിങ്ങളുടെ device-ൽ തന്നെ നീക്കും; ink മാത്രം save ആകും. Bank-ലോ legal papers-ലോ ഇടുന്ന ഒപ്പ് ഉപയോഗിക്കരുത്: certificate PDF-ൽ നിന്ന് ആർക്കും copy ചെയ്യാം.",
  sigUse:"Upload ചെയ്ത ഒപ്പ് ഉപയോഗിക്കൂ",sigPick:"ഒപ്പിന്റെ photo",sigStr:"Clean-up strength (paper പാടുകൾ കാണുന്നെങ്കിൽ വലത്തോട്ട്, ink മുറിഞ്ഞ് കാണുന്നെങ്കിൽ ഇടത്തോട്ട്)",sigSave:"ഒപ്പ് save ചെയ്യൂ",sigDel:"Save ചെയ്ത ഒപ്പ് നീക്കൂ",
@@ -631,7 +641,7 @@ function loadAudit(reset){
 }
 $("aMore").onclick = function(){ aPage++; loadAudit(false); };
 
-var SKEYS = ["cert_sig_scale","cert_sig_y","cert_sig_on","cert_qr_on","cert_on","cert_email_on","cert_verify_on","cert_pdf_public","cert_linkedin_on","cert_prefix","cert_issuer","cert_line","cert_sign_name","cert_sign_title","cert_footer","web_new_on","web_instant_on","inv_on","inv_prefix","inv_sac","inv_name","inv_gstin","inv_addr","inv_email","inv_phone","google_on","google_client_id","app_name","logo_url","trainer_edit","max_file_mb","storage_warn_gb","whatsapp","max_devices","watermark_on","pdf_wm_on","dl_per_day","link_hours","pay_on","whatsapp_on","import_on","notes_on","ai_name","ai_on","ai_provider","ai_model","ai_cf_model","ai_fallback","ai_daily_total","ai_student_on","ai_lesson_only","ai_student_daily","ai_trainer_daily","signup","code_minutes","session_days","codes_per_hour","ip_per_hour","audit_days"];
+var SKEYS = ["cert_name_match","cert_approval","cert_sig_scale","cert_sig_y","cert_sig_on","cert_qr_on","cert_on","cert_email_on","cert_verify_on","cert_pdf_public","cert_linkedin_on","cert_prefix","cert_issuer","cert_line","cert_sign_name","cert_sign_title","cert_footer","web_new_on","web_instant_on","inv_on","inv_prefix","inv_sac","inv_name","inv_gstin","inv_addr","inv_email","inv_phone","google_on","google_client_id","app_name","logo_url","trainer_edit","max_file_mb","storage_warn_gb","whatsapp","max_devices","watermark_on","pdf_wm_on","dl_per_day","link_hours","pay_on","whatsapp_on","import_on","notes_on","ai_name","ai_on","ai_provider","ai_model","ai_cf_model","ai_fallback","ai_daily_total","ai_student_on","ai_lesson_only","ai_student_daily","ai_trainer_daily","signup","code_minutes","session_days","codes_per_hour","ip_per_hour","audit_days"];
 function loadSettings(){
   sigStatus();
   api("/api/admin/settings").then(function(j){ if(!j._ok) return msg("setMsg", errText(j));
@@ -1194,7 +1204,7 @@ function prepPdf(file){
       return { file: new File([out], file.name, {type:"application/pdf"}), marks: marks };
     }); });
 }
-try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.24 · api "+m[0].replace("learn-",""); }); }catch(e){}
+try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.25 · api "+m[0].replace("learn-",""); }); }catch(e){}
 function putFile(lessonId, slot, file, onprog){
   var isPdf = (slot==="pdf"||slot==="pdf_ml");
   var ready = isPdf ? prepPdf(file).catch(function(){ return { file:file, marks:[] }; }) : Promise.resolve({ file:file, marks:[] });
@@ -1296,6 +1306,7 @@ function certCard(box, slug){
     var c=el("div","card cert"); box.appendChild(c);
     c.appendChild(el("b",null,"🎓 "+t("certTitle")));
     if (s.cert){ var k=s.cert;
+      if (k.status==="pending"){ c.appendChild(el("p","msg ok",t("certPending"))); c.appendChild(el("div","muted",k.name)); return; }
       if (k.status!=="valid"){ c.appendChild(el("p","msg err",t("certRevoked"))); return; }
       c.appendChild(el("p",null,t("certReady")));
       c.appendChild(el("div","certprev",k.name));
@@ -1320,13 +1331,14 @@ function certCard(box, slug){
       if (s.tries_left===0){ c.appendChild(el("p","warn",t("qNoTries"))); return; }
       if (s.tries_left!=null) c.appendChild(el("div","muted",t("qTriesLeft").replace("{k}",s.tries_left)));
       var sb=btn(t("qStart"),"btn",function(){ location.hash="q/"+slug; }); sb.style.marginTop="10px"; c.appendChild(sb); return; }
-    if (s.eligible) certNameForm(c, slug, s.suggest_name);
+    if (s.eligible) certNameForm(c, slug, s.suggest_name, s);
   });
 }
-function certNameForm(c, slug, suggest){
+function certNameForm(c, slug, suggest, st){
+  st=st||{};
   var f=el("form"), lb=el("label",null,t("certName")); lb.htmlFor="certNm";
   var inp=document.createElement("input"); inp.id="certNm"; inp.maxLength=60; inp.value=suggest||""; inp.autocomplete="name"; inp.required=true;
-  var help=el("div","muted",t("certNameHelp")); help.style.fontSize="13px";
+  var help=el("div","muted",t("certNameHelp")+(st.name_match&&st.acct_name?" "+t("certNameMatch").replace("{x}",st.acct_name):"")+(st.approval?" "+t("certApprovalNote"):"")); help.style.fontSize="13px";
   var prev=el("div","certprev"); var upd=function(){ prev.textContent=inp.value.replace(/\s+/g," ").trim()||"…"; }; inp.oninput=upd; upd();
   var ck=el("label","chk"), cbx=document.createElement("input"); cbx.type="checkbox"; ck.append(cbx, document.createTextNode(t("certConfirm")));
   var go=el("button","btn",t("certGet")); go.style.marginTop="12px"; var m=el("div","msg");
@@ -1335,7 +1347,7 @@ function certNameForm(c, slug, suggest){
   f.onsubmit=function(e){ e.preventDefault(); m.className="msg err"; m.textContent="";
     if(!cbx.checked){ m.textContent=t("e_cert_confirm"); return; }
     busy(f,true); api("/api/courses/"+slug+"/cert",{name:inp.value,confirm:true}).then(function(r){ busy(f,false);
-      if(!r._ok){ m.textContent=errText(r); return; } openCourse(slug); }); };
+      if(!r._ok){ m.textContent=r.error==="cert_name_mismatch"?t("e_cert_name_mismatch").replace("{x}",r.account_name||"—"):errText(r); return; } openCourse(slug); }); };
   c.appendChild(f);
 }
 
@@ -1489,15 +1501,18 @@ function certAdmin(v, id, admin){
 function certList(box, id){
   var w=el("div"); box.appendChild(w);
   var load=function(){ api("/api/admin/courses/"+id+"/certs").then(function(j){ w.textContent=""; if(!j._ok) return;
+    var npend=j.items.filter(function(k){ return k.status==="pending"; }).length;
     w.appendChild(el("h3",null,t("caCerts")+" ("+j.items.length+")"));
+    if (npend) w.appendChild(el("p","warn",t("caWaiting").replace("{x}",npend)));
     var tbl=el("table"), hd=el("tr"); [t("name"),t("email"),t("certId"),t("caDate"),t("caScoreCol"),t("status"),""].forEach(function(x){ hd.appendChild(el("th",null,x)); }); tbl.appendChild(hd);
     if(!j.items.length){ var tr0=el("tr"),c0=td(t("none")); c0.colSpan=7; c0.className="muted"; tr0.appendChild(c0); tbl.appendChild(tr0); }
     j.items.forEach(function(k){ var tr=el("tr"), idc=el("td"), a=el("a",null,k.id); a.href=k.pdf; a.target="_blank"; a.rel="noopener"; idc.appendChild(a);
       tr.append(td(k.name),td(k.email),idc,td(dOnly(k.issued_at)),td(k.score==null?"—":k.score+"%"));
-      var sc=el("td"); sc.appendChild(el("span","pill"+(k.status==="valid"?"":" blocked"),k.status==="valid"?t("caValid"):t("caRevoked"))); tr.appendChild(sc);
+      var sc=el("td"); sc.appendChild(el("span","pill"+(k.status==="valid"?"":" blocked"),k.status==="valid"?t("caValid"):k.status==="pending"?t("caPending"):t("caRevoked"))); tr.appendChild(sc);
       var ac=el("td");
       ac.appendChild(btn(t("caRename"),"ib",function(){ var n=prompt(t("certName"),k.name); if(!n) return; api("/api/admin/certs/"+k.id,{name:n}).then(function(r){ if(!r._ok) alert(errText(r)); load(); }); }));
-      ac.appendChild(btn(k.status==="valid"?t("caRevoke"):t("caRestore"),"ib",function(){ var d={status:k.status==="valid"?"revoked":"valid"};
+      if (k.status==="pending") ac.appendChild(btn(t("caApprove"),"ib",function(){ if(!confirm(t("caApproveQ").replace("{x}",k.name))) return; api("/api/admin/certs/"+k.id,{status:"valid"}).then(function(r){ if(!r._ok) alert(errText(r)); load(); }); }));
+      ac.appendChild(btn(k.status==="valid"?t("caRevoke"):k.status==="pending"?t("caReject"):t("caRestore"),"ib",function(){ var d={status:k.status==="valid"||k.status==="pending"?"revoked":"valid"};
         if(d.status==="revoked"){ var n=prompt(t("caRevokeQ"),""); if(n===null) return; d.note=n; } api("/api/admin/certs/"+k.id,d).then(load); }));
       ac.appendChild(btn(t("del"),"ib",function(){ if(!confirm(t("caDelQ"))) return; api("/api/admin/certs/"+k.id,{delete:true}).then(load); }));
       tr.appendChild(ac); tbl.appendChild(tr); });
