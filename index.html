@@ -61,6 +61,7 @@ td select{padding:6px 8px;width:auto}
 .ccard{cursor:pointer;display:flex;flex-direction:column;gap:6px}
 .ccard:hover{border-color:var(--bright)}
 .ccard .tag{align-self:flex-start}
+.ccard .ccbtn{align-self:flex-start;margin-top:8px}
 .price{color:var(--gold);font-weight:700}
 .mod{margin:18px 0 6px;font-weight:700;color:var(--gold)}
 .les{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer;background:var(--card)}
@@ -374,7 +375,7 @@ pre.fmt{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;backg
 
   <section id="vLoad"><p class="muted">Loading…</p></section>
 </main>
-<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.26</span></div></footer>
+<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.27</span></div></footer>
 
 <script>
 (function(){
@@ -391,7 +392,7 @@ revTitle:"Quick revision",myNotes:"My notes",notePh:"Write your own notes for th
   aiBox:"{n} usage today",aiTest:"Test {n}",aiKeyOk:"Gemini key: added ✓",aiKeyNo:"Gemini key: missing (add GEMINI_API_KEY secret)",aiCfOk:"Cloudflare AI: added ✓",aiCfNo:"Cloudflare AI: not added (optional)",setNotes:"Student notes",setAi:"{n} (AI helper)",setAiProv:"AI provider",setAiModel:"Gemini model",setAiCf:"Cloudflare AI model",setAiFb:"If Gemini fails, try Cloudflare AI",setAiTotal:"{n} uses per day (all users, admin not counted)",setAiStu:"Students can use {n}",setAiStuN:"{n} per student per day",setAiTrN:"{n} per trainer per day",
   e_ai_off:"{n} is not available for your account.",e_ai_limit_user:"You have used today's {n} limit. Try again tomorrow.",e_ai_limit_total:"Today's {n} limit for everyone is used up. Try again tomorrow.",e_ai_failed:"{n} did not answer. Try again later.",e_ai_need_text:"Add lesson text first, {n} uses it.",e_notes_off:"Notes are turned off.",
 allCourses:"Courses",manageCourses:"Manage courses",newCourseName:"New course name",setTrainer:"Trainers can edit lessons",setMaxFile:"Max file size (MB)",setWarn:"Storage warning (GB)",setWa:"WhatsApp number (with country code)",tManage:"Manage",
-  lessons:"lessons",free:"Free",start:"Start course",cont:"Continue",enrolledL:"Enrolled",back:"← Back",backCourse:"← Back to course",preview:"Free preview",locked:"Locked",doneL:"Done",markDone:"Mark as done ✓",markUndo:"Done ✓ (undo)",prev:"← Previous",next:"Next →",pdfBtn:"Download notes (English PDF)",labBtn:"Download lab",joinPaid:"To join this course, message us on WhatsApp. We confirm your payment and unlock it for your email.",waBtn:"Message on WhatsApp",progressL:"done",noCourses:"No courses yet.",
+  lessons:"lessons",free:"Free",start:"Start course",openC:"Open course →",contC:"Continue →",cont:"Continue",enrolledL:"Enrolled",back:"← Back",backCourse:"← Back to course",preview:"Free preview",locked:"Locked",doneL:"Done",markDone:"Mark as done ✓",markUndo:"Done ✓ (undo)",prev:"← Previous",next:"Next →",pdfBtn:"Download notes (English PDF)",labBtn:"Download lab",joinPaid:"To join this course, message us on WhatsApp. We confirm your payment and unlock it for your email.",waBtn:"Message on WhatsApp",progressL:"done",noCourses:"No courses yet.",
   draft:"Draft",published:"Published",modules:"Modules",addModule:"Add module",moduleName:"Module name",addLesson:"Add lesson",lessonName:"Lesson name",edit:"Edit",del:"Delete",up:"↑",down:"↓",confirmDel:"Delete this? This cannot be undone.",
   cTitle:"Title (English)",cTitleMl:"Title (Malayalam, optional)",cSummary:"Short description (English)",cSummaryMl:"Short description (Malayalam, optional)",cSlug:"Link name (slug)",cAccess:"Access",cPrice:"Price (₹)",cStatus:"Status",accFree:"Free (anyone logged in)",accPaid:"Paid (admin unlocks)",
   lMinutes:"Minutes",lPreview:"Free preview (anyone logged in can open)",lBody:"Lesson text (English). Use **bold**, - bullets, links.",lBodyMl:"Lesson text (Malayalam, optional)",lYt:"YouTube link (optional)",lVideo:"Video file (MP4, from your reel)",lPdf:"Notes PDF (English)",lLab:"Lab file (.pkt / .zip)",upload:"Upload",remove:"Remove",uploading:"Uploading…",current:"Current: ",noneFile:"None",
@@ -409,7 +410,7 @@ revTitle:"Quick revision",myNotes:"എന്റെ notes",notePh:"ഈ lesson-ന
   aiBox:"ഇന്നത്തെ {n} ഉപയോഗം",aiTest:"{n} test ചെയ്യൂ",aiKeyOk:"Gemini key: ഉണ്ട് ✓",aiKeyNo:"Gemini key: ഇല്ല (GEMINI_API_KEY secret ചേർക്കൂ)",aiCfOk:"Cloudflare AI: ഉണ്ട് ✓",aiCfNo:"Cloudflare AI: ഇല്ല (optional)",setNotes:"Student notes",setAi:"{n} (AI helper)",setAiProv:"AI provider",setAiModel:"Gemini model",setAiCf:"Cloudflare AI model",setAiFb:"Gemini fail ആയാൽ Cloudflare AI ശ്രമിക്കൂ",setAiTotal:"ദിവസം ആകെ {n} uses (admin ഒഴികെ)",setAiStu:"Students-ന് {n} ഉപയോഗിക്കാം",setAiStuN:"ഒരു student-ന് ദിവസം {n}",setAiTrN:"ഒരു trainer-ന് ദിവസം {n}",
   e_ai_off:"നിങ്ങളുടെ account-ന് {n} ലഭ്യമല്ല.",e_ai_limit_user:"ഇന്നത്തെ {n} limit തീർന്നു. നാളെ ശ്രമിക്കൂ.",e_ai_limit_total:"ഇന്ന് എല്ലാവർക്കുമുള്ള {n} limit തീർന്നു. നാളെ ശ്രമിക്കൂ.",e_ai_failed:"{n} ഉത്തരം തന്നില്ല. പിന്നീട് ശ്രമിക്കൂ.",e_ai_need_text:"ആദ്യം lesson text ചേർക്കൂ, {n} അത് ഉപയോഗിക്കും.",e_notes_off:"Notes off ആണ്.",
 allCourses:"Courses",manageCourses:"Courses നിയന്ത്രിക്കുക",newCourseName:"പുതിയ course-ന്റെ പേര്",setTrainer:"Trainers-ന് lessons edit ചെയ്യാം",setMaxFile:"പരമാവധി file size (MB)",setWarn:"Storage warning (GB)",setWa:"WhatsApp നമ്പർ (country code-ഓടെ)",tManage:"Manage",
-  lessons:"lessons",free:"Free",start:"Course തുടങ്ങൂ",cont:"തുടരൂ",enrolledL:"ചേർന്നു",back:"← തിരികെ",backCourse:"← Course-ലേക്ക്",preview:"Free preview",locked:"Locked",doneL:"കഴിഞ്ഞു",markDone:"കഴിഞ്ഞു എന്ന് mark ചെയ്യൂ ✓",markUndo:"കഴിഞ്ഞു ✓ (മാറ്റാം)",prev:"← മുമ്പത്തേത്",next:"അടുത്തത് →",pdfBtn:"Notes download (English PDF)",labBtn:"Lab download",joinPaid:"ഈ course-ൽ ചേരാൻ WhatsApp-ൽ message ചെയ്യൂ. Payment ഉറപ്പാക്കിയ ശേഷം നിങ്ങളുടെ email-ന് course unlock ചെയ്യും.",waBtn:"WhatsApp-ൽ message",progressL:"കഴിഞ്ഞു",noCourses:"ഇതുവരെ courses ഇല്ല.",
+  lessons:"lessons",free:"Free",start:"Course തുടങ്ങൂ",openC:"Course തുറക്കൂ →",contC:"തുടരൂ →",cont:"തുടരൂ",enrolledL:"ചേർന്നു",back:"← തിരികെ",backCourse:"← Course-ലേക്ക്",preview:"Free preview",locked:"Locked",doneL:"കഴിഞ്ഞു",markDone:"കഴിഞ്ഞു എന്ന് mark ചെയ്യൂ ✓",markUndo:"കഴിഞ്ഞു ✓ (മാറ്റാം)",prev:"← മുമ്പത്തേത്",next:"അടുത്തത് →",pdfBtn:"Notes download (English PDF)",labBtn:"Lab download",joinPaid:"ഈ course-ൽ ചേരാൻ WhatsApp-ൽ message ചെയ്യൂ. Payment ഉറപ്പാക്കിയ ശേഷം നിങ്ങളുടെ email-ന് course unlock ചെയ്യും.",waBtn:"WhatsApp-ൽ message",progressL:"കഴിഞ്ഞു",noCourses:"ഇതുവരെ courses ഇല്ല.",
   draft:"Draft",published:"Published",modules:"Modules",addModule:"Module ചേർക്കൂ",moduleName:"Module-ന്റെ പേര്",addLesson:"Lesson ചേർക്കൂ",lessonName:"Lesson-ന്റെ പേര്",edit:"Edit",del:"Delete",up:"↑",down:"↓",confirmDel:"Delete ചെയ്യട്ടേ? തിരിച്ചെടുക്കാൻ പറ്റില്ല.",
   cTitle:"പേര് (English)",cTitleMl:"പേര് (മലയാളം, optional)",cSummary:"ചെറിയ വിവരണം (English)",cSummaryMl:"ചെറിയ വിവരണം (മലയാളം, optional)",cSlug:"Link പേര് (slug)",cAccess:"Access",cPrice:"വില (₹)",cStatus:"Status",accFree:"Free (login ചെയ്ത എല്ലാവർക്കും)",accPaid:"Paid (admin unlock ചെയ്യും)",
   lMinutes:"മിനിറ്റ്",lPreview:"Free preview (login ചെയ്ത ആർക്കും തുറക്കാം)",lBody:"Lesson text (English). **bold**, - bullets, links ഉപയോഗിക്കാം.",lBodyMl:"Lesson text (മലയാളം, optional)",lYt:"YouTube link (optional)",lVideo:"Video file (MP4, reel)",lPdf:"Notes PDF (English)",lLab:"Lab file (.pkt / .zip)",upload:"Upload",remove:"നീക്കം ചെയ്യൂ",uploading:"Upload ആകുന്നു…",current:"ഇപ്പോൾ: ",noneFile:"ഒന്നുമില്ല",
@@ -720,6 +721,7 @@ function listCourses(){
         if (c.access==="free") d.appendChild(el("div","price",t("free")));
         else { d.appendChild(priceNode(c, c.access_days!=null?" · "+accLabel(c.access_days):"")); if (c.offer) d.appendChild(el("div","muted",offerLine(c.offer))); } }
       d.appendChild(el("div","muted",c.lessons+" "+t("lessons")));
+      var go=el("span","btn ccbtn", c.enrolled ? (c.done ? t("contC") : t("start")) : t("openC")); go.setAttribute("aria-hidden","true"); d.appendChild(go);
       box.appendChild(d);
     });
   });
@@ -1210,7 +1212,7 @@ function prepPdf(file){
       return { file: new File([out], file.name, {type:"application/pdf"}), marks: marks };
     }); });
 }
-try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.26 · api "+m[0].replace("learn-",""); }); }catch(e){}
+try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.27 · api "+m[0].replace("learn-",""); }); }catch(e){}
 function putFile(lessonId, slot, file, onprog){
   var isPdf = (slot==="pdf"||slot==="pdf_ml");
   var ready = isPdf ? prepPdf(file).catch(function(){ return { file:file, marks:[] }; }) : Promise.resolve({ file:file, marks:[] });
