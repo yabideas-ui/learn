@@ -117,6 +117,7 @@ fieldset.qq{margin:12px 0;min-width:0;display:block}.qq legend{float:left;width:
 .qres{text-align:center}.qscore{font:700 54px "Space Grotesk",Inter,sans-serif;color:var(--bright)}.qres.fail .qscore{color:var(--gold)}
 pre.fmt{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;background:#0d2257;padding:10px 12px;border-radius:10px;color:var(--muted)}
 .qedit{margin:4px 0 12px}
+.langnote{margin:4px 0 14px;padding:10px 14px;border-radius:12px;background:rgba(255,200,61,.08);border:1px solid rgba(255,200,61,.4);color:var(--text,#fff)}.langnote b{color:var(--gold)}
 .nocopy,.nocopy *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .qwarn{background:rgba(255,200,61,.12);border:1px solid rgba(255,200,61,.5);color:var(--gold);border-radius:10px;padding:10px 12px;margin:8px 0;font-weight:600}
 @media print{.cert .files{display:none}}
@@ -373,7 +374,7 @@ pre.fmt{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;backg
 
   <section id="vLoad"><p class="muted">Loading…</p></section>
 </main>
-<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.25</span></div></footer>
+<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.26</span></div></footer>
 
 <script>
 (function(){
@@ -446,6 +447,7 @@ Object.assign(T.en,{certTitle:"Course certificate",certReady:"Your certificate i
  certNameMatch:"It must match your account name ({x}); initials are fine, e.g. A Mathew.",certApprovalNote:"After you ask, we check it and email you when it's ready.",
  e_cert_name_mismatch:"This name doesn't match your account name ({x}). Use the same name (initials are fine). For a different name, contact support@cyberkalari.com.",e_name_locked:"Your name can't be changed after a certificate is issued. Contact support@cyberkalari.com.",
  caPending:"waiting",caApprove:"Approve",caApproveQ:"Approve the certificate for {x}? The student gets an email.",caReject:"Reject",caWaiting:"{x} certificate(s) waiting for your approval.",
+ langL:"Language",cLang:"Language line (English)",cLangMl:"Language line (Malayalam)",cLangHelp:"Shown on the course page before anyone buys, so people know the video language. Leave empty to hide.",
  sigScale:"Signature size (%)",sigY:"Move up (+) / down (−), points",sigPosHelp:"Change these, press Save settings at the bottom, then use Preview certificate to check. Example: −10 brings the signature 10 points closer to the line.",
  sigTitle:"Certificate signature",sigHelp:"Sign on plain white paper with a dark pen and take a clear photo in good light. The paper is removed here on your device; only the ink is saved. Don't use the signature you use for banks or legal papers: anyone can copy it from a certificate PDF.",
  sigUse:"Use the uploaded signature",sigPick:"Photo of the signature",sigStr:"Clean-up strength (move right if paper marks show, left if the ink looks broken)",sigSave:"Save signature",sigDel:"Remove saved signature",
@@ -479,6 +481,7 @@ Object.assign(T.ml,{certTitle:"Course certificate",certReady:"നിങ്ങള
  certNameMatch:"Account-ലെ പേരുമായി ({x}) ചേരണം; initials ഉപയോഗിക്കാം, ഉദാ: A Mathew.",certApprovalNote:"ആവശ്യപ്പെട്ട ശേഷം ഞങ്ങൾ check ചെയ്ത് തയ്യാറാകുമ്പോൾ email അയക്കും.",
  e_cert_name_mismatch:"ഈ പേര് account-ലെ പേരുമായി ({x}) ചേരുന്നില്ല. അതേ പേര് ഉപയോഗിക്കൂ (initials ആകാം). വേറെ പേര് വേണമെങ്കിൽ support@cyberkalari.com-ൽ ബന്ധപ്പെടൂ.",e_name_locked:"Certificate issue ചെയ്ത ശേഷം പേര് മാറ്റാൻ പറ്റില്ല. support@cyberkalari.com-ൽ ബന്ധപ്പെടൂ.",
  caPending:"കാത്തിരിക്കുന്നു",caApprove:"Approve",caApproveQ:"{x}-ന്റെ certificate approve ചെയ്യട്ടേ? Student-ന് email പോകും.",caReject:"Reject",caWaiting:"{x} certificate(s) നിങ്ങളുടെ approval-ന് കാത്തിരിക്കുന്നു.",
+ langL:"ഭാഷ",cLang:"Language line (English)",cLangMl:"Language line (മലയാളം)",cLangHelp:"വാങ്ങുന്നതിന് മുമ്പ് course page-ൽ കാണിക്കും, video ഏത് ഭാഷയിലാണെന്ന് അറിയാൻ. കാണിക്കേണ്ടെങ്കിൽ ശൂന്യമായി വിടൂ.",
  sigScale:"ഒപ്പിന്റെ size (%)",sigY:"മുകളിലേക്ക് (+) / താഴേക്ക് (−), points",sigPosHelp:"ഇവ മാറ്റി താഴെയുള്ള Save settings അമർത്തൂ, എന്നിട്ട് Preview certificate വഴി നോക്കൂ. ഉദാ: −10 കൊടുത്താൽ ഒപ്പ് line-ലേക്ക് 10 points അടുത്ത് വരും.",
  sigTitle:"Certificate signature",sigHelp:"വെള്ള paper-ൽ dark pen കൊണ്ട് ഒപ്പിട്ട് നല്ല വെളിച്ചത്തിൽ clear photo എടുക്കൂ. Paper ഭാഗം നിങ്ങളുടെ device-ൽ തന്നെ നീക്കും; ink മാത്രം save ആകും. Bank-ലോ legal papers-ലോ ഇടുന്ന ഒപ്പ് ഉപയോഗിക്കരുത്: certificate PDF-ൽ നിന്ന് ആർക്കും copy ചെയ്യാം.",
  sigUse:"Upload ചെയ്ത ഒപ്പ് ഉപയോഗിക്കൂ",sigPick:"ഒപ്പിന്റെ photo",sigStr:"Clean-up strength (paper പാടുകൾ കാണുന്നെങ്കിൽ വലത്തോട്ട്, ink മുറിഞ്ഞ് കാണുന്നെങ്കിൽ ഇടത്തോട്ട്)",sigSave:"ഒപ്പ് save ചെയ്യൂ",sigDel:"Save ചെയ്ത ഒപ്പ് നീക്കൂ",
@@ -729,6 +732,7 @@ function openCourse(slug){
     v.appendChild(btn(t("back"),"back",function(){ location.hash=""; }));
     v.appendChild(el("h1",null,pick(c,"title")));
     v.appendChild(el("p","muted",pick(c,"summary")));
+    var ln=pick(c,"lang_note"); if (ln){ var lp=el("p","langnote"); lp.appendChild(el("b",null,t("langL")+": ")); lp.appendChild(document.createTextNode(ln)); v.appendChild(lp); }
     var inc=String(pick(c,"included")||"").split("\n").map(function(x){ return x.replace(/^\s*[-•*]\s*/,"").trim(); }).filter(Boolean);
     if (inc.length && !j.enrolled){ var ib=el("div","card"); ib.appendChild(el("b",null,t("inclTitle"))); var ul=el("ul"); ul.style.margin="8px 0 0"; ul.style.paddingLeft="20px";
       inc.forEach(function(x){ ul.appendChild(el("li",null,x)); }); ib.appendChild(ul); ib.style.marginBottom="14px"; v.appendChild(ib); }
@@ -958,6 +962,8 @@ function editCourseRender(id){
     var f=el("form","card"); f.style.marginTop="14px";
     var iT=field(f,t("cTitle"),"ecT",c.title,{max:120}), iTm=field(f,t("cTitleMl"),"ecTm",c.title_ml,{max:160});
     var iS=field(f,t("cSummary"),"ecS",c.summary,{area:1}), iSm=field(f,t("cSummaryMl"),"ecSm",c.summary_ml,{area:1});
+    var iL=field(f,t("cLang"),"ecL",c.lang_note||"",{max:160}), iLm=field(f,t("cLangMl"),"ecLm",c.lang_note_ml||"",{max:240});
+    iL.placeholder="Videos in Malayalam · lesson text and notes in English and Malayalam"; f.appendChild(el("div","muted",t("cLangHelp")));
     var iI=field(f,t("cIncl"),"ecI",c.included||"",{area:1}), iIm=field(f,t("cInclMl"),"ecIm",c.included_ml||"",{area:1});
     iI.placeholder=t("cInclPh"); f.appendChild(el("div","muted",t("cInclHelp")));
     var iR=field(f,t("cRefund"),"ecR",c.refund_note||"",{area:1}), iRm=field(f,t("cRefundMl"),"ecRm",c.refund_note_ml||"",{area:1});
@@ -979,7 +985,7 @@ function editCourseRender(id){
     var iOlm=field(o4,t("offLabelMl"),"ecOlm",c.offer_label_ml||"",{max:60,disabled:!admin}); iOlm.placeholder="Launch വില";
     f.appendChild(el("div","muted",t("offHelp")));
     var sv=el("button","btn full",t("save")); f.appendChild(sv); var fm=el("div","msg"); f.appendChild(fm);
-    f.onsubmit=function(e){ e.preventDefault(); var d={title:iT.value,title_ml:iTm.value,summary:iS.value,summary_ml:iSm.value,included:iI.value,included_ml:iIm.value,refund_note:iR.value,refund_note_ml:iRm.value};
+    f.onsubmit=function(e){ e.preventDefault(); var d={title:iT.value,title_ml:iTm.value,summary:iS.value,summary_ml:iSm.value,included:iI.value,included_ml:iIm.value,lang_note:iL.value,lang_note_ml:iLm.value,refund_note:iR.value,refund_note_ml:iRm.value};
       if(admin){ d.slug=iSl.value; d.access=iA.value; d.price=Number(iP.value||0); d.status=iSt.value; d.access_days=Number(iAd.value||0);
         d.offer_price=Number(iOp.value||0); d.offer_until=iOu.value; d.offer_label=iOl.value; d.offer_label_ml=iOlm.value; }
       busy(f,true); api("/api/staff/courses/"+id,d).then(function(r){ busy(f,false); fm.className="msg "+(r._ok?"ok":"err"); fm.textContent=r._ok?t("saved"):errText(r); }); };
@@ -1204,7 +1210,7 @@ function prepPdf(file){
       return { file: new File([out], file.name, {type:"application/pdf"}), marks: marks };
     }); });
 }
-try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.25 · api "+m[0].replace("learn-",""); }); }catch(e){}
+try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.26 · api "+m[0].replace("learn-",""); }); }catch(e){}
 function putFile(lessonId, slot, file, onprog){
   var isPdf = (slot==="pdf"||slot==="pdf_ml");
   var ready = isPdf ? prepPdf(file).catch(function(){ return { file:file, marks:[] }; }) : Promise.resolve({ file:file, marks:[] });
