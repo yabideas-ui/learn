@@ -19,6 +19,11 @@ header .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
 .brand img{width:38px;height:38px;border-radius:50%}
 .brand span{color:var(--bright)}
 .hr{margin-left:auto;display:flex;gap:8px;align-items:center}
+.hr .btn,.brand span{white-space:nowrap}
+#homeBtn{display:inline-flex;align-items:center;gap:6px}#homeBtn span[aria-hidden]{font-size:1.15em;line-height:1}
+@media (max-width:480px){#homeBtn .hlbl{display:none}.hr{gap:6px}}
+@media (max-width:380px){.brand span{font-size:16px}.hr .btn{padding-left:9px;padding-right:9px}.brand img{width:30px;height:30px}}
+@media (max-width:345px){.brand span{display:none}}
 main{padding:28px 0 56px}
 h1{font:700 clamp(26px,5vw,38px)/1.2 "Space Grotesk",Inter,sans-serif;margin:0 0 8px}
 h2{font:700 21px/1.3 "Space Grotesk",Inter,sans-serif;margin:26px 0 10px}
@@ -55,6 +60,13 @@ td select{padding:6px 8px;width:auto}
 .course{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:12px}
 .soon{color:var(--gold);font-weight:700;font-size:13px}
 .hide{display:none!important}
+.fold-h{cursor:pointer;user-select:none;display:flex;align-items:center;gap:8px}
+.fold-h::after{content:"▾";font-size:.8em;opacity:.7;transition:transform .15s}
+.fold-h.folded::after,.fold-h.fpartial::after{transform:rotate(-90deg)}
+.fold-h:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.fhide{display:none!important}
+.foldbar{display:flex;gap:8px;justify-content:flex-end;margin:6px 0 -4px}
+
 .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
 .bar i{display:block;height:100%;background:var(--bright)}
 .clist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
@@ -128,6 +140,7 @@ pre.fmt{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;backg
 <header><div class="wrap">
   <a class="brand" href="https://cyberkalari.com/" title="cyberkalari.com"><img src="https://cyberkalari.com/assets/logo.png" alt=""><span id="appName">Cക Learn</span></a>
   <div class="hr">
+    <a class="btn ghost sm" id="homeBtn" href="https://cyberkalari.com/" aria-label="Home"><span aria-hidden="true">⌂</span><span class="hlbl" data-t="homeLbl">Home</span></a>
     <button class="btn ghost sm" id="langBtn" type="button">മലയാളം</button>
     <button class="btn ghost sm hide" id="logoutBtn" type="button" data-t="logout">Log out</button>
   </div>
@@ -323,6 +336,11 @@ pre.fmt{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;backg
           <div class="msg" id="sigMsg"></div>
         </div>
         <button class="btn ghost sm" type="button" id="certSample" data-t="csPreview" style="margin-top:10px">Preview certificate (PDF)</button>
+        <h3 style="margin:18px 0 4px" data-t="homeSet">Home button</h3>
+        <div class="row"><div><label for="s_home_btn_on" data-t="homeOn">Show "Home" in the header</label><select id="s_home_btn_on"><option value="on">On</option><option value="off">Off</option></select></div>
+        <div><label for="s_home_url" data-t="homeUrl">Home link (https)</label><input id="s_home_url" maxlength="300"></div></div>
+        <h3 style="margin:18px 0 4px" data-t="foldSet">Admin screens</h3>
+        <div class="row"><div><label for="s_admin_fold_on" data-t="foldOn">Fold / unfold sections</label><select id="s_admin_fold_on"><option value="on">On</option><option value="off">Off</option></select></div></div>
         <h3 style="margin:18px 0 4px" data-t="uDelSet">Deleting users</h3>
         <div class="row"><div><label for="s_user_delete_on" data-t="uDelOn">Allow deleting users who never paid</label><select id="s_user_delete_on"><option value="on">On</option><option value="off">Off</option></select></div></div>
         <p class="muted" data-t="uDelHelp" style="font-size:13px">Users with a paid order or a certificate can't be deleted (payment and GST records are kept): block them instead.</p>
@@ -391,7 +409,7 @@ pre.fmt{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;backg
 
   <section id="vLoad"><p class="muted">Loading…</p></section>
 </main>
-<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.31</span></div></footer>
+<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.33</span></div></footer>
 
 <script>
 (function(){
@@ -414,7 +432,7 @@ allCourses:"Courses",manageCourses:"Manage courses",newCourseName:"New course na
   lMinutes:"Minutes",lPreview:"Free preview (anyone logged in can open)",lBody:"Lesson text (English). Use **bold**, - bullets, links.",lBodyMl:"Lesson text (Malayalam, optional)",lYt:"YouTube link (optional)",lVideo:"Video file (MP4, from your reel)",lPdf:"Notes PDF (English)",lLab:"Lab file (.pkt / .zip)",upload:"Upload",remove:"Remove",uploading:"Uploading…",current:"Current: ",noneFile:"None",
   students2:"Students in this course",enrollEmail:"Student email",enrollNote:"Note (e.g. Razorpay payment ID)",unlock:"Unlock",storageL:"Storage used",storageWarn:"Storage is close to the free 10 GB.",viewAs:"Open as student",
   e_slug_taken:"This link name is already used.",e_title_required:"Please enter a title.",e_admin_only:"Only the admin can change this.",e_bad_youtube:"That YouTube link does not look right.",e_bad_file_type:"This file type is not allowed here.",e_file_too_big:"File is too big. Max ",e_empty_file:"File is empty.",e_module_not_empty:"Delete or move the lessons first.",e_course_not_empty:"Remove modules and students first.",e_locked:"This lesson is locked.",e_paid_course:"This is a paid course.",e_not_found:"Not found.",e_forbidden:"You do not have access.",
-welcome:"Welcome",uDel:"Delete",uDelQ:"Delete {x}? Their account, course access, progress, notes and unpaid orders are removed. This can't be undone. If they sign up again they start fresh.",uDeleted:"User deleted ✓",e_has_paid_orders:"This user has a paid order, so the account must stay (payment and GST records). Block them instead.",e_has_certificates:"This user has a certificate, so the account must stay. Block them instead.",e_cannot_delete_admin:"Admins can't be deleted. Change the role first.",e_delete_off:"Deleting users is switched off in Settings.",uDelSet:"Deleting users",uDelOn:"Allow deleting users who never paid",uDelHelp:"Users with a paid order or a certificate can't be deleted (payment and GST records are kept): block them instead.",fbSet:"Check-in email",fbSetHelp:"One email a few days after a student joins a course, asking how it is going. Replies go to your support email. Sent by the daily job, once per student per course.",fbOn:"Send check-in emails",fbDays:"Days after joining",fbWho:"Send to",fbWhoPaid:"Online buyers only",fbWhoAll:"All enrolled students",fbSubj:"Subject",fbBody:"Email text",fbVars:"{name} = student's first name · {course} = course title · {link} = link to the course. Leave an empty line between paragraphs.",fbTest:"Send a test to me",fbSent:"Test sent to {x}. Save settings to use these texts.",buyHint:"Log in to buy the course. After login you go straight to payment.",loginTitle:"Log in or sign up",loginHelp:"No password. We send a 6-digit code to your email.",email:"Email",sendCode:"Send code",code:"6-digit code",yourName:"Your name",login:"Log in",changeEmail:"Use a different email",logout:"Log out",dashboard:"Dashboard",hi:"Hi",myCourses:"My courses",bnDesc:"IP, subnetting, switching, routing, with Packet Tracer labs.",ccnaDesc:"Full CCNA path, Malayalam + English.",soon:"Coming soon",notify:"We will email you when the first lessons open.",profile:"Profile",save:"Save",logoutAll:"Log out on all devices",students:"Students",search:"Search by name or email",searchBtn:"Search",name:"Name",joined:"Joined",lastLogin:"Last login",users:"Users",role:"Role",status:"Status",more:"More",addUser:"Add a user",add:"Add",audit:"Audit log",auditHelp:"Every login, role change and settings change is recorded here.",time:"Time",who:"Who",action:"Action",target:"Target",detail:"Detail",settings:"Settings",setName:"App name",setSignup:"New sign-ups",setCode:"Code valid (minutes)",setSession:"Stay logged in (days)",setCph:"Codes per email per hour",setIph:"Code requests per IP per hour",setAudit:"Keep audit log (days)",setLogo:"Logo image link (https)",e_bad_logo:"Logo link must start with https://",
+welcome:"Welcome",homeLbl:"Home",homeSet:"Home button",homeOn:"Show \"Home\" in the header",homeUrl:"Home link (https)",foldTip:"Click to fold or unfold",cDetails:"Course details",foldAll:"Fold all",openAll:"Open all",foldSet:"Admin screens",foldOn:"Fold / unfold sections",uDel:"Delete",uDelQ:"Delete {x}? Their account, course access, progress, notes and unpaid orders are removed. This can't be undone. If they sign up again they start fresh.",uDeleted:"User deleted ✓",e_has_paid_orders:"This user has a paid order, so the account must stay (payment and GST records). Block them instead.",e_has_certificates:"This user has a certificate, so the account must stay. Block them instead.",e_cannot_delete_admin:"Admins can't be deleted. Change the role first.",e_delete_off:"Deleting users is switched off in Settings.",uDelSet:"Deleting users",uDelOn:"Allow deleting users who never paid",uDelHelp:"Users with a paid order or a certificate can't be deleted (payment and GST records are kept): block them instead.",fbSet:"Check-in email",fbSetHelp:"One email a few days after a student joins a course, asking how it is going. Replies go to your support email. Sent by the daily job, once per student per course.",fbOn:"Send check-in emails",fbDays:"Days after joining",fbWho:"Send to",fbWhoPaid:"Online buyers only",fbWhoAll:"All enrolled students",fbSubj:"Subject",fbBody:"Email text",fbVars:"{name} = student's first name · {course} = course title · {link} = link to the course. Leave an empty line between paragraphs.",fbTest:"Send a test to me",fbSent:"Test sent to {x}. Save settings to use these texts.",buyHint:"Log in to buy the course. After login you go straight to payment.",loginTitle:"Log in or sign up",loginHelp:"No password. We send a 6-digit code to your email.",email:"Email",sendCode:"Send code",code:"6-digit code",yourName:"Your name",login:"Log in",changeEmail:"Use a different email",logout:"Log out",dashboard:"Dashboard",hi:"Hi",myCourses:"My courses",bnDesc:"IP, subnetting, switching, routing, with Packet Tracer labs.",ccnaDesc:"Full CCNA path, Malayalam + English.",soon:"Coming soon",notify:"We will email you when the first lessons open.",profile:"Profile",save:"Save",logoutAll:"Log out on all devices",students:"Students",search:"Search by name or email",searchBtn:"Search",name:"Name",joined:"Joined",lastLogin:"Last login",users:"Users",role:"Role",status:"Status",more:"More",addUser:"Add a user",add:"Add",audit:"Audit log",auditHelp:"Every login, role change and settings change is recorded here.",time:"Time",who:"Who",action:"Action",target:"Target",detail:"Detail",settings:"Settings",setName:"App name",setSignup:"New sign-ups",setCode:"Code valid (minutes)",setSession:"Stay logged in (days)",setCph:"Codes per email per hour",setIph:"Code requests per IP per hour",setAudit:"Keep audit log (days)",setLogo:"Logo image link (https)",e_bad_logo:"Logo link must start with https://",
   tCourses:"Courses",tProfile:"Profile",tStudents:"Students",tAdmin:"Users",tAudit:"Audit log",tSettings:"Settings",
   sent:"We sent a code to ",newUser:" Looks like you are new, add your name too.",saved:"Saved ✓",added:"User added ✓",
   rStudent:"Student",rTrainer:"Trainer",rAdmin:"Admin",total:"Total users",act:"Active (24h)",active:"active",blocked:"blocked",block:"Block",unblock:"Unblock",never:"Never",none:"Nothing here yet.",
@@ -432,7 +450,7 @@ allCourses:"Courses",manageCourses:"Courses നിയന്ത്രിക്ക
   lMinutes:"മിനിറ്റ്",lPreview:"Free preview (login ചെയ്ത ആർക്കും തുറക്കാം)",lBody:"Lesson text (English). **bold**, - bullets, links ഉപയോഗിക്കാം.",lBodyMl:"Lesson text (മലയാളം, optional)",lYt:"YouTube link (optional)",lVideo:"Video file (MP4, reel)",lPdf:"Notes PDF (English)",lLab:"Lab file (.pkt / .zip)",upload:"Upload",remove:"നീക്കം ചെയ്യൂ",uploading:"Upload ആകുന്നു…",current:"ഇപ്പോൾ: ",noneFile:"ഒന്നുമില്ല",
   students2:"ഈ course-ലെ students",enrollEmail:"Student email",enrollNote:"Note (ഉദാ: Razorpay payment ID)",unlock:"Unlock",storageL:"Storage ഉപയോഗം",storageWarn:"Storage free 10 GB-ന് അടുത്തെത്തി.",viewAs:"Student ആയി തുറക്കൂ",
   e_slug_taken:"ഈ link പേര് ഇതിനകം ഉണ്ട്.",e_title_required:"പേര് കൊടുക്കൂ.",e_admin_only:"ഇത് admin-ന് മാത്രമേ മാറ്റാൻ പറ്റൂ.",e_bad_youtube:"YouTube link ശരിയല്ല.",e_bad_file_type:"ഈ file type ഇവിടെ പറ്റില്ല.",e_file_too_big:"File വലുതാണ്. പരമാവധി ",e_empty_file:"File കാലിയാണ്.",e_module_not_empty:"ആദ്യം lessons delete ചെയ്യൂ.",e_course_not_empty:"ആദ്യം modules-ും students-ും നീക്കൂ.",e_locked:"ഈ lesson locked ആണ്.",e_paid_course:"ഇത് paid course ആണ്.",e_not_found:"കണ്ടെത്തിയില്ല.",e_forbidden:"Access ഇല്ല.",
-welcome:"സ്വാഗതം",uDel:"Delete",uDelQ:"{x} delete ചെയ്യട്ടേ? Account, course access, progress, notes, pay ചെയ്യാത്ത orders എല്ലാം പോകും. തിരികെ കിട്ടില്ല. വീണ്ടും sign up ചെയ്താൽ പുതിയ account ആയി തുടങ്ങും.",uDeleted:"User delete ചെയ്തു ✓",e_has_paid_orders:"ഈ user പണം അടച്ചിട്ടുണ്ട്, അതുകൊണ്ട് account നിലനിർത്തണം (payment, GST records). പകരം Block ചെയ്യുക.",e_has_certificates:"ഈ user-ന് certificate ഉണ്ട്, അതുകൊണ്ട് account നിലനിർത്തണം. പകരം Block ചെയ്യുക.",e_cannot_delete_admin:"Admin-നെ delete ചെയ്യാൻ പറ്റില്ല. ആദ്യം role മാറ്റുക.",e_delete_off:"Settings-ൽ user delete ഓഫ് ആണ്.",uDelSet:"Users delete ചെയ്യൽ",uDelOn:"പണം അടയ്ക്കാത്ത users-നെ delete ചെയ്യാം",uDelHelp:"പണം അടച്ചവരെയോ certificate ഉള്ളവരെയോ delete ചെയ്യാൻ പറ്റില്ല (payment, GST records സൂക്ഷിക്കണം): പകരം Block ചെയ്യുക.",fbSet:"Check-in email",fbSetHelp:"Student course-ൽ ചേർന്ന് കുറച്ച് ദിവസം കഴിഞ്ഞ് \"എങ്ങനെയുണ്ട്?\" എന്ന് ചോദിക്കുന്ന ഒരു email. മറുപടി support email-ലേക്ക് വരും. ദിവസേനയുള്ള job അയക്കും, ഒരു student-ന് ഒരു course-ന് ഒരിക്കൽ മാത്രം.",fbOn:"Check-in email അയക്കണോ",fbDays:"ചേർന്ന് എത്ര ദിവസം കഴിഞ്ഞ്",fbWho:"ആർക്ക്",fbWhoPaid:"Online-ൽ വാങ്ങിയവർക്ക് മാത്രം",fbWhoAll:"Enroll ചെയ്ത എല്ലാവർക്കും",fbSubj:"Subject",fbBody:"Email text",fbVars:"{name} = student-ന്റെ ആദ്യ പേര് · {course} = course പേര് · {link} = course link. Paragraph-കൾക്കിടയിൽ ഒരു വരി ഒഴിച്ചിടുക.",fbTest:"എനിക്ക് ഒരു test അയക്കൂ",fbSent:"{x}-ലേക്ക് test അയച്ചു. ഈ text ഉപയോഗിക്കാൻ settings Save ചെയ്യുക.",buyHint:"Course വാങ്ങാൻ login ചെയ്യൂ. Login കഴിഞ്ഞാൽ നേരിട്ട് payment-ലേക്ക് പോകാം.",loginTitle:"Log in / Sign up",loginHelp:"Password വേണ്ട. നിങ്ങളുടെ email-ലേക്ക് 6 അക്ക code അയക്കും.",email:"Email",sendCode:"Code അയക്കൂ",code:"6 അക്ക code",yourName:"നിങ്ങളുടെ പേര്",login:"Log in",changeEmail:"വേറെ email ഉപയോഗിക്കാം",logout:"Log out",dashboard:"Dashboard",hi:"നമസ്കാരം",myCourses:"എന്റെ courses",bnDesc:"IP, subnetting, switching, routing. Packet Tracer labs-ഓടെ.",ccnaDesc:"മുഴുവൻ CCNA path, മലയാളം + English.",soon:"ഉടൻ വരുന്നു",notify:"ആദ്യ lessons തുറക്കുമ്പോൾ email അയക്കും.",profile:"Profile",save:"Save",logoutAll:"എല്ലാ devices-ലും log out",students:"Students",search:"പേര് / email വെച്ച് തിരയുക",searchBtn:"തിരയുക",name:"പേര്",joined:"ചേർന്നത്",lastLogin:"അവസാന login",users:"Users",role:"Role",status:"Status",more:"കൂടുതൽ",addUser:"User-നെ ചേർക്കുക",add:"ചേർക്കുക",audit:"Audit log",auditHelp:"എല്ലാ login-ും role മാറ്റവും settings മാറ്റവും ഇവിടെ രേഖപ്പെടുത്തും.",time:"സമയം",who:"ആര്",action:"എന്ത്",target:"ആരെ",detail:"വിവരം",settings:"Settings",setName:"App-ന്റെ പേര്",setSignup:"പുതിയ sign-ups",setCode:"Code സമയം (മിനിറ്റ്)",setSession:"Login നിലനിൽക്കുന്നത് (ദിവസം)",setCph:"ഒരു email-ന് മണിക്കൂറിൽ codes",setIph:"ഒരു IP-ക്ക് മണിക്കൂറിൽ requests",setAudit:"Audit log സൂക്ഷിക്കുന്നത് (ദിവസം)",setLogo:"Logo image link (https)",e_bad_logo:"Logo link https:// എന്ന് തുടങ്ങണം",
+welcome:"സ്വാഗതം",homeLbl:"Home",homeSet:"Home button",homeOn:"Header-ൽ \"Home\" കാണിക്കണോ",homeUrl:"Home link (https)",foldTip:"Fold / unfold ചെയ്യാൻ click ചെയ്യൂ",cDetails:"Course details",foldAll:"എല്ലാം fold ചെയ്യൂ",openAll:"എല്ലാം തുറക്കൂ",foldSet:"Admin screens",foldOn:"Sections fold / unfold",uDel:"Delete",uDelQ:"{x} delete ചെയ്യട്ടേ? Account, course access, progress, notes, pay ചെയ്യാത്ത orders എല്ലാം പോകും. തിരികെ കിട്ടില്ല. വീണ്ടും sign up ചെയ്താൽ പുതിയ account ആയി തുടങ്ങും.",uDeleted:"User delete ചെയ്തു ✓",e_has_paid_orders:"ഈ user പണം അടച്ചിട്ടുണ്ട്, അതുകൊണ്ട് account നിലനിർത്തണം (payment, GST records). പകരം Block ചെയ്യുക.",e_has_certificates:"ഈ user-ന് certificate ഉണ്ട്, അതുകൊണ്ട് account നിലനിർത്തണം. പകരം Block ചെയ്യുക.",e_cannot_delete_admin:"Admin-നെ delete ചെയ്യാൻ പറ്റില്ല. ആദ്യം role മാറ്റുക.",e_delete_off:"Settings-ൽ user delete ഓഫ് ആണ്.",uDelSet:"Users delete ചെയ്യൽ",uDelOn:"പണം അടയ്ക്കാത്ത users-നെ delete ചെയ്യാം",uDelHelp:"പണം അടച്ചവരെയോ certificate ഉള്ളവരെയോ delete ചെയ്യാൻ പറ്റില്ല (payment, GST records സൂക്ഷിക്കണം): പകരം Block ചെയ്യുക.",fbSet:"Check-in email",fbSetHelp:"Student course-ൽ ചേർന്ന് കുറച്ച് ദിവസം കഴിഞ്ഞ് \"എങ്ങനെയുണ്ട്?\" എന്ന് ചോദിക്കുന്ന ഒരു email. മറുപടി support email-ലേക്ക് വരും. ദിവസേനയുള്ള job അയക്കും, ഒരു student-ന് ഒരു course-ന് ഒരിക്കൽ മാത്രം.",fbOn:"Check-in email അയക്കണോ",fbDays:"ചേർന്ന് എത്ര ദിവസം കഴിഞ്ഞ്",fbWho:"ആർക്ക്",fbWhoPaid:"Online-ൽ വാങ്ങിയവർക്ക് മാത്രം",fbWhoAll:"Enroll ചെയ്ത എല്ലാവർക്കും",fbSubj:"Subject",fbBody:"Email text",fbVars:"{name} = student-ന്റെ ആദ്യ പേര് · {course} = course പേര് · {link} = course link. Paragraph-കൾക്കിടയിൽ ഒരു വരി ഒഴിച്ചിടുക.",fbTest:"എനിക്ക് ഒരു test അയക്കൂ",fbSent:"{x}-ലേക്ക് test അയച്ചു. ഈ text ഉപയോഗിക്കാൻ settings Save ചെയ്യുക.",buyHint:"Course വാങ്ങാൻ login ചെയ്യൂ. Login കഴിഞ്ഞാൽ നേരിട്ട് payment-ലേക്ക് പോകാം.",loginTitle:"Log in / Sign up",loginHelp:"Password വേണ്ട. നിങ്ങളുടെ email-ലേക്ക് 6 അക്ക code അയക്കും.",email:"Email",sendCode:"Code അയക്കൂ",code:"6 അക്ക code",yourName:"നിങ്ങളുടെ പേര്",login:"Log in",changeEmail:"വേറെ email ഉപയോഗിക്കാം",logout:"Log out",dashboard:"Dashboard",hi:"നമസ്കാരം",myCourses:"എന്റെ courses",bnDesc:"IP, subnetting, switching, routing. Packet Tracer labs-ഓടെ.",ccnaDesc:"മുഴുവൻ CCNA path, മലയാളം + English.",soon:"ഉടൻ വരുന്നു",notify:"ആദ്യ lessons തുറക്കുമ്പോൾ email അയക്കും.",profile:"Profile",save:"Save",logoutAll:"എല്ലാ devices-ലും log out",students:"Students",search:"പേര് / email വെച്ച് തിരയുക",searchBtn:"തിരയുക",name:"പേര്",joined:"ചേർന്നത്",lastLogin:"അവസാന login",users:"Users",role:"Role",status:"Status",more:"കൂടുതൽ",addUser:"User-നെ ചേർക്കുക",add:"ചേർക്കുക",audit:"Audit log",auditHelp:"എല്ലാ login-ും role മാറ്റവും settings മാറ്റവും ഇവിടെ രേഖപ്പെടുത്തും.",time:"സമയം",who:"ആര്",action:"എന്ത്",target:"ആരെ",detail:"വിവരം",settings:"Settings",setName:"App-ന്റെ പേര്",setSignup:"പുതിയ sign-ups",setCode:"Code സമയം (മിനിറ്റ്)",setSession:"Login നിലനിൽക്കുന്നത് (ദിവസം)",setCph:"ഒരു email-ന് മണിക്കൂറിൽ codes",setIph:"ഒരു IP-ക്ക് മണിക്കൂറിൽ requests",setAudit:"Audit log സൂക്ഷിക്കുന്നത് (ദിവസം)",setLogo:"Logo image link (https)",e_bad_logo:"Logo link https:// എന്ന് തുടങ്ങണം",
   tCourses:"Courses",tProfile:"Profile",tStudents:"Students",tAdmin:"Users",tAudit:"Audit log",tSettings:"Settings",
   sent:"Code അയച്ചു: ",newUser:" പുതിയ ആളാണെന്ന് തോന്നുന്നു, പേരും ചേർക്കൂ.",saved:"Save ആയി ✓",added:"User-നെ ചേർത്തു ✓",
   rStudent:"Student",rTrainer:"Trainer",rAdmin:"Admin",total:"ആകെ users",act:"Active (24 മണിക്കൂർ)",active:"active",blocked:"blocked",block:"Block",unblock:"Unblock",never:"ഇതുവരെ ഇല്ല",none:"ഇവിടെ ഒന്നുമില്ല.",
@@ -587,6 +605,7 @@ function renderHome(){
   openTab(current, true);
 }
 function openTab(k, quiet){
+  if (me && (me.role==="admin"||me.role==="trainer")) foldInit();
   if (k!=="Courses") stopMedia();
   current = k;
   document.querySelectorAll(".tabp").forEach(function(p){ p.classList.toggle("hide", p.id !== "p"+k); });
@@ -622,6 +641,53 @@ function loadStats(){
 }
 var uPage = 0;
 var settingsCache={};
+
+// ---------- fold / unfold sections in the admin and staff tabs (Settings → "Fold sections") ----------
+var FOLD_TABS=["pManage","pAdmin","pOrders","pAudit","pSettings","pStudents"];
+function foldOn(){ return settingsCache.admin_fold_on !== "off"; }
+function foldKey(h){ var tab=h.closest(".tabp"); return "ckl_fold:"+(tab?tab.id:"")+":"+(h.getAttribute("data-t")||h.textContent.trim().slice(0,40)); }
+function foldSection(h){ // the heading's following siblings, up to the next heading of the same or a higher level, or the form's Save button
+  var lvl=Number(h.tagName[1]), out=[], n=h.nextElementSibling;
+  while(n){ if (/^H[1-6]$/.test(n.tagName) && Number(n.tagName[1])<=lvl) break; if (n.matches("button[type=submit],button.full,.foldbar,[data-foldstop]")) break; out.push(n); n=n.nextElementSibling; }
+  return out;
+}
+function foldSet(h, folded){ h.classList.toggle("folded", folded); h.setAttribute("aria-expanded", folded?"false":"true"); foldSection(h).forEach(function(x){ x.classList.toggle("fhide", folded); }); }
+function foldApply(root){
+  var on=foldOn();
+  root.querySelectorAll("h2,h3").forEach(function(h){
+    var tab=h.closest(".tabp"); if(!tab) return;
+    if (h.parentElement===tab && tab.querySelectorAll(":scope > h2").length<2 && h.tagName==="H2") return; // a tab's only title stays a title
+    if (!on){ if (h.classList.contains("fold-h")){ foldSet(h,false); h.classList.remove("fold-h","folded"); h.removeAttribute("tabindex"); h.removeAttribute("role"); h.removeAttribute("aria-expanded"); } return; }
+    if (!h.classList.contains("fold-h")){
+      h.classList.add("fold-h"); h.tabIndex=0; h.setAttribute("role","button"); h.title=t("foldTip");
+      var go=function(){ if (h.classList.contains("fpartial")){ foldUnpart(h); return; } var f=!h.classList.contains("folded"); foldSet(h,f); try{ localStorage.setItem(foldKey(h), f?"1":"0"); }catch(_){} };
+      h.addEventListener("click", go); h.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
+    }
+    var st=null; try{ st=localStorage.getItem(foldKey(h)); }catch(_){}
+    foldSet(h, st==="1");
+  });
+}
+function foldUnpart(h){ h.classList.remove("fpartial"); foldSection(h).forEach(function(x){ if(x.classList.contains("fpart")) x.classList.remove("fhide","fpart"); x.querySelectorAll&&x.querySelectorAll(".fpart").forEach(function(y){ y.classList.remove("fhide","fpart"); }); }); }
+function foldAll(tabId, folded){ var tab=$(tabId); if(!tab) return;
+  tab.querySelectorAll(".fpart").forEach(function(x){ x.classList.remove("fhide","fpart"); }); tab.querySelectorAll(".fpartial").forEach(function(h){ h.classList.remove("fpartial"); });
+  var isH=function(x){ return x.classList.contains("fold-h") || !!x.querySelector(".fold-h"); };
+  tab.querySelectorAll(".fold-h").forEach(function(h){
+    var sec=foldSection(h), parent=sec.some(isH);
+    if (folded && parent){ // keep the inner headings (and the Save button) visible; hide the loose fields around them
+      foldSet(h,false); h.classList.add("fpartial");
+      sec.forEach(function(x){ if (x.classList.contains("fold-h")) return; if (!x.querySelector(".fold-h")){ x.classList.add("fhide","fpart"); return; }
+        [].forEach.call(x.children, function(y){ if (isH(y) || y.matches("button[type=submit],button.full")) return; y.classList.add("fhide","fpart"); }); });
+      return; }
+    foldSet(h,folded); try{ localStorage.setItem(foldKey(h), folded?"1":"0"); }catch(_){} }); }
+function foldInit(){
+  if (me && me.role==="admin" && settingsCache.admin_fold_on===undefined && !foldInit.asked){ foldInit.asked=true; api("/api/admin/settings").then(function(j){ if(j._ok){ settingsCache=j.settings; FOLD_TABS.forEach(function(id){ var tb=$(id); if(tb && tb.dataset.foldInit){ foldApply(tb); var fb=tb.querySelector(".foldbar"); if(fb) fb.classList.toggle("hide", !foldOn()); } }); } }); }
+  FOLD_TABS.forEach(function(id){ var tab=$(id); if(!tab || tab.dataset.foldInit) return; tab.dataset.foldInit="1";
+    var bar=el("div","foldbar"); bar.appendChild(btn(t("foldAll"),"btn ghost sm",function(){ foldAll(id,true); })); bar.appendChild(btn(t("openAll"),"btn ghost sm",function(){ foldAll(id,false); }));
+    tab.insertBefore(bar, tab.firstChild);
+    var busyF=false, mo=new MutationObserver(function(){ if(busyF) return; busyF=true; requestAnimationFrame(function(){ mo.disconnect(); foldApply(tab); bar.classList.toggle("hide", !foldOn()); mo.observe(tab,{childList:true,subtree:true}); busyF=false; }); });
+    foldApply(tab); bar.classList.toggle("hide", !foldOn()); mo.observe(tab,{childList:true,subtree:true});
+  });
+}
 function loadUsers(reset){
   if (reset) { uPage = 0; $("uBody").textContent = ""; }
   api("/api/admin/users?page="+uPage+"&q="+encodeURIComponent($("uQ").value)+"&role="+$("uRole").value).then(function(j){
@@ -664,15 +730,17 @@ function loadAudit(reset){
 }
 $("aMore").onclick = function(){ aPage++; loadAudit(false); };
 
-var SKEYS = ["user_delete_on","fb_on","fb_days","fb_who","fb_subject","fb_body","cert_name_match","cert_approval","cert_sig_scale","cert_sig_y","cert_sig_on","cert_qr_on","cert_on","cert_email_on","cert_verify_on","cert_pdf_public","cert_linkedin_on","cert_prefix","cert_issuer","cert_line","cert_sign_name","cert_sign_title","cert_footer","web_new_on","web_instant_on","inv_on","inv_prefix","inv_sac","inv_name","inv_gstin","inv_addr","inv_email","inv_phone","google_on","google_client_id","app_name","logo_url","trainer_edit","max_file_mb","storage_warn_gb","whatsapp","max_devices","watermark_on","pdf_wm_on","dl_per_day","link_hours","pay_on","whatsapp_on","import_on","notes_on","ai_name","ai_on","ai_provider","ai_model","ai_cf_model","ai_fallback","ai_daily_total","ai_student_on","ai_lesson_only","ai_student_daily","ai_trainer_daily","signup","code_minutes","session_days","codes_per_hour","ip_per_hour","audit_days"];
+var SKEYS = ["home_btn_on","home_url","admin_fold_on","user_delete_on","fb_on","fb_days","fb_who","fb_subject","fb_body","cert_name_match","cert_approval","cert_sig_scale","cert_sig_y","cert_sig_on","cert_qr_on","cert_on","cert_email_on","cert_verify_on","cert_pdf_public","cert_linkedin_on","cert_prefix","cert_issuer","cert_line","cert_sign_name","cert_sign_title","cert_footer","web_new_on","web_instant_on","inv_on","inv_prefix","inv_sac","inv_name","inv_gstin","inv_addr","inv_email","inv_phone","google_on","google_client_id","app_name","logo_url","trainer_edit","max_file_mb","storage_warn_gb","whatsapp","max_devices","watermark_on","pdf_wm_on","dl_per_day","link_hours","pay_on","whatsapp_on","import_on","notes_on","ai_name","ai_on","ai_provider","ai_model","ai_cf_model","ai_fallback","ai_daily_total","ai_student_on","ai_lesson_only","ai_student_daily","ai_trainer_daily","signup","code_minutes","session_days","codes_per_hour","ip_per_hour","audit_days"];
 function loadSettings(){
   sigStatus();
   api("/api/admin/settings").then(function(j){ if(!j._ok) return msg("setMsg", errText(j));
-    settingsCache=j.settings||{};
+    settingsCache=j.settings||{}; FOLD_TABS.forEach(function(id){ var tb=$(id); if(tb && tb.dataset.foldInit) foldApply(tb); });
     SKEYS.forEach(function(k){ var el=$("s_"+k); el.value=j.settings[k]; if(j.limits[k]){ el.min=j.limits[k][0]; el.max=j.limits[k][1]; } }); });
 }
 $("fSet").onsubmit = function(e){ e.preventDefault(); var f=this, d={}; SKEYS.forEach(function(k){ d[k]=$("s_"+k).value; }); busy(f,true);
   api("/api/admin/settings", d).then(function(j){ busy(f,false); if(!j._ok) return msg("setMsg", errText(j));
+    $("homeBtn").classList.toggle("hide", j.settings.home_btn_on==="off"); $("homeBtn").href=j.settings.home_url; document.querySelector(".brand").href=j.settings.home_url;
+    settingsCache=j.settings||settingsCache; FOLD_TABS.forEach(function(id){ var tb=$(id); if(tb && tb.dataset.foldInit) foldApply(tb); });
     aiName=j.settings.ai_name||aiName; applyLang(); msg("setMsg", t("saved"), true); setName(j.settings.app_name); setLogo(j.settings.logo_url); }); };
 
 function loadAiBox(){
@@ -995,7 +1063,8 @@ function editCourseRender(id){
       if (c.status!=="published" && !confirm(t("pubConfirm"))) return;
       api("/api/staff/courses/"+id,{status:c.status==="published"?"draft":"published"}).then(function(r){ if(!r._ok) alert(errText(r)); editCourse(id); }); });
       cp.style.marginLeft="8px"; v.appendChild(cp); v.appendChild(el("span","tag"+(c.status==="published"?" pub":""),t(c.status))).style.marginLeft="8px"; }
-    var f=el("form","card"); f.style.marginTop="14px";
+    var dh=el("h2",null,t("cDetails")); dh.setAttribute("data-t","cDetails"); dh.style.marginTop="16px"; v.appendChild(dh);
+    var f=el("form","card"); f.style.marginTop="8px";
     var iT=field(f,t("cTitle"),"ecT",c.title,{max:120}), iTm=field(f,t("cTitleMl"),"ecTm",c.title_ml,{max:160});
     var iS=field(f,t("cSummary"),"ecS",c.summary,{area:1}), iSm=field(f,t("cSummaryMl"),"ecSm",c.summary_ml,{area:1});
     var iL=field(f,t("cLang"),"ecL",c.lang_note||"",{max:160}), iLm=field(f,t("cLangMl"),"ecLm",c.lang_note_ml||"",{max:240});
@@ -1246,7 +1315,7 @@ function prepPdf(file){
       return { file: new File([out], file.name, {type:"application/pdf"}), marks: marks };
     }); });
 }
-try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.31 · api "+m[0].replace("learn-",""); }); }catch(e){}
+try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.33 · api "+m[0].replace("learn-",""); }); }catch(e){}
 function putFile(lessonId, slot, file, onprog){
   var isPdf = (slot==="pdf"||slot==="pdf_ml");
   var ready = isPdf ? prepPdf(file).catch(function(){ return { file:file, marks:[] }; }) : Promise.resolve({ file:file, marks:[] });
@@ -1631,7 +1700,7 @@ $("sigDel").onclick=function(){ if(!confirm(t("sigDelQ"))) return; api("/api/adm
 
 // ---- start ----
 applyLang();
-api("/api/config").then(function(c){ if (c && c.app_name) setName(c.app_name); if (c) setLogo(c.logo_url); if (c && c.google_client_id) initGoogle(c.google_client_id); });
+api("/api/config").then(function(c){ if (c && c.app_name) setName(c.app_name); if (c) setLogo(c.logo_url); if (c && c.home_url){ $("homeBtn").href=c.home_url; document.querySelector(".brand").href=c.home_url; } if (c && c.home_on===false) $("homeBtn").classList.add("hide"); if (c && c.google_client_id) initGoogle(c.google_client_id); });
 // "Continue with Google": Google gives the browser a signed ID token; the server checks it and starts a normal session
 function initGoogle(cid){
   var s=document.createElement("script"); s.src="https://accounts.google.com/gsi/client"; s.async=true;
