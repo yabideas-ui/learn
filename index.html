@@ -65,6 +65,8 @@ td select{padding:6px 8px;width:auto}
 .fold-h.folded::after,.fold-h.fpartial::after{transform:rotate(-90deg)}
 .fold-h:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
 .fhide{display:none!important}
+.freeend{border:2px solid var(--gold);margin:18px 0}.freeend h2{margin:0 0 6px}.freeend .pr{font-weight:700;color:var(--gold);margin:8px 0}
+.freelbl{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--gold);text-transform:uppercase;margin:4px 0}
 .foldbar{display:flex;gap:8px;justify-content:flex-end;margin:6px 0 -4px}
 
 .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
@@ -154,6 +156,7 @@ pre.fmt{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;backg
       <h1 data-t="loginTitle">Log in or sign up</h1>
       <div id="gBox" class="hide" style="margin:14px 0 6px"><div id="gBtn" style="min-height:44px"></div>
         <div class="muted" style="display:flex;align-items:center;gap:12px;margin:16px 0 2px;font-size:13px"><span style="flex:1;height:1px;background:currentColor;opacity:.3"></span><span data-t="orEmail">or</span><span style="flex:1;height:1px;background:currentColor;opacity:.3"></span></div></div>
+      <p id="iabNote" class="msg hide" data-t="iabNote" style="margin-top:10px">Google sign-in doesn't work inside the Instagram or Facebook app. Use the email code below, or open this page in Chrome (⋮ → Open in browser).</p>
       <p id="buyHint" class="msg ok hide" data-t="buyHint">Log in to buy the course. After login you go straight to payment.</p>
       <p class="muted" data-t="loginHelp">No password. We send a 6-digit code to your email.</p>
       <form id="fEmail">
@@ -179,6 +182,7 @@ pre.fmt{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;backg
   </section>
 
   <!-- Home -->
+  <section id="vGuest" class="hide"></section>
   <section id="vHome" class="hide">
     <div class="label" data-t="dashboard">Dashboard</div>
     <h1><span data-t="hi">Hi</span> <span id="hiName"></span> 👋</h1>
@@ -336,6 +340,18 @@ pre.fmt{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;backg
           <div class="msg" id="sigMsg"></div>
         </div>
         <button class="btn ghost sm" type="button" id="certSample" data-t="csPreview" style="margin-top:10px">Preview certificate (PDF)</button>
+        <h3 style="margin:18px 0 4px" data-t="frSet">Free lesson without login</h3>
+        <p class="muted" data-t="frHelp" style="font-size:13px">The first free (preview) lesson of a course opens without login at learn.cyberkalari.com/#free/&lt;course-slug&gt;. Only its video and text: notes PDFs and labs still need login. Counts are anonymous (no names or emails).</p>
+        <div class="row">
+          <div><label for="s_free_guest_on" data-t="frOn">Free lesson without login</label><select id="s_free_guest_on"><option value="on">On</option><option value="off">Off</option></select></div>
+          <div><label for="s_free_end_on" data-t="frEndOn">Buy card at the end of the free lesson</label><select id="s_free_end_on"><option value="on">On</option><option value="off">Off</option></select></div>
+          <div><label for="s_free_files_login" data-t="frFiles">Notes / lab buttons (ask a free login)</label><select id="s_free_files_login"><option value="on">On</option><option value="off">Off</option></select></div>
+          <div><label for="s_iab_google_hide" data-t="frIab">Hide Google sign-in inside Instagram/Facebook</label><select id="s_iab_google_hide"><option value="on">On</option><option value="off">Off</option></select></div>
+        </div>
+        <div class="row"><div><label for="s_free_end_title" data-t="frTitle">Card title (English)</label><input id="s_free_end_title" maxlength="80"></div><div><label for="s_free_end_title_ml" data-t="frTitleMl">Card title (Malayalam)</label><input id="s_free_end_title_ml" maxlength="80"></div></div>
+        <label for="s_free_end_text" data-t="frText">Card text (English)</label><textarea id="s_free_end_text" rows="3" maxlength="400"></textarea>
+        <label for="s_free_end_text_ml" data-t="frTextMl">Card text (Malayalam)</label><textarea id="s_free_end_text_ml" rows="3" maxlength="400"></textarea>
+        <p class="muted" style="font-size:13px" data-t="frVars">{count} = number of lessons in the course. The price and the Buy button are added below the text.</p>
         <h3 style="margin:18px 0 4px" data-t="homeSet">Home button</h3>
         <div class="row"><div><label for="s_home_btn_on" data-t="homeOn">Show "Home" in the header</label><select id="s_home_btn_on"><option value="on">On</option><option value="off">Off</option></select></div>
         <div><label for="s_home_url" data-t="homeUrl">Home link (https)</label><input id="s_home_url" maxlength="300"></div></div>
@@ -362,6 +378,17 @@ pre.fmt{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;backg
         <p class="muted" data-t="fbVars" style="font-size:13px">{name} = student's first name · {course} = course title · {link} = link to the course. Leave an empty line between paragraphs.</p>
         <button class="btn ghost sm" type="button" id="fbTest" data-t="fbTest">Send a test to me</button>
         <div class="msg" id="fbMsg"></div>
+        <h3 style="margin:18px 0 4px" data-t="nbSet">Follow-up email (signed up, not bought)</h3>
+        <p class="muted" data-t="nbHelp">One email a few days after a student signs up, if they haven't bought the course. Uses the sender name, style and capital letter from the check-in email. Sent by the daily job, once per student.</p>
+        <div class="row">
+          <div><label for="s_nb_on" data-t="nbOn">Send follow-up emails</label><select id="s_nb_on"><option value="on">On</option><option value="off">Off</option></select></div>
+          <div><label for="s_nb_days" data-t="nbDays">Days after sign-up</label><input id="s_nb_days" type="number"></div>
+        </div>
+        <label for="s_nb_subject" data-t="fbSubj">Subject</label><input id="s_nb_subject" maxlength="120">
+        <label for="s_nb_body" data-t="fbBody">Email text</label><textarea id="s_nb_body" rows="11" maxlength="2500"></textarea>
+        <p class="muted" data-t="nbVars" style="font-size:13px">{name} = first name · {course} = course title · {count} = number of lessons · {price} = price now (with any live offer). A link is not needed (links send emails to Promotions).</p>
+        <button class="btn ghost sm" type="button" id="nbTest" data-t="fbTest">Send a test to me</button>
+        <div class="msg" id="nbMsg"></div>
         <div class="row">
           <div><label for="s_code_minutes" data-t="setCode">Code valid (minutes)</label><input id="s_code_minutes" type="number"></div>
           <div><label for="s_session_days" data-t="setSession">Stay logged in (days)</label><input id="s_session_days" type="number"></div>
@@ -415,7 +442,7 @@ pre.fmt{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;backg
 
   <section id="vLoad"><p class="muted">Loading…</p></section>
 </main>
-<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.34</span></div></footer>
+<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.36</span></div></footer>
 
 <script>
 (function(){
@@ -435,10 +462,10 @@ allCourses:"Courses",manageCourses:"Manage courses",newCourseName:"New course na
   lessons:"lessons",free:"Free",start:"Start course",openC:"Open course →",contC:"Continue →",lkTitle:"This lesson is part of the full course",lkText:"Buy the course to open all lessons, notes, labs and the final exam. Lesson 1 stays free to watch.",lkSee:"See price and buy →",cont:"Continue",enrolledL:"Enrolled",back:"← Back",backCourse:"← Back to course",preview:"Free preview",locked:"Locked",doneL:"Done",markDone:"Mark as done ✓",markUndo:"Done ✓ (undo)",prev:"← Previous",next:"Next →",pdfBtn:"Download notes (English PDF)",labBtn:"Download lab",joinPaid:"To join this course, message us on WhatsApp. We confirm your payment and unlock it for your email.",waBtn:"Message on WhatsApp",progressL:"done",noCourses:"No courses yet.",
   draft:"Draft",published:"Published",modules:"Modules",addModule:"Add module",moduleName:"Module name",addLesson:"Add lesson",lessonName:"Lesson name",edit:"Edit",del:"Delete",up:"↑",down:"↓",confirmDel:"Delete this? This cannot be undone.",
   cTitle:"Title (English)",cTitleMl:"Title (Malayalam, optional)",cSummary:"Short description (English)",cSummaryMl:"Short description (Malayalam, optional)",cSlug:"Link name (slug)",cAccess:"Access",cPrice:"Price (₹)",cStatus:"Status",accFree:"Free (anyone logged in)",accPaid:"Paid (admin unlocks)",
-  lMinutes:"Minutes",lPreview:"Free preview (anyone logged in can open)",lBody:"Lesson text (English). Use **bold**, - bullets, links.",lBodyMl:"Lesson text (Malayalam, optional)",lYt:"YouTube link (optional)",lVideo:"Video file (MP4, from your reel)",lPdf:"Notes PDF (English)",lLab:"Lab file (.pkt / .zip)",upload:"Upload",remove:"Remove",uploading:"Uploading…",current:"Current: ",noneFile:"None",
+  lMinutes:"Minutes",lPreview:"Free preview (anyone can open it; the first one also opens without login)",lBody:"Lesson text (English). Use **bold**, - bullets, links.",lBodyMl:"Lesson text (Malayalam, optional)",lYt:"YouTube link (optional)",lVideo:"Video file (MP4, from your reel)",lPdf:"Notes PDF (English)",lLab:"Lab file (.pkt / .zip)",upload:"Upload",remove:"Remove",uploading:"Uploading…",current:"Current: ",noneFile:"None",
   students2:"Students in this course",enrollEmail:"Student email",enrollNote:"Note (e.g. Razorpay payment ID)",unlock:"Unlock",storageL:"Storage used",storageWarn:"Storage is close to the free 10 GB.",viewAs:"Open as student",
   e_slug_taken:"This link name is already used.",e_title_required:"Please enter a title.",e_admin_only:"Only the admin can change this.",e_bad_youtube:"That YouTube link does not look right.",e_bad_file_type:"This file type is not allowed here.",e_file_too_big:"File is too big. Max ",e_empty_file:"File is empty.",e_module_not_empty:"Delete or move the lessons first.",e_course_not_empty:"Remove modules and students first.",e_locked:"This lesson is locked.",e_paid_course:"This is a paid course.",e_not_found:"Not found.",e_forbidden:"You do not have access.",
-welcome:"Welcome",fbStyle:"Email style",fbPlain:"Plain (like a personal email)",fbBranded:"With logo",fbFrom:"Sender name",fbCap:"Capital first letter in {name}",fbStyleHelp:"Gmail puts emails with logos and design into Promotions more often. The plain style reads like a normal email from you and has a better chance of reaching Primary.",homeLbl:"Home",homeSet:"Home button",homeOn:"Show \"Home\" in the header",homeUrl:"Home link (https)",foldTip:"Click to fold or unfold",cDetails:"Course details",foldAll:"Fold all",openAll:"Open all",foldSet:"Admin screens",foldOn:"Fold / unfold sections",uDel:"Delete",uDelQ:"Delete {x}? Their account, course access, progress, notes and unpaid orders are removed. This can't be undone. If they sign up again they start fresh.",uDeleted:"User deleted ✓",e_has_paid_orders:"This user has a paid order, so the account must stay (payment and GST records). Block them instead.",e_has_certificates:"This user has a certificate, so the account must stay. Block them instead.",e_cannot_delete_admin:"Admins can't be deleted. Change the role first.",e_delete_off:"Deleting users is switched off in Settings.",uDelSet:"Deleting users",uDelOn:"Allow deleting users who never paid",uDelHelp:"Users with a paid order or a certificate can't be deleted (payment and GST records are kept): block them instead.",fbSet:"Check-in email",fbSetHelp:"One email a few days after a student joins a course, asking how it is going. Replies go to your support email. Sent by the daily job, once per student per course.",fbOn:"Send check-in emails",fbDays:"Days after joining",fbWho:"Send to",fbWhoPaid:"Online buyers only",fbWhoAll:"All enrolled students",fbSubj:"Subject",fbBody:"Email text",fbVars:"{name} = student's first name · {course} = course title · {link} = link to the course. Leave an empty line between paragraphs.",fbTest:"Send a test to me",fbSent:"Test sent to {x}. Save settings to use these texts.",buyHint:"Log in to buy the course. After login you go straight to payment.",loginTitle:"Log in or sign up",loginHelp:"No password. We send a 6-digit code to your email.",email:"Email",sendCode:"Send code",code:"6-digit code",yourName:"Your name",login:"Log in",changeEmail:"Use a different email",logout:"Log out",dashboard:"Dashboard",hi:"Hi",myCourses:"My courses",bnDesc:"IP, subnetting, switching, routing, with Packet Tracer labs.",ccnaDesc:"Full CCNA path, Malayalam + English.",soon:"Coming soon",notify:"We will email you when the first lessons open.",profile:"Profile",save:"Save",logoutAll:"Log out on all devices",students:"Students",search:"Search by name or email",searchBtn:"Search",name:"Name",joined:"Joined",lastLogin:"Last login",users:"Users",role:"Role",status:"Status",more:"More",addUser:"Add a user",add:"Add",audit:"Audit log",auditHelp:"Every login, role change and settings change is recorded here.",time:"Time",who:"Who",action:"Action",target:"Target",detail:"Detail",settings:"Settings",setName:"App name",setSignup:"New sign-ups",setCode:"Code valid (minutes)",setSession:"Stay logged in (days)",setCph:"Codes per email per hour",setIph:"Code requests per IP per hour",setAudit:"Keep audit log (days)",setLogo:"Logo image link (https)",e_bad_logo:"Logo link must start with https://",
+welcome:"Welcome",frFilesH:"Notes and lab for this lesson",frFilesHelp:"Free login to download: no password, we send a 6-digit code to your email. You come back to this lesson.",frFiles:"Notes / lab buttons (ask a free login)",fsNotes:"Notes click",nbSet:"Follow-up email (signed up, not bought)",nbHelp:"One email a few days after a student signs up, if they haven't bought the course. Uses the sender name, style and capital letter from the check-in email. Sent by the daily job, once per student.",nbOn:"Send follow-up emails",nbDays:"Days after sign-up",nbVars:"{name} = first name · {course} = course title · {count} = number of lessons · {price} = price now (with any live offer). A link is not needed (links send emails to Promotions).",e_no_free_lesson:"No published paid course with a free lesson yet.",freeLbl:"Free lesson · no login needed",freeNotes:"Notes (PDF) and Packet Tracer labs open after you log in or buy the course.",freeLogin:"Log in to save your progress",inclGst:"incl. GST",yearAcc:"1 year access",iabNote:"Google sign-in doesn't work inside the Instagram or Facebook app. Use the email code below, or open this page in Chrome (⋮ → Open in browser).",frSet:"Free lesson without login",frHelp:"The first free (preview) lesson of a course opens without login at learn.cyberkalari.com/#free/<course-slug>. Only its video and text: notes PDFs and labs still need login. Counts are anonymous (no names or emails).",frOn:"Free lesson without login",frEndOn:"Buy card at the end of the free lesson",frIab:"Hide Google sign-in inside Instagram/Facebook",frTitle:"Card title (English)",frTitleMl:"Card title (Malayalam)",frText:"Card text (English)",frTextMl:"Card text (Malayalam)",frVars:"{count} = number of lessons in the course. The price and the Buy button are added below the text.",fsTitle:"Free lesson: who watched and bought",fsLink:"Free lesson link (no login):",fsDays:"Last {x} days",fsDay:"Day",fsStart:"Started",fsEnd:"Watched to the end",fsBuy:"Clicked Buy",fsLogin:"Clicked Log in",fsSign:"New sign-ups",fsSales:"Sales",fsTotal:"Total",fsHelp:"Started, watched and clicks are counted once per browser per day, with no names or emails. New sign-ups are all new student accounts that day. Sales are paid orders for this course.",fbStyle:"Email style",fbPlain:"Plain (like a personal email)",fbBranded:"With logo",fbFrom:"Sender name",fbCap:"Capital first letter in {name}",fbStyleHelp:"Gmail puts emails with logos and design into Promotions more often. The plain style reads like a normal email from you and has a better chance of reaching Primary.",homeLbl:"Home",homeSet:"Home button",homeOn:"Show \"Home\" in the header",homeUrl:"Home link (https)",foldTip:"Click to fold or unfold",cDetails:"Course details",foldAll:"Fold all",openAll:"Open all",foldSet:"Admin screens",foldOn:"Fold / unfold sections",uDel:"Delete",uDelQ:"Delete {x}? Their account, course access, progress, notes and unpaid orders are removed. This can't be undone. If they sign up again they start fresh.",uDeleted:"User deleted ✓",e_has_paid_orders:"This user has a paid order, so the account must stay (payment and GST records). Block them instead.",e_has_certificates:"This user has a certificate, so the account must stay. Block them instead.",e_cannot_delete_admin:"Admins can't be deleted. Change the role first.",e_delete_off:"Deleting users is switched off in Settings.",uDelSet:"Deleting users",uDelOn:"Allow deleting users who never paid",uDelHelp:"Users with a paid order or a certificate can't be deleted (payment and GST records are kept): block them instead.",fbSet:"Check-in email",fbSetHelp:"One email a few days after a student joins a course, asking how it is going. Replies go to your support email. Sent by the daily job, once per student per course.",fbOn:"Send check-in emails",fbDays:"Days after joining",fbWho:"Send to",fbWhoPaid:"Online buyers only",fbWhoAll:"All enrolled students",fbSubj:"Subject",fbBody:"Email text",fbVars:"{name} = student's first name · {course} = course title · {link} = link to the course. Leave an empty line between paragraphs.",fbTest:"Send a test to me",fbSent:"Test sent to {x}. Save settings to use these texts.",buyHint:"Log in to buy the course. After login you go straight to payment.",loginTitle:"Log in or sign up",loginHelp:"No password. We send a 6-digit code to your email.",email:"Email",sendCode:"Send code",code:"6-digit code",yourName:"Your name",login:"Log in",changeEmail:"Use a different email",logout:"Log out",dashboard:"Dashboard",hi:"Hi",myCourses:"My courses",bnDesc:"IP, subnetting, switching, routing, with Packet Tracer labs.",ccnaDesc:"Full CCNA path, Malayalam + English.",soon:"Coming soon",notify:"We will email you when the first lessons open.",profile:"Profile",save:"Save",logoutAll:"Log out on all devices",students:"Students",search:"Search by name or email",searchBtn:"Search",name:"Name",joined:"Joined",lastLogin:"Last login",users:"Users",role:"Role",status:"Status",more:"More",addUser:"Add a user",add:"Add",audit:"Audit log",auditHelp:"Every login, role change and settings change is recorded here.",time:"Time",who:"Who",action:"Action",target:"Target",detail:"Detail",settings:"Settings",setName:"App name",setSignup:"New sign-ups",setCode:"Code valid (minutes)",setSession:"Stay logged in (days)",setCph:"Codes per email per hour",setIph:"Code requests per IP per hour",setAudit:"Keep audit log (days)",setLogo:"Logo image link (https)",e_bad_logo:"Logo link must start with https://",
   tCourses:"Courses",tProfile:"Profile",tStudents:"Students",tAdmin:"Users",tAudit:"Audit log",tSettings:"Settings",
   sent:"We sent a code to ",newUser:" Looks like you are new, add your name too.",saved:"Saved ✓",added:"User added ✓",
   rStudent:"Student",rTrainer:"Trainer",rAdmin:"Admin",total:"Total users",act:"Active (24h)",active:"active",blocked:"blocked",block:"Block",unblock:"Unblock",never:"Never",none:"Nothing here yet.",
@@ -453,10 +480,10 @@ allCourses:"Courses",manageCourses:"Courses നിയന്ത്രിക്ക
   lessons:"lessons",free:"Free",start:"Course തുടങ്ങൂ",openC:"Course തുറക്കൂ →",contC:"തുടരൂ →",lkTitle:"ഈ lesson മുഴുവൻ course-ന്റെ ഭാഗമാണ്",lkText:"Course വാങ്ങിയാൽ എല്ലാ lessons-ഉം notes-ഉം labs-ഉം final exam-ഉം തുറക്കും. Lesson 1 free ആയി തന്നെ കാണാം.",lkSee:"വിലയും വാങ്ങലും കാണൂ →",cont:"തുടരൂ",enrolledL:"ചേർന്നു",back:"← തിരികെ",backCourse:"← Course-ലേക്ക്",preview:"Free preview",locked:"Locked",doneL:"കഴിഞ്ഞു",markDone:"കഴിഞ്ഞു എന്ന് mark ചെയ്യൂ ✓",markUndo:"കഴിഞ്ഞു ✓ (മാറ്റാം)",prev:"← മുമ്പത്തേത്",next:"അടുത്തത് →",pdfBtn:"Notes download (English PDF)",labBtn:"Lab download",joinPaid:"ഈ course-ൽ ചേരാൻ WhatsApp-ൽ message ചെയ്യൂ. Payment ഉറപ്പാക്കിയ ശേഷം നിങ്ങളുടെ email-ന് course unlock ചെയ്യും.",waBtn:"WhatsApp-ൽ message",progressL:"കഴിഞ്ഞു",noCourses:"ഇതുവരെ courses ഇല്ല.",
   draft:"Draft",published:"Published",modules:"Modules",addModule:"Module ചേർക്കൂ",moduleName:"Module-ന്റെ പേര്",addLesson:"Lesson ചേർക്കൂ",lessonName:"Lesson-ന്റെ പേര്",edit:"Edit",del:"Delete",up:"↑",down:"↓",confirmDel:"Delete ചെയ്യട്ടേ? തിരിച്ചെടുക്കാൻ പറ്റില്ല.",
   cTitle:"പേര് (English)",cTitleMl:"പേര് (മലയാളം, optional)",cSummary:"ചെറിയ വിവരണം (English)",cSummaryMl:"ചെറിയ വിവരണം (മലയാളം, optional)",cSlug:"Link പേര് (slug)",cAccess:"Access",cPrice:"വില (₹)",cStatus:"Status",accFree:"Free (login ചെയ്ത എല്ലാവർക്കും)",accPaid:"Paid (admin unlock ചെയ്യും)",
-  lMinutes:"മിനിറ്റ്",lPreview:"Free preview (login ചെയ്ത ആർക്കും തുറക്കാം)",lBody:"Lesson text (English). **bold**, - bullets, links ഉപയോഗിക്കാം.",lBodyMl:"Lesson text (മലയാളം, optional)",lYt:"YouTube link (optional)",lVideo:"Video file (MP4, reel)",lPdf:"Notes PDF (English)",lLab:"Lab file (.pkt / .zip)",upload:"Upload",remove:"നീക്കം ചെയ്യൂ",uploading:"Upload ആകുന്നു…",current:"ഇപ്പോൾ: ",noneFile:"ഒന്നുമില്ല",
+  lMinutes:"മിനിറ്റ്",lPreview:"Free preview (ആർക്കും തുറക്കാം; ആദ്യത്തേത് login ഇല്ലാതെയും)",lBody:"Lesson text (English). **bold**, - bullets, links ഉപയോഗിക്കാം.",lBodyMl:"Lesson text (മലയാളം, optional)",lYt:"YouTube link (optional)",lVideo:"Video file (MP4, reel)",lPdf:"Notes PDF (English)",lLab:"Lab file (.pkt / .zip)",upload:"Upload",remove:"നീക്കം ചെയ്യൂ",uploading:"Upload ആകുന്നു…",current:"ഇപ്പോൾ: ",noneFile:"ഒന്നുമില്ല",
   students2:"ഈ course-ലെ students",enrollEmail:"Student email",enrollNote:"Note (ഉദാ: Razorpay payment ID)",unlock:"Unlock",storageL:"Storage ഉപയോഗം",storageWarn:"Storage free 10 GB-ന് അടുത്തെത്തി.",viewAs:"Student ആയി തുറക്കൂ",
   e_slug_taken:"ഈ link പേര് ഇതിനകം ഉണ്ട്.",e_title_required:"പേര് കൊടുക്കൂ.",e_admin_only:"ഇത് admin-ന് മാത്രമേ മാറ്റാൻ പറ്റൂ.",e_bad_youtube:"YouTube link ശരിയല്ല.",e_bad_file_type:"ഈ file type ഇവിടെ പറ്റില്ല.",e_file_too_big:"File വലുതാണ്. പരമാവധി ",e_empty_file:"File കാലിയാണ്.",e_module_not_empty:"ആദ്യം lessons delete ചെയ്യൂ.",e_course_not_empty:"ആദ്യം modules-ും students-ും നീക്കൂ.",e_locked:"ഈ lesson locked ആണ്.",e_paid_course:"ഇത് paid course ആണ്.",e_not_found:"കണ്ടെത്തിയില്ല.",e_forbidden:"Access ഇല്ല.",
-welcome:"സ്വാഗതം",fbStyle:"Email style",fbPlain:"Plain (personal email പോലെ)",fbBranded:"Logo-യോടുകൂടി",fbFrom:"Sender name",fbCap:"{name}-ൽ ആദ്യ അക്ഷരം capital",fbStyleHelp:"Logo-യും design-ഉം ഉള്ള emails Gmail കൂടുതലും Promotions-ൽ ഇടും. Plain style നിങ്ങൾ നേരിട്ട് എഴുതിയ email പോലെ തോന്നും, Primary-യിൽ എത്താൻ സാധ്യത കൂടുതലാണ്.",homeLbl:"Home",homeSet:"Home button",homeOn:"Header-ൽ \"Home\" കാണിക്കണോ",homeUrl:"Home link (https)",foldTip:"Fold / unfold ചെയ്യാൻ click ചെയ്യൂ",cDetails:"Course details",foldAll:"എല്ലാം fold ചെയ്യൂ",openAll:"എല്ലാം തുറക്കൂ",foldSet:"Admin screens",foldOn:"Sections fold / unfold",uDel:"Delete",uDelQ:"{x} delete ചെയ്യട്ടേ? Account, course access, progress, notes, pay ചെയ്യാത്ത orders എല്ലാം പോകും. തിരികെ കിട്ടില്ല. വീണ്ടും sign up ചെയ്താൽ പുതിയ account ആയി തുടങ്ങും.",uDeleted:"User delete ചെയ്തു ✓",e_has_paid_orders:"ഈ user പണം അടച്ചിട്ടുണ്ട്, അതുകൊണ്ട് account നിലനിർത്തണം (payment, GST records). പകരം Block ചെയ്യുക.",e_has_certificates:"ഈ user-ന് certificate ഉണ്ട്, അതുകൊണ്ട് account നിലനിർത്തണം. പകരം Block ചെയ്യുക.",e_cannot_delete_admin:"Admin-നെ delete ചെയ്യാൻ പറ്റില്ല. ആദ്യം role മാറ്റുക.",e_delete_off:"Settings-ൽ user delete ഓഫ് ആണ്.",uDelSet:"Users delete ചെയ്യൽ",uDelOn:"പണം അടയ്ക്കാത്ത users-നെ delete ചെയ്യാം",uDelHelp:"പണം അടച്ചവരെയോ certificate ഉള്ളവരെയോ delete ചെയ്യാൻ പറ്റില്ല (payment, GST records സൂക്ഷിക്കണം): പകരം Block ചെയ്യുക.",fbSet:"Check-in email",fbSetHelp:"Student course-ൽ ചേർന്ന് കുറച്ച് ദിവസം കഴിഞ്ഞ് \"എങ്ങനെയുണ്ട്?\" എന്ന് ചോദിക്കുന്ന ഒരു email. മറുപടി support email-ലേക്ക് വരും. ദിവസേനയുള്ള job അയക്കും, ഒരു student-ന് ഒരു course-ന് ഒരിക്കൽ മാത്രം.",fbOn:"Check-in email അയക്കണോ",fbDays:"ചേർന്ന് എത്ര ദിവസം കഴിഞ്ഞ്",fbWho:"ആർക്ക്",fbWhoPaid:"Online-ൽ വാങ്ങിയവർക്ക് മാത്രം",fbWhoAll:"Enroll ചെയ്ത എല്ലാവർക്കും",fbSubj:"Subject",fbBody:"Email text",fbVars:"{name} = student-ന്റെ ആദ്യ പേര് · {course} = course പേര് · {link} = course link. Paragraph-കൾക്കിടയിൽ ഒരു വരി ഒഴിച്ചിടുക.",fbTest:"എനിക്ക് ഒരു test അയക്കൂ",fbSent:"{x}-ലേക്ക് test അയച്ചു. ഈ text ഉപയോഗിക്കാൻ settings Save ചെയ്യുക.",buyHint:"Course വാങ്ങാൻ login ചെയ്യൂ. Login കഴിഞ്ഞാൽ നേരിട്ട് payment-ലേക്ക് പോകാം.",loginTitle:"Log in / Sign up",loginHelp:"Password വേണ്ട. നിങ്ങളുടെ email-ലേക്ക് 6 അക്ക code അയക്കും.",email:"Email",sendCode:"Code അയക്കൂ",code:"6 അക്ക code",yourName:"നിങ്ങളുടെ പേര്",login:"Log in",changeEmail:"വേറെ email ഉപയോഗിക്കാം",logout:"Log out",dashboard:"Dashboard",hi:"നമസ്കാരം",myCourses:"എന്റെ courses",bnDesc:"IP, subnetting, switching, routing. Packet Tracer labs-ഓടെ.",ccnaDesc:"മുഴുവൻ CCNA path, മലയാളം + English.",soon:"ഉടൻ വരുന്നു",notify:"ആദ്യ lessons തുറക്കുമ്പോൾ email അയക്കും.",profile:"Profile",save:"Save",logoutAll:"എല്ലാ devices-ലും log out",students:"Students",search:"പേര് / email വെച്ച് തിരയുക",searchBtn:"തിരയുക",name:"പേര്",joined:"ചേർന്നത്",lastLogin:"അവസാന login",users:"Users",role:"Role",status:"Status",more:"കൂടുതൽ",addUser:"User-നെ ചേർക്കുക",add:"ചേർക്കുക",audit:"Audit log",auditHelp:"എല്ലാ login-ും role മാറ്റവും settings മാറ്റവും ഇവിടെ രേഖപ്പെടുത്തും.",time:"സമയം",who:"ആര്",action:"എന്ത്",target:"ആരെ",detail:"വിവരം",settings:"Settings",setName:"App-ന്റെ പേര്",setSignup:"പുതിയ sign-ups",setCode:"Code സമയം (മിനിറ്റ്)",setSession:"Login നിലനിൽക്കുന്നത് (ദിവസം)",setCph:"ഒരു email-ന് മണിക്കൂറിൽ codes",setIph:"ഒരു IP-ക്ക് മണിക്കൂറിൽ requests",setAudit:"Audit log സൂക്ഷിക്കുന്നത് (ദിവസം)",setLogo:"Logo image link (https)",e_bad_logo:"Logo link https:// എന്ന് തുടങ്ങണം",
+welcome:"സ്വാഗതം",frFilesH:"ഈ lesson-ന്റെ notes-ഉം lab-ഉം",frFilesHelp:"Download ചെയ്യാൻ free login: password വേണ്ട, email-ലേക്ക് 6 അക്ക code വരും. Login കഴിഞ്ഞ് ഈ lesson-ലേക്ക് തിരികെ വരും.",frFiles:"Notes / lab buttons (free login ചോദിക്കും)",fsNotes:"Notes click",nbSet:"Follow-up email (sign up ചെയ്തു, വാങ്ങിയില്ല)",nbHelp:"Sign up ചെയ്ത് കുറച്ച് ദിവസം കഴിഞ്ഞും course വാങ്ങാത്തവർക്ക് ഒരു email. Sender name, style, capital letter എന്നിവ check-in email-ലേത് തന്നെ. ദിവസേനയുള്ള job അയക്കും, ഒരാൾക്ക് ഒരു തവണ മാത്രം.",nbOn:"Follow-up email അയക്കണോ",nbDays:"Sign up ചെയ്ത് എത്ര ദിവസം കഴിഞ്ഞ്",nbVars:"{name} = ആദ്യ പേര് · {course} = course പേര് · {count} = lessons-ന്റെ എണ്ണം · {price} = ഇപ്പോഴത്തെ വില (offer ഉണ്ടെങ്കിൽ അത്). Link വേണ്ട (link ഉണ്ടെങ്കിൽ email Promotions-ൽ പോകും).",e_no_free_lesson:"Free lesson ഉള്ള published paid course ഇതുവരെ ഇല്ല.",freeLbl:"Free lesson · login വേണ്ട",freeNotes:"Notes (PDF), Packet Tracer labs എന്നിവ login ചെയ്യുകയോ course വാങ്ങുകയോ ചെയ്താൽ തുറക്കും.",freeLogin:"Progress save ചെയ്യാൻ login ചെയ്യൂ",inclGst:"(GST ഉൾപ്പെടെ)",yearAcc:"1 വർഷം access",iabNote:"Instagram, Facebook app-ന്റെ ഉള്ളിൽ Google sign-in പ്രവർത്തിക്കില്ല. താഴെയുള്ള email code ഉപയോഗിക്കുക, അല്ലെങ്കിൽ ഈ page Chrome-ൽ തുറക്കുക (⋮ → Open in browser).",frSet:"Login ഇല്ലാതെ free lesson",frHelp:"Course-ന്റെ ആദ്യ free (preview) lesson learn.cyberkalari.com/#free/<course-slug>-ൽ login ഇല്ലാതെ തുറക്കും. Video-ഉം text-ഉം മാത്രം: notes PDF-ഉം labs-ഉം login-ന് ശേഷം. എണ്ണം മാത്രം (പേര്, email ഇല്ല).",frOn:"Login ഇല്ലാതെ free lesson",frEndOn:"Free lesson-ന്റെ അവസാനം buy card",frIab:"Instagram/Facebook-ൽ Google sign-in മറയ്ക്കുക",frTitle:"Card title (English)",frTitleMl:"Card title (Malayalam)",frText:"Card text (English)",frTextMl:"Card text (Malayalam)",frVars:"{count} = course-ലെ lessons-ന്റെ എണ്ണം. വിലയും Buy button-ഉം text-ന് താഴെ തനിയെ വരും.",fsTitle:"Free lesson: കണ്ടവരും വാങ്ങിയവരും",fsLink:"Free lesson link (login വേണ്ട):",fsDays:"കഴിഞ്ഞ {x} ദിവസം",fsDay:"ദിവസം",fsStart:"തുടങ്ങിയവർ",fsEnd:"അവസാനം വരെ കണ്ടവർ",fsBuy:"Buy click",fsLogin:"Login click",fsSign:"പുതിയ sign-ups",fsSales:"Sales",fsTotal:"ആകെ",fsHelp:"തുടങ്ങിയവർ, കണ്ടവർ, clicks എന്നിവ ഒരു browser-ന് ഒരു ദിവസം ഒരു തവണ മാത്രം എണ്ണും, പേര്/email ഇല്ലാതെ. പുതിയ sign-ups എന്നാൽ ആ ദിവസത്തെ എല്ലാ പുതിയ student accounts. Sales = ഈ course-ന്റെ paid orders.",fbStyle:"Email style",fbPlain:"Plain (personal email പോലെ)",fbBranded:"Logo-യോടുകൂടി",fbFrom:"Sender name",fbCap:"{name}-ൽ ആദ്യ അക്ഷരം capital",fbStyleHelp:"Logo-യും design-ഉം ഉള്ള emails Gmail കൂടുതലും Promotions-ൽ ഇടും. Plain style നിങ്ങൾ നേരിട്ട് എഴുതിയ email പോലെ തോന്നും, Primary-യിൽ എത്താൻ സാധ്യത കൂടുതലാണ്.",homeLbl:"Home",homeSet:"Home button",homeOn:"Header-ൽ \"Home\" കാണിക്കണോ",homeUrl:"Home link (https)",foldTip:"Fold / unfold ചെയ്യാൻ click ചെയ്യൂ",cDetails:"Course details",foldAll:"എല്ലാം fold ചെയ്യൂ",openAll:"എല്ലാം തുറക്കൂ",foldSet:"Admin screens",foldOn:"Sections fold / unfold",uDel:"Delete",uDelQ:"{x} delete ചെയ്യട്ടേ? Account, course access, progress, notes, pay ചെയ്യാത്ത orders എല്ലാം പോകും. തിരികെ കിട്ടില്ല. വീണ്ടും sign up ചെയ്താൽ പുതിയ account ആയി തുടങ്ങും.",uDeleted:"User delete ചെയ്തു ✓",e_has_paid_orders:"ഈ user പണം അടച്ചിട്ടുണ്ട്, അതുകൊണ്ട് account നിലനിർത്തണം (payment, GST records). പകരം Block ചെയ്യുക.",e_has_certificates:"ഈ user-ന് certificate ഉണ്ട്, അതുകൊണ്ട് account നിലനിർത്തണം. പകരം Block ചെയ്യുക.",e_cannot_delete_admin:"Admin-നെ delete ചെയ്യാൻ പറ്റില്ല. ആദ്യം role മാറ്റുക.",e_delete_off:"Settings-ൽ user delete ഓഫ് ആണ്.",uDelSet:"Users delete ചെയ്യൽ",uDelOn:"പണം അടയ്ക്കാത്ത users-നെ delete ചെയ്യാം",uDelHelp:"പണം അടച്ചവരെയോ certificate ഉള്ളവരെയോ delete ചെയ്യാൻ പറ്റില്ല (payment, GST records സൂക്ഷിക്കണം): പകരം Block ചെയ്യുക.",fbSet:"Check-in email",fbSetHelp:"Student course-ൽ ചേർന്ന് കുറച്ച് ദിവസം കഴിഞ്ഞ് \"എങ്ങനെയുണ്ട്?\" എന്ന് ചോദിക്കുന്ന ഒരു email. മറുപടി support email-ലേക്ക് വരും. ദിവസേനയുള്ള job അയക്കും, ഒരു student-ന് ഒരു course-ന് ഒരിക്കൽ മാത്രം.",fbOn:"Check-in email അയക്കണോ",fbDays:"ചേർന്ന് എത്ര ദിവസം കഴിഞ്ഞ്",fbWho:"ആർക്ക്",fbWhoPaid:"Online-ൽ വാങ്ങിയവർക്ക് മാത്രം",fbWhoAll:"Enroll ചെയ്ത എല്ലാവർക്കും",fbSubj:"Subject",fbBody:"Email text",fbVars:"{name} = student-ന്റെ ആദ്യ പേര് · {course} = course പേര് · {link} = course link. Paragraph-കൾക്കിടയിൽ ഒരു വരി ഒഴിച്ചിടുക.",fbTest:"എനിക്ക് ഒരു test അയക്കൂ",fbSent:"{x}-ലേക്ക് test അയച്ചു. ഈ text ഉപയോഗിക്കാൻ settings Save ചെയ്യുക.",buyHint:"Course വാങ്ങാൻ login ചെയ്യൂ. Login കഴിഞ്ഞാൽ നേരിട്ട് payment-ലേക്ക് പോകാം.",loginTitle:"Log in / Sign up",loginHelp:"Password വേണ്ട. നിങ്ങളുടെ email-ലേക്ക് 6 അക്ക code അയക്കും.",email:"Email",sendCode:"Code അയക്കൂ",code:"6 അക്ക code",yourName:"നിങ്ങളുടെ പേര്",login:"Log in",changeEmail:"വേറെ email ഉപയോഗിക്കാം",logout:"Log out",dashboard:"Dashboard",hi:"നമസ്കാരം",myCourses:"എന്റെ courses",bnDesc:"IP, subnetting, switching, routing. Packet Tracer labs-ഓടെ.",ccnaDesc:"മുഴുവൻ CCNA path, മലയാളം + English.",soon:"ഉടൻ വരുന്നു",notify:"ആദ്യ lessons തുറക്കുമ്പോൾ email അയക്കും.",profile:"Profile",save:"Save",logoutAll:"എല്ലാ devices-ലും log out",students:"Students",search:"പേര് / email വെച്ച് തിരയുക",searchBtn:"തിരയുക",name:"പേര്",joined:"ചേർന്നത്",lastLogin:"അവസാന login",users:"Users",role:"Role",status:"Status",more:"കൂടുതൽ",addUser:"User-നെ ചേർക്കുക",add:"ചേർക്കുക",audit:"Audit log",auditHelp:"എല്ലാ login-ും role മാറ്റവും settings മാറ്റവും ഇവിടെ രേഖപ്പെടുത്തും.",time:"സമയം",who:"ആര്",action:"എന്ത്",target:"ആരെ",detail:"വിവരം",settings:"Settings",setName:"App-ന്റെ പേര്",setSignup:"പുതിയ sign-ups",setCode:"Code സമയം (മിനിറ്റ്)",setSession:"Login നിലനിൽക്കുന്നത് (ദിവസം)",setCph:"ഒരു email-ന് മണിക്കൂറിൽ codes",setIph:"ഒരു IP-ക്ക് മണിക്കൂറിൽ requests",setAudit:"Audit log സൂക്ഷിക്കുന്നത് (ദിവസം)",setLogo:"Logo image link (https)",e_bad_logo:"Logo link https:// എന്ന് തുടങ്ങണം",
   tCourses:"Courses",tProfile:"Profile",tStudents:"Students",tAdmin:"Users",tAudit:"Audit log",tSettings:"Settings",
   sent:"Code അയച്ചു: ",newUser:" പുതിയ ആളാണെന്ന് തോന്നുന്നു, പേരും ചേർക്കൂ.",saved:"Save ആയി ✓",added:"User-നെ ചേർത്തു ✓",
   rStudent:"Student",rTrainer:"Trainer",rAdmin:"Admin",total:"ആകെ users",act:"Active (24 മണിക്കൂർ)",active:"active",blocked:"blocked",block:"Block",unblock:"Unblock",never:"ഇതുവരെ ഇല്ല",none:"ഇവിടെ ഒന്നുമില്ല.",
@@ -558,7 +585,7 @@ function api(path, data){
     });
   }, function(){ return { error: "network", _ok: false }; });
 }
-function show(v){ ["vLogin","vHome","vLoad"].forEach(function(x){ $(x).classList.toggle("hide", x !== v); });
+function show(v){ if (v!=="vGuest") stopGuest(); ["vLogin","vHome","vLoad","vGuest"].forEach(function(x){ $(x).classList.toggle("hide", x !== v); });
   $("logoutBtn").classList.toggle("hide", v !== "vHome"); }
 function msg(id, text, ok){ var el=$(id); el.textContent = text || ""; el.className = "msg " + (ok ? "ok" : "err"); }
 function busy(form, on){ form.querySelectorAll("button").forEach(function(b){ b.disabled = on; }); }
@@ -736,7 +763,7 @@ function loadAudit(reset){
 }
 $("aMore").onclick = function(){ aPage++; loadAudit(false); };
 
-var SKEYS = ["fb_style","fb_from","fb_cap","home_btn_on","home_url","admin_fold_on","user_delete_on","fb_on","fb_days","fb_who","fb_subject","fb_body","cert_name_match","cert_approval","cert_sig_scale","cert_sig_y","cert_sig_on","cert_qr_on","cert_on","cert_email_on","cert_verify_on","cert_pdf_public","cert_linkedin_on","cert_prefix","cert_issuer","cert_line","cert_sign_name","cert_sign_title","cert_footer","web_new_on","web_instant_on","inv_on","inv_prefix","inv_sac","inv_name","inv_gstin","inv_addr","inv_email","inv_phone","google_on","google_client_id","app_name","logo_url","trainer_edit","max_file_mb","storage_warn_gb","whatsapp","max_devices","watermark_on","pdf_wm_on","dl_per_day","link_hours","pay_on","whatsapp_on","import_on","notes_on","ai_name","ai_on","ai_provider","ai_model","ai_cf_model","ai_fallback","ai_daily_total","ai_student_on","ai_lesson_only","ai_student_daily","ai_trainer_daily","signup","code_minutes","session_days","codes_per_hour","ip_per_hour","audit_days"];
+var SKEYS = ["free_files_login","nb_on","nb_days","nb_subject","nb_body","free_guest_on","free_end_on","iab_google_hide","free_end_title","free_end_title_ml","free_end_text","free_end_text_ml","fb_style","fb_from","fb_cap","home_btn_on","home_url","admin_fold_on","user_delete_on","fb_on","fb_days","fb_who","fb_subject","fb_body","cert_name_match","cert_approval","cert_sig_scale","cert_sig_y","cert_sig_on","cert_qr_on","cert_on","cert_email_on","cert_verify_on","cert_pdf_public","cert_linkedin_on","cert_prefix","cert_issuer","cert_line","cert_sign_name","cert_sign_title","cert_footer","web_new_on","web_instant_on","inv_on","inv_prefix","inv_sac","inv_name","inv_gstin","inv_addr","inv_email","inv_phone","google_on","google_client_id","app_name","logo_url","trainer_edit","max_file_mb","storage_warn_gb","whatsapp","max_devices","watermark_on","pdf_wm_on","dl_per_day","link_hours","pay_on","whatsapp_on","import_on","notes_on","ai_name","ai_on","ai_provider","ai_model","ai_cf_model","ai_fallback","ai_daily_total","ai_student_on","ai_lesson_only","ai_student_daily","ai_trainer_daily","signup","code_minutes","session_days","codes_per_hour","ip_per_hour","audit_days"];
 function loadSettings(){
   sigStatus();
   api("/api/admin/settings").then(function(j){ if(!j._ok) return msg("setMsg", errText(j));
@@ -790,13 +817,69 @@ function routeCourses(){
   if ((m=h.match(/^l\/(\d+)$/))) return openLesson(Number(m[1]));
   if ((m=h.match(/^n\/([a-z0-9-]+)$/))) return openNotes(m[1]);
   if ((m=h.match(/^q\/([a-z0-9-]+)$/))) return openQuiz(m[1]);
+  if ((m=h.match(/^free\/([a-z0-9-]+)$/))) return openFreeLoggedIn(m[1]);
   if ((m=h.match(/^c\/([a-z0-9-]+)\/buy$/))) { wantBuy=true; return openCourse(m[1]); }
   if ((m=h.match(/^c\/([a-z0-9-]+)$/))) return openCourse(m[1]);
   listCourses();
 }
 function updBuyHint(){ var b=document.getElementById("buyHint"); if (b) b.classList.toggle("hide", !/\/buy$/.test(location.hash)); }
 updBuyHint();
-window.addEventListener("hashchange", function(){ updBuyHint(); if (me && current==="Courses") routeCourses(); else if (me && /^#[clnq]\//.test(location.hash)) openTab("Courses"); });
+window.addEventListener("hashchange", function(){ updBuyHint(); if (!me && !token){ if (freeSlug()) return openGuest(freeSlug()); if (!$("vGuest").classList.contains("hide")) show("vLogin"); return; } if (me && current==="Courses") routeCourses(); else if (me && /^#([clnq]|free)\//.test(location.hash)) openTab("Courses"); });
+
+// ---------- free lesson without login (#free/<slug>) + anonymous counts ----------
+var IAB = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Line\/|Snapchat/i.test(navigator.userAgent); // in-app browsers (Google blocks sign-in there)
+function freeSlug(){ var m=location.hash.match(/^#free\/([a-z0-9-]+)$/); return m ? m[1] : ""; }
+function anonVid(){ var v=ls.get("ckl_vid"); if (!v || !/^[a-z0-9]{12,32}$/.test(v)){ v=""; var a="abcdefghijklmnopqrstuvwxyz0123456789", r=new Uint8Array(16); (window.crypto||window.msCrypto).getRandomValues(r); for (var i=0;i<16;i++) v+=a[r[i]%36]; ls.set("ckl_vid", v); } return v; }
+var evSent={};
+function freeEv(ev, lid){ var k=ev+":"+lid; if (evSent[k]) return; evSent[k]=1; try{ fetch(API+"/api/public/ev",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({ev:ev,vid:anonVid(),lesson:lid}),keepalive:true}).catch(function(){}); }catch(_){} }
+function watchEv(vd, lid){ if (!vd) return; vd.addEventListener("play", function(){ freeEv("start", lid); });
+  vd.addEventListener("timeupdate", function(){ if (vd.duration && vd.currentTime/vd.duration >= 0.9) freeEv("end", lid); }); }
+function freeVideo(w, video, title){
+  if (video.kind==="youtube"){ w.classList.add("yt"); var f=document.createElement("iframe"); f.src="https://www.youtube-nocookie.com/embed/"+video.id+"?rel=0"; f.allow="accelerometer; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen=true; f.title=title; w.appendChild(f); return null; }
+  var vd=document.createElement("video"); vd.src=video.url; vd.controls=true; vd.playsInline=true; vd.preload="metadata"; vd.setAttribute("controlsList","nodownload noremoteplayback"); vd.disablePictureInPicture=true; vd.oncontextmenu=function(){ return false; }; w.appendChild(vd); return vd;
+}
+function guestTo(hash, ev, lid){ if (ev) freeEv(ev, lid); location.hash=hash; if (!token){ resetLogin(); show("vLogin"); updBuyHint(); window.scrollTo(0,0); } }
+function freeCard(v, info, lid, guest){ // end-of-lesson card for people who haven't bought
+  if (!info || !info.end) return;
+  var c=el("div","card freeend"); c.appendChild(el("h2",null,pick(info.end,"title")));
+  c.appendChild(el("p",null,String(pick(info.end,"text")||"").split("{count}").join(info.count)));
+  if (info.access!=="free"){
+    var pr=el("div","pr"); pr.textContent = rupees(info.pay_price) + " " + t("inclGst") + " · " + t("yearAcc"); if (info.offer) { var sx=el("s",null,rupees(info.price)); sx.style.opacity=".6"; sx.style.marginLeft="8px"; pr.appendChild(sx); } c.appendChild(pr); }
+  var row=el("div","row"); row.style.gap="10px"; row.style.alignItems="center";
+  var bl = info.access==="free" ? t("start") : (info.pay_on ? t("buy")+" · "+rupees(info.pay_price) : t("lkSee"));
+  row.appendChild(btn(bl,"btn",function(){ guestTo("c/"+info.slug+(info.access==="free"?"":"/buy"), "buy", lid); }));
+  if (guest) row.appendChild(btn(t("freeLogin"),"btn ghost",function(){ guestTo("c/"+info.slug, "login", lid); }));
+  c.appendChild(row); v.appendChild(c);
+}
+var guestBusy=false;
+function stopGuest(){ var g=$("vGuest"); if (g) g.querySelectorAll("video").forEach(function(x){ try{ x.pause(); }catch(_){} }); }
+function openGuest(slug){
+  show("vGuest"); var v=$("vGuest"); v.textContent=""; v.appendChild(el("p","muted","…"));
+  api("/api/public/free/"+slug).then(function(j){
+    if (!j._ok){ show("vLogin"); return; } // switched off or no free lesson: normal login
+    v.textContent=""; var l=j.lesson, c=j.course;
+    v.appendChild(el("span","freelbl",t("freeLbl")));
+    v.appendChild(el("p","muted",pick(c,"title")));
+    v.appendChild(el("h1",null,pick(l,"title")));
+    if (l.video){ var w=el("div","vid"); var vd=freeVideo(w, l.video, l.title); v.appendChild(w); if (vd) watchEv(vd, l.id); else freeEv("start", l.id); }
+    var b=el("div","lbody"); b.innerHTML=renderBody(pick(l,"body")); v.appendChild(b);
+    var rv=pick(l,"revision"); if (rv){ var rb=el("div","rev"); rb.appendChild(el("b",null,t("revTitle"))); var rc=el("div","lbody"); rc.innerHTML=renderBody(rv); rb.appendChild(rc); v.appendChild(rb); }
+    var fl=l.files||{};
+    if (fl.pdf || fl.pdf_ml || fl.lab){
+      var fb=el("div","card"); fb.appendChild(el("b",null,t("frFilesH")));
+      var fr=el("div","files"); fr.style.marginTop="8px";
+      var go=function(){ guestTo("l/"+l.id, "notes", l.id); };
+      if (fl.pdf) fr.appendChild(btn("📄 "+t("pdfBtn"),"btn ghost",go));
+      if (fl.pdf_ml) fr.appendChild(btn("📄 "+t("pdfMlBtn"),"btn ghost",go));
+      if (fl.lab) fr.appendChild(btn("🧪 "+t("labBtn"),"btn ghost",go));
+      fb.appendChild(fr); fb.appendChild(el("p","muted",t("frFilesHelp"))); v.appendChild(fb);
+    } else v.appendChild(el("p","muted",t("freeNotes")));
+    freeCard(v, c, l.id, true);
+    if (!c.end) { var lb=btn(t("freeLogin"),"btn ghost",function(){ guestTo("c/"+c.slug, "login", l.id); }); v.appendChild(lb); }
+    window.scrollTo(0,0);
+  });
+}
+function openFreeLoggedIn(slug){ api("/api/public/free/"+slug).then(function(j){ if (j._ok) location.replace("#l/"+j.lesson.id); else location.replace("#c/"+slug); }); }
 var wmTimer=null;
 function stopMedia(){ qStop(); if (wmTimer){ clearInterval(wmTimer); wmTimer=null; } if (document.fullscreenElement) { try{ document.exitFullscreen(); }catch(e){} } var lv=$("lView"); lv.querySelectorAll("video").forEach(function(v){ try{ v.pause(); v.removeAttribute("src"); v.load(); }catch(e){} }); lv.textContent=""; }
 function cshow(id){ if (id!=="lView") stopMedia(); ["cList","cView","lView"].forEach(function(x){ $(x).classList.toggle("hide", x!==id); }); window.scrollTo(0,0); }
@@ -1006,7 +1089,9 @@ function openLesson(id){
     if (l.pdf_ml){ var a3=el("a","btn ghost","📄 "+t("pdfMlBtn")); a3.href=l.pdf_ml.url; fs.appendChild(a3); }
     if (l.lab){ var a2=el("a","btn ghost","🧪 "+t("labBtn")); a2.href=l.lab.url; fs.appendChild(a2); }
     if (fs.children.length) v.appendChild(fs);
+    if (l.free){ if (typeof vd!=="undefined" && vd) watchEv(vd, l.id); else if (l.video) freeEv("start", l.id); }
     var rv = pick(l,"revision"); if (rv){ var rb=el("div","rev"); rb.appendChild(el("b",null,t("revTitle"))); var rc2=el("div","lbody"); rc2.innerHTML=renderBody(rv); rb.appendChild(rc2); v.appendChild(rb); }
+    if (l.free) freeCard(v, l.free, l.id, false);
     aiPanel(v, l);
     if (l.note !== null){ var nb=el("div","aib noprint"); nb.appendChild(el("h2",null,t("myNotes")));
       var ta=document.createElement("textarea"); ta.placeholder=t("notePh"); ta.value=l.note; ta.maxLength=10000; nb.appendChild(ta);
@@ -1132,6 +1217,7 @@ function editCourseRender(id){
     mf.onsubmit=function(e){ e.preventDefault(); api("/api/staff/modules",{course_id:id,title:mi2.value}).then(function(r){ if(!r._ok) return alert(errText(r)); editCourse(id); }); };
     v.appendChild(mf);
     certAdmin(v, id, admin);
+    if (admin) freeStatsBox(v, id, c.slug);
 
     if (admin){
       v.appendChild(el("h2",null,t("students2")));
@@ -1321,7 +1407,7 @@ function prepPdf(file){
       return { file: new File([out], file.name, {type:"application/pdf"}), marks: marks };
     }); });
 }
-try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.34 · api "+m[0].replace("learn-",""); }); }catch(e){}
+try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.36 · api "+m[0].replace("learn-",""); }); }catch(e){}
 function putFile(lessonId, slot, file, onprog){
   var isPdf = (slot==="pdf"||slot==="pdf_ml");
   var ready = isPdf ? prepPdf(file).catch(function(){ return { file:file, marks:[] }; }) : Promise.resolve({ file:file, marks:[] });
@@ -1557,6 +1643,22 @@ function quizResult(v, slug, a, ans, r){
 
 // Manage → course: rules, question bank, certificates
 function parseErr(x){ return x && x.errors && x.errors.length ? "\n"+x.errors.map(function(e){ return t("caLine")+" "+e.line+": "+e.error; }).join("\n") : ""; }
+
+function freeStatsBox(v, cid, slug){
+  var h=el("h2",null,"👀 "+t("fsTitle")); v.appendChild(h);
+  var box=el("div","card"); v.appendChild(box);
+  var lk=el("p","muted"); lk.appendChild(document.createTextNode(t("fsLink")+" ")); var a=el("a",null,"https://learn.cyberkalari.com/#free/"+slug); a.href="#free/"+slug; a.target="_blank"; a.rel="noopener"; lk.appendChild(a); box.appendChild(lk);
+  var sel=document.createElement("select"); [7,14,30].forEach(function(d){ var o=document.createElement("option"); o.value=d; o.textContent=t("fsDays").replace("{x}",d); if (d===14) o.selected=true; sel.appendChild(o); }); sel.style.maxWidth="200px"; box.appendChild(sel);
+  var tw=el("div","tw"); box.appendChild(tw);
+  box.appendChild(el("p","muted",t("fsHelp")));
+  var load=function(){ tw.textContent=""; api("/api/admin/courses/"+cid+"/free-stats?days="+sel.value).then(function(j){ if(!j._ok) return tw.appendChild(el("p","msg err",errText(j)));
+    var tb=document.createElement("table"), hr=document.createElement("tr");
+    ["fsDay","fsStart","fsEnd","fsNotes","fsBuy","fsLogin","fsSign","fsSales"].forEach(function(k){ hr.appendChild(el("th",null,t(k))); }); tb.appendChild(hr);
+    var add=function(r, lab, bold){ var tr=document.createElement("tr"); [lab,r.start,r.end,r.notes||0,r.buy,r.login,r.signups,r.sales].forEach(function(x){ var td=el("td",null,String(x)); if(bold) td.style.fontWeight="700"; tr.appendChild(td); }); tb.appendChild(tr); };
+    add(j.total, t("fsTotal"), true); j.days.forEach(function(r){ add(r, r.day.slice(5).split("-").reverse().join("/"), false); });
+    tw.appendChild(tb); }); };
+  sel.onchange=load; load();
+}
 function certAdmin(v, id, admin){
   var box=el("div"); v.appendChild(box);
   var load=function(){ api("/api/staff/courses/"+id+"/quiz").then(function(j){ box.textContent=""; if(!j._ok) return box.appendChild(el("p","msg err",errText(j)));
@@ -1701,12 +1803,13 @@ $("sigSave").onclick=function(){ if(!sigOut) return; var b=this; b.disabled=true
   Promise.all([deflate64(rgb),deflate64(sigOut.a)]).then(function(z){ return api("/api/admin/cert-signature",{w:sigOut.w,h:sigOut.h,rgb:z[0],a:z[1]}); })
     .then(function(r){ b.disabled=false; if(!r._ok){ msg("sigMsg", errText(r)); return; } msg("sigMsg", t("sigSaved"), true); $("sigEdit").hidden=true; $("sigFile").value=""; sigImg=null; sigStatus(); },
       function(){ b.disabled=false; msg("sigMsg", t("e_generic")); }); };
+$("nbTest").onclick=function(){ var b=this; b.disabled=true; api("/api/admin/nudge-test",{subject:$("s_nb_subject").value,body:$("s_nb_body").value}).then(function(r){ b.disabled=false; msg("nbMsg", r._ok ? t("fbSent").replace("{x}", r.to) : errText(r), r._ok); }); };
 $("fbTest").onclick=function(){ var b=this; b.disabled=true; api("/api/admin/checkin-test",{subject:$("s_fb_subject").value,body:$("s_fb_body").value,style:$("s_fb_style").value,from:$("s_fb_from").value,cap:$("s_fb_cap").value}).then(function(r){ b.disabled=false; msg("fbMsg", r._ok ? t("fbSent").replace("{x}", r.to) : errText(r), r._ok); }); };
 $("sigDel").onclick=function(){ if(!confirm(t("sigDelQ"))) return; api("/api/admin/cert-signature",{remove:true}).then(function(r){ msg("sigMsg", r._ok?t("sigRemoved"):errText(r), r._ok); sigStatus(); }); };
 
 // ---- start ----
 applyLang();
-api("/api/config").then(function(c){ if (c && c.app_name) setName(c.app_name); if (c) setLogo(c.logo_url); if (c && c.home_url){ $("homeBtn").href=c.home_url; document.querySelector(".brand").href=c.home_url; } if (c && c.home_on===false) $("homeBtn").classList.add("hide"); if (c && c.google_client_id) initGoogle(c.google_client_id); });
+api("/api/config").then(function(c){ if (c && c.app_name) setName(c.app_name); if (c) setLogo(c.logo_url); if (c && c.home_url){ $("homeBtn").href=c.home_url; document.querySelector(".brand").href=c.home_url; } if (c && c.home_on===false) $("homeBtn").classList.add("hide"); if (c && c.google_client_id){ if (IAB && c.iab_google_hide) $("iabNote").classList.remove("hide"); else initGoogle(c.google_client_id); } });
 // "Continue with Google": Google gives the browser a signed ID token; the server checks it and starts a normal session
 function initGoogle(cid){
   var s=document.createElement("script"); s.src="https://accounts.google.com/gsi/client"; s.async=true;
@@ -1725,6 +1828,7 @@ function initGoogle(cid){
   document.head.appendChild(s);
 }
 if (token) startHome();
+else if (freeSlug()) openGuest(freeSlug());
 else show("vLogin");
 })();
 </script>
