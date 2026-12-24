@@ -476,7 +476,7 @@ pre.fmt{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;backg
 
   <section id="vLoad"><p class="muted">Loading…</p></section>
 </main>
-<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a><span id="instFootW" class="hide"> · <a href="#" id="instFoot" data-t="instGo">📲 Install the app</a></span> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.40</span></div></footer>
+<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a><span id="instFootW" class="hide"> · <a href="#" id="instFoot" data-t="instGo">📲 Install the app</a></span> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.41</span></div></footer>
 <div id="instPop" class="card inst instpop hide" role="dialog" aria-labelledby="instPopT"><div class="instrow"><img src="icon-192.png" alt="" width="40" height="40"><b id="instPopT" data-t="instTitle">Install the Cക Learn app</b></div><p id="instSteps"></p><button class="btn ghost sm" type="button" id="instPopX" data-t="close2">OK</button></div>
 
 <script>
@@ -712,7 +712,8 @@ var uPage = 0;
 
 // ---------- install the app (PWA) ----------
 var wantTools=null, deferredInstall=null, cfgInstall={on:true, ios:true, menu:true, later:14, paid:true, paid_text:"", paid_text_ml:""}, cfgIosFs=false;
-var isStandalone=function(){ return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone===true; };
+var isStandalone=function(){ if (navigator.standalone===true) return true; if (!window.matchMedia) return false; // any app window counts, including apps added before the manifest existed
+  return ["standalone","minimal-ui","fullscreen","window-controls-overlay"].some(function(m){ return matchMedia("(display-mode: "+m+")").matches; }); };
 var isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
 function instShow(){
   var c=$("instCard"); if (!c) return;
@@ -1484,7 +1485,7 @@ function prepPdf(file){
       return { file: new File([out], file.name, {type:"application/pdf"}), marks: marks };
     }); });
 }
-try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.40 · api "+m[0].replace("learn-",""); }); }catch(e){}
+try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.41 · api "+m[0].replace("learn-",""); }); }catch(e){}
 function putFile(lessonId, slot, file, onprog){
   var isPdf = (slot==="pdf"||slot==="pdf_ml");
   var ready = isPdf ? prepPdf(file).catch(function(){ return { file:file, marks:[] }; }) : Promise.resolve({ file:file, marks:[] });
