@@ -10,7 +10,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://ck-learn.kalaricyber.workers.dev" crossorigin>
 <script>/* free lesson link: start loading the lesson at once, while the rest of the page loads */
-try{ var m0=location.hash.match(/^#free\/([a-z0-9-]+)$/); if (m0 && !localStorage.getItem("ckl_token")) window.__freeP=fetch("https://ck-learn.kalaricyber.workers.dev/api/public/free/"+m0[1]).then(function(r){ return r.json().then(function(j){ j._ok=r.ok; j._slug=m0[1]; return j; }); }).catch(function(){ return null; }); }catch(e){}</script>
+try{ /* Instagram/Facebook can drop the "#..." part of a link, so the free lesson also opens from ?free=<course> */
+  var q0=location.search.match(/[?&]free=([a-z0-9-]+)/); if (q0 && history.replaceState) history.replaceState(null, "", location.pathname + "#free/" + q0[1]);
+  var m0=location.hash.match(/^#free\/([a-z0-9-]+)$/); if (m0 && !localStorage.getItem("ckl_token")) window.__freeP=fetch("https://ck-learn.kalaricyber.workers.dev/api/public/free/"+m0[1]).then(function(r){ return r.json().then(function(j){ j._ok=r.ok; j._slug=m0[1]; return j; }); }).catch(function(){ return null; }); }catch(e){}</script>
 <meta name="theme-color" content="#071533">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -485,7 +487,7 @@ pre.fmt{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;backg
 
   <section id="vLoad"><p class="muted">Loading…</p></section>
 </main>
-<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a><span id="instFootW" class="hide"> · <a href="#" id="instFoot" data-t="instGo">📲 Install the app</a></span> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.43</span></div></footer>
+<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a><span id="instFootW" class="hide"> · <a href="#" id="instFoot" data-t="instGo">📲 Install the app</a></span> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.44</span></div></footer>
 <div id="instPop" class="card inst instpop hide" role="dialog" aria-labelledby="instPopT"><div class="instrow"><img src="icon-192.png" alt="" width="40" height="40"><b id="instPopT" data-t="instTitle">Install the Cക Learn app</b></div><p id="instSteps"></p><button class="btn ghost sm" type="button" id="instPopX" data-t="close2">OK</button></div>
 
 <script>
@@ -1503,7 +1505,7 @@ function prepPdf(file){
       return { file: new File([out], file.name, {type:"application/pdf"}), marks: marks };
     }); });
 }
-try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.43 · api "+m[0].replace("learn-",""); }); }catch(e){}
+try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.44 · api "+m[0].replace("learn-",""); }); }catch(e){}
 function putFile(lessonId, slot, file, onprog){
   var isPdf = (slot==="pdf"||slot==="pdf_ml");
   var ready = isPdf ? prepPdf(file).catch(function(){ return { file:file, marks:[] }; }) : Promise.resolve({ file:file, marks:[] });
@@ -1743,7 +1745,7 @@ function parseErr(x){ return x && x.errors && x.errors.length ? "\n"+x.errors.ma
 function freeStatsBox(v, cid, slug){
   var h=el("h2",null,"👀 "+t("fsTitle")); v.appendChild(h);
   var box=el("div","card"); v.appendChild(box);
-  var lk=el("p","muted"); lk.appendChild(document.createTextNode(t("fsLink")+" ")); var a=el("a",null,"https://learn.cyberkalari.com/#free/"+slug); a.href="#free/"+slug; a.target="_blank"; a.rel="noopener"; lk.appendChild(a); box.appendChild(lk);
+  var lk=el("p","muted"); lk.appendChild(document.createTextNode(t("fsLink")+" ")); var a=el("a",null,"https://learn.cyberkalari.com/?free="+slug); a.href="/?free="+slug; a.target="_blank"; a.rel="noopener"; lk.appendChild(a); box.appendChild(lk);
   var sel=document.createElement("select"); [7,14,30].forEach(function(d){ var o=document.createElement("option"); o.value=d; o.textContent=t("fsDays").replace("{x}",d); if (d===14) o.selected=true; sel.appendChild(o); }); sel.style.maxWidth="200px"; box.appendChild(sel);
   var tw=el("div","tw"); box.appendChild(tw);
   box.appendChild(el("p","muted",t("fsHelp")));
