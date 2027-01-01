@@ -236,11 +236,25 @@ pre.fmt{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;backg
     <p class="muted" id="ldMsg" role="status">Loading…</p>
     <div id="ldMore" class="hide"><p class="muted" id="ldSlow"></p><button class="btn sm" type="button" id="ldRetry">Try again</button></div>
   </div></section>
+  <section id="vGuest" class="hide"></section>
   <script>/* loading screen text right away (before the app script), in the chosen language */
   try{ (function(){ var ml=localStorage.getItem("ckl_lang")==="ml", fr=/^#free\//.test(location.hash)||/[?&]free=/.test(location.search);
     var L=document.getElementById("ldLbl"), M=document.getElementById("ldMsg");
     if (fr){ L.textContent=ml?"Free lesson":"Free lesson"; L.classList.remove("hide"); M.textContent=ml?"Lesson 1 തുറക്കുന്നു…":"Opening Lesson 1…"; }
-    else M.textContent=ml?"തുറക്കുന്നു…":"Loading…"; })(); }catch(e){}
+    else M.textContent=ml?"തുറക്കുന്നു…":"Loading…";
+    /* free lesson: show the title and the video as soon as the lesson data is here, without waiting for the rest of this big page.
+       openGuest() in the app script keeps this video and adds the rest below it. */
+    if (window.__freeP) window.__freeP.then(function(j){ try{
+      if (window.__ckBoot || !j || !j._ok || !j.lesson || !j.lesson.video || j.lesson.video.kind==="youtube" || !j.lesson.video.url) return;
+      var P=function(o){ return ml && o.title_ml ? o.title_ml : o.title; }, g=document.getElementById("vGuest");
+      var E=function(n,c,x){ var e=document.createElement(n); if (c) e.className=c; if (x) e.textContent=x; g.appendChild(e); return e; };
+      E("span","freelbl",ml?"Free lesson · login വേണ്ട":"Free lesson · no login needed"); E("p","muted",P(j.course)); E("h1","",P(j.lesson));
+      var w=E("div","vid"), v=document.createElement("video"); v.src=j.lesson.video.url; v.controls=true; v.playsInline=true; v.preload="metadata"; v.setAttribute("controlsList","nodownload noremoteplayback"); v.disablePictureInPicture=true; v.oncontextmenu=function(){ return false; }; w.appendChild(v);
+      var b=document.createElement("button"); b.type="button"; b.className="bigplay"; b.textContent="▶"; b.setAttribute("aria-label",ml?"Video play ചെയ്യൂ":"Play the video"); b.onclick=function(){ var q=v.play(); if (q && q.catch) q.catch(function(){}); }; w.appendChild(b);
+      v.addEventListener("play",function(){ b.classList.add("hide"); }); v.addEventListener("pause",function(){ if (!v.ended) b.classList.remove("hide"); });
+      document.getElementById("vLoad").classList.add("hide"); g.classList.remove("hide");
+      window.__freeEarly={ slug:j._slug, v:v, ml:ml };
+    }catch(e){ var g2=document.getElementById("vGuest"); if (g2 && !window.__freeEarly) g2.textContent=""; } }); })(); }catch(e){}
   </script>
   <!-- Login -->
   <section id="vLogin" class="hide">
@@ -275,7 +289,6 @@ pre.fmt{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;backg
   </section>
 
   <!-- Home -->
-  <section id="vGuest" class="hide"></section>
   <section id="vHome" class="hide">
     <div class="label" data-t="dashboard">Dashboard</div>
     <h1><span data-t="hi">Hi</span> <span id="hiName"></span> 👋</h1>
@@ -607,7 +620,7 @@ pre.fmt{white-space:pre-wrap;font:13px/1.5 ui-monospace,Consolas,monospace;backg
   </section>
 
 </main>
-<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a><span id="instFootW" class="hide"> · <a href="#" id="instFoot" data-t="instGo">📲 Install the app</a></span> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.81</span></div></footer>
+<footer><div class="wrap">Cyber Kalari · <a href="https://cyberkalari.com/">cyberkalari.com</a> · <a href="mailto:support@cyberkalari.com">support@cyberkalari.com</a><span id="instFootW" class="hide"> · <a href="#" id="instFoot" data-t="instGo">📲 Install the app</a></span> <span id="appVer" style="opacity:.5;font-size:12px;margin-left:8px">app 4.82</span></div></footer>
 <div id="instPop" class="card inst instpop hide" role="dialog" aria-labelledby="instPopT"><div class="instrow"><img src="icon-192.png" alt="" width="40" height="40"><b id="instPopT" data-t="instTitle">Install the Cക Learn app</b></div><p id="instSteps"></p><button class="btn ghost sm" type="button" id="instPopX" data-t="close2">OK</button></div>
 
 <script>
@@ -739,7 +752,7 @@ function applyLang(){
   var pv=[].filter.call(document.querySelectorAll("video"), function(v){ return v.offsetParent && v.currentTime>0; })[0];
   langResume = pv ? { t: pv.currentTime, play: !pv.paused } : null;
   if (me) renderHome();
-  else if (!$("vGuest").classList.contains("hide") && freeSlug()) openGuest(freeSlug());
+  else if (!window.__freeEarly && !$("vGuest").classList.contains("hide") && freeSlug()) openGuest(freeSlug());
   else if (!$("vGuest").classList.contains("hide") && batchSlug()) openGuestBatch(batchSlug());
   else langResume = null;
 }
@@ -1309,7 +1322,9 @@ function loadScreen(free){ // the loading screen while a page's data comes (free
 }
 function loadTrouble(text, retry){ $("ldSlow").textContent=text; $("ldRetry").textContent=t("ldRetry"); $("ldRetry").onclick=retry; $("ldMore").classList.remove("hide"); }
 function openGuest(slug){
-  var my=++guestSeq; loadScreen(true);
+  var my=++guestSeq, early=window.__freeEarly; window.__freeEarly=null; window.__ckBoot=1;
+  if (early && (early.slug!==slug || early.ml!==(lang==="ml"))) early=null;
+  if (!early) loadScreen(true); // else the title and the video are on the screen already
   var slow=setTimeout(function(){ if (my===guestSeq && !$("vLoad").classList.contains("hide")) loadTrouble(t("ldSlow"), function(){ openGuest(slug); }); }, 8000);
   var v=$("vGuest");
   var pre=window.__freeP; window.__freeP=null;
@@ -1317,11 +1332,14 @@ function openGuest(slug){
     if (my!==guestSeq) return; clearTimeout(slow);
     if (!j._ok && (j.error==="network" || j.error==="generic" || j.error==="too_many")){ loadTrouble(t("ldErr"), function(){ openGuest(slug); }); $("ldMsg").textContent=""; $("vLoad").classList.add("lderr"); return; }
     if (!j._ok){ show("vLogin"); return; } // switched off or no free lesson: normal login
-    show("vGuest"); v.textContent=""; var l=j.lesson, c=j.course; freeEv("view", l.id);
+    show("vGuest"); if (!early) v.textContent=""; var l=j.lesson, c=j.course; freeEv("view", l.id);
+    if (early){ watchEv(early.v, l.id); if (!early.v.paused || early.v.currentTime>0) freeEv("start", l.id); }
+    else {
     v.appendChild(el("span","freelbl",t("freeLbl")));
     v.appendChild(el("p","muted",pick(c,"title")));
     v.appendChild(el("h1",null,pick(l,"title")));
-    if (l.video){ var w=el("div","vid"); var vd=freeVideo(w, l.video, l.title); v.appendChild(w); if (vd) watchEv(vd, l.id); else freeEv("start", l.id); }
+    }
+    if (l.video && !early){ var w=el("div","vid"); var vd=freeVideo(w, l.video, l.title); v.appendChild(w); if (vd) watchEv(vd, l.id); else freeEv("start", l.id); }
     var simTop = l.sim && l.sim.pos !== "end"; if (simTop) simBox(v, l.sim, l.id, l.sim_cta, true);
     var b=el("div","lbody"); b.innerHTML=renderBody(pick(l,"body")); v.appendChild(b);
     var rv=pick(l,"revision"); if (rv){ var rb=el("div","rev"); rb.appendChild(el("b",null,t("revTitle"))); var rc=el("div","lbody"); rc.innerHTML=renderBody(rv); rb.appendChild(rc); v.appendChild(rb); }
@@ -1338,7 +1356,7 @@ function openGuest(slug){
     if (l.sim && !simTop) simBox(v, l.sim, l.id, l.sim_cta, true);
     freeCard(v, c, l.id, true);
     if (!c.end) { var lb=btn(t("freeLogin"),"btn ghost",function(){ guestTo("c/"+c.slug, "login", l.id); }); v.appendChild(lb); }
-    window.scrollTo(0,0);
+    if (!early) window.scrollTo(0,0);
   });
 }
 function skel(v){ var b=document.querySelector("#vLoad .ldbox").cloneNode(true); b.removeAttribute("id"); [].forEach.call(b.querySelectorAll("[id]"), function(x){ x.removeAttribute("id"); }); var m=b.querySelector("p.muted"); if (m) m.remove(); var mo=b.querySelector(".hide:not(.freelbl)"); if (mo) mo.remove(); var lb=b.querySelector(".freelbl"); if (lb) lb.remove(); b.classList.add("skel"); v.appendChild(b); return b; }
@@ -1909,7 +1927,7 @@ function prepPdf(file){
       return { file: new File([out], file.name, {type:"application/pdf"}), marks: marks };
     }); });
 }
-try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.81 · api "+m[0].replace("learn-",""); }); }catch(e){}
+try{ fetch(API+"/health").then(function(r){ return r.text(); }).then(function(t){ var m=/learn-[\d.]+/.exec(t); var v=document.getElementById("appVer"); if(m&&v) v.textContent="app 4.82 · api "+m[0].replace("learn-",""); }); }catch(e){}
 function putFile(lessonId, slot, file, onprog){
   var isPdf = (slot==="pdf"||slot==="pdf_ml");
   var ready = isPdf ? prepPdf(file).catch(function(){ return { file:file, marks:[] }; }) : Promise.resolve({ file:file, marks:[] });
